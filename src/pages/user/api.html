@@ -429,6 +429,44 @@
   check it supports custom headers before turning that on.
 </p>
 
+<h2 id="web-researcher-mcp">Wiring Degoog into web-researcher-mcp</h2>
+<p>
+  <a
+    href="https://github.com/zoharbabin/web-researcher-mcp"
+    class="external"
+    target="_blank"
+    rel="noopener"
+    >web-researcher-mcp</a
+  >
+  is an MCP server that has a <code>degoog</code> search provider. It calls
+  <code>GET /api/search</code> on your instance for web, image, and news
+  queries. It also adds academic, patent, filing, legal, and clinical sources
+  and citation checks, which Degoog does not cover. Set these in the
+  environment of the web-researcher-mcp process:
+</p>
+<pre><code>SEARCH_PROVIDER=degoog
+DEGOOG_URL=http://localhost:4444
+DEGOOG_API_KEY=YOUR_API_KEY
+ALLOW_PRIVATE_IPS=true</code></pre>
+<ul>
+  <li>
+    <code>DEGOOG_URL</code> is the base URL only, with no <code>/api</code> or
+    <code>/search</code> path.
+  </li>
+  <li>
+    <code>DEGOOG_API_KEY</code> is only needed when
+    <strong>Protect search routes</strong> is on. It is sent as a bearer token.
+  </li>
+  <li>
+    <code>ALLOW_PRIVATE_IPS=true</code> is only needed when the instance is on
+    localhost or a private address.
+  </li>
+</ul>
+<p>
+  Point it only at an instance you run. The instance sees every query. It
+  works alongside the MCP sidecar below, not instead of it.
+</p>
+
 <h2 id="mcp">Model Context Protocol</h2>
 <p>
   <code>degoog-mcp</code> is a small TypeScript sidecar that exposes Degoog to
