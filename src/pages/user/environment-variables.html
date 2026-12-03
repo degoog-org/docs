@@ -16,7 +16,8 @@
 <p>
   Some things can <strong>only</strong> be set this way.
   <code>DEGOOG_SETTINGS_PASSWORDS</code> in particular is read exclusively from
-  the environment; there is no settings UI and no on-disk file for it. If your
+  the environment, or from the file <code>DEGOOG_SETTINGS_PASSWORDS_FILE</code>
+  points to; there is no settings UI for it. If your
   instance is reachable from the internet, set it before the first start. An
   unlocked instance lets anyone install extensions, and extensions run code on
   your server.
@@ -247,6 +248,20 @@ Restart=on-failure</code></pre>
         Comma-separated list of passwords for the settings page. If unset and
         the gate is not explicitly disabled, Degoog generates a one-off password
         for that run and prints it in the startup logs.
+      </td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><code>DEGOOG_SETTINGS_PASSWORDS_FILE</code></td>
+      <td>
+        Path to a file holding the same comma-separated list, for Docker or
+        Kubernetes secrets (for example
+        <code>/run/secrets/degoog_password</code>). Only used when
+        <code>DEGOOG_SETTINGS_PASSWORDS</code> is unset or blank. The file is
+        read once, so restart Degoog after changing it. It must be readable by
+        the container user (<code>PUID</code>/<code>PGID</code>); if it can't be
+        read, Degoog logs an error and falls back to the generated one-off
+        password, never to an open instance.
       </td>
       <td></td>
     </tr>
