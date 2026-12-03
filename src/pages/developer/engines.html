@@ -838,6 +838,27 @@ export default class MyPhotos {
   <code>my-engine-engine</code>).
 </p>
 
+<h2 id="engine-logo">Logo</h2>
+<p>
+  By default degoog shows the favicon of the site your engine talks to next to
+  its name in the engine stats sidebar on the results page. If you want your
+  own icon instead, drop a logo file in the root of your engine folder. Single
+  file engines can't have one.
+</p>
+<p>
+  degoog looks for these names, in this order, and uses the first one it finds:
+  <code>logo.svg</code>, <code>logo.png</code>, <code>logo.webp</code>,
+  <code>logo.jpg</code>, <code>logo.jpeg</code>, <code>logo.gif</code>. The file
+  must be 512 KB or less, anything bigger is ignored and the favicon is used
+  instead. SVGs are served with a locked down CSP, so scripts inside them won't
+  run.
+</p>
+<p>
+  This is especially handy for engines that search a self-hosted service on a
+  local network, where favicon providers can't reach the host. Builtin engines
+  always use the favicon.
+</p>
+
 <h2>How settings work</h2>
 <ol>
   <li>
@@ -897,5 +918,6 @@ export default class MyPhotos {
   If you plan on distributing your engine through the
   <a href="developer-plugins-themes-store.html">Store</a>, make sure to add a
   <code>screenshots/</code> folder inside your engine folder so the Store card
-  looks great.
+  looks great, and a <a href="#engine-logo">logo</a> if the site's favicon
+  doesn't represent it well.
 </p>
