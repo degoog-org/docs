@@ -225,10 +225,10 @@
   <code>DEGOOG_INDEXER_CONFIG_FILE</code>.
 </p>
 <p>
-  SQLite runs in write-ahead logging mode, which isn't safe on a network or
-  shared filesystem (NFS, SMB, virtiofs). If <code>data/indexer/</code> lives on
-  one, set <code>DEGOOG_SQLITE_WAL=false</code> to use a rollback journal
-  instead.
+  SQLite runs in write-ahead logging mode, which breaks on a network or shared
+  filesystem such as NFS, SMB or virtiofs. If <code>data/indexer/</code> sits on
+  one, set <code>DEGOOG_SQLITE_WAL=false</code> and Degoog uses a rollback
+  journal instead.
 </p>
 <p>
   For a busy instance with a large index, set <code>DEGOOG_POSTGRES</code> to a

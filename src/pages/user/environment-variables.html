@@ -14,11 +14,10 @@
   <code>#</code> for comments.
 </p>
 <p>
-  Some things can <strong>only</strong> be set this way.
-  <code>DEGOOG_SETTINGS_PASSWORDS</code> in particular is read exclusively from
-  the environment, or from the file <code>DEGOOG_SETTINGS_PASSWORDS_FILE</code>
-  points to; there is no settings UI for it. If your
-  instance is reachable from the internet, set it before the first start. An
+  Some things can <strong>only</strong> be set this way. Degoog reads
+  <code>DEGOOG_SETTINGS_PASSWORDS</code> from the environment, or from the file
+  <code>DEGOOG_SETTINGS_PASSWORDS_FILE</code> points to, and nowhere else. There
+  is no settings UI for it. If your instance is reachable from the internet, set it before the first start. An
   unlocked instance lets anyone install extensions, and extensions run code on
   your server.
 </p>
@@ -255,13 +254,12 @@ Restart=on-failure</code></pre>
       <td><code>DEGOOG_SETTINGS_PASSWORDS_FILE</code></td>
       <td>
         Path to a file holding the same comma-separated list, for Docker or
-        Kubernetes secrets (for example
-        <code>/run/secrets/degoog_password</code>). Only used when
-        <code>DEGOOG_SETTINGS_PASSWORDS</code> is unset or blank. The file is
-        read once, so restart Degoog after changing it. It must be readable by
-        the container user (<code>PUID</code>/<code>PGID</code>); if it can't be
-        read, Degoog logs an error and falls back to the generated one-off
-        password, never to an open instance.
+        Kubernetes secrets such as <code>/run/secrets/degoog_password</code>.
+        Degoog only reads it when <code>DEGOOG_SETTINGS_PASSWORDS</code> is
+        unset or blank, and only once, so restart Degoog after changing it. The
+        container user set by <code>PUID</code> and <code>PGID</code> needs read
+        access. If Degoog can't read the file, it logs an error and falls back
+        to the generated one-off password. It never leaves the instance open.
       </td>
       <td></td>
     </tr>
@@ -687,14 +685,14 @@ Restart=on-failure</code></pre>
     <tr>
       <td><code>DEGOOG_SQLITE_WAL</code></td>
       <td>
-        Set to <code>false</code> (or <code>0</code>, <code>no</code>,
-        <code>off</code>) to open the SQLite index databases and
+        <code>false</code>, <code>0</code>, <code>no</code> or
+        <code>off</code> makes Degoog open the SQLite index databases and
         <code>favicon.db</code> with a rollback journal instead of write-ahead
-        logging. WAL keeps its index in shared memory, so it isn't safe when
-        <code>DEGOOG_INDEXER_DIR</code> lives on a network or shared filesystem
-        (NFS, SMB, virtiofs). A database left in WAL mode by an earlier run is
-        switched over the next time it's opened. Exports build a temporary copy
-        instead of streaming the live file. Ignored on Postgres.
+        logging. WAL keeps its index in shared memory, so it breaks when
+        <code>DEGOOG_INDEXER_DIR</code> sits on a network or shared filesystem
+        such as NFS, SMB or virtiofs. Degoog switches a database an earlier run
+        left in WAL mode the next time it opens it. Exports build a temporary
+        copy instead of streaming the live file. Postgres ignores this.
       </td>
       <td><code>true</code></td>
     </tr>
