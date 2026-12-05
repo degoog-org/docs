@@ -225,6 +225,12 @@
   <code>DEGOOG_INDEXER_CONFIG_FILE</code>.
 </p>
 <p>
+  SQLite runs in write-ahead logging mode, which isn't safe on a network or
+  shared filesystem (NFS, SMB, virtiofs). If <code>data/indexer/</code> lives on
+  one, set <code>DEGOOG_SQLITE_WAL=false</code> to use a rollback journal
+  instead.
+</p>
+<p>
   For a busy instance with a large index, set <code>DEGOOG_POSTGRES</code> to a
   Postgres connection URL and Degoog uses that instead. Postgres handles
   concurrent writes and full-text search better than SQLite once the index gets
