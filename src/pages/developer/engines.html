@@ -655,10 +655,10 @@ if (html.includes("cf-challenge")) {
   );
 }</code></pre>
 <p>
-  A plain <code>Error</code> still counts as a failure, but the sidebar can only
-  call it <em>Network error</em>, or <em>Timed out</em> if the message has the
-  word timeout in it. Your message goes to the server log, not to the user. Use
-  <code>context.engineError</code> when you want to say what happened.
+  A plain <code>Error</code> still counts as a failure, but the sidebar usually
+  just calls it <em>Network error</em>. Your message goes to the server log, not
+  to the user. Use <code>context.engineError</code> when you want to say what
+  happened.
 </p>
 <p>
   The <code>timeFilter</code> parameter passed to
