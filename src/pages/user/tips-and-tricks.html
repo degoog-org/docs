@@ -72,9 +72,10 @@
     <tr>
       <td>Network error</td>
       <td>
-        The request never made it out. A classic cause is picking Curl
-        Impersonate without the binary installed, and the server logs will say
-        "No curl-impersonate binary found".
+        The request never made it out, the site answered with a server error,
+        or the engine failed for a reason degoog has no better name for. A
+        classic cause is picking Curl Impersonate without it installed, and the
+        server logs will say "No curl-impersonate found".
       </td>
     </tr>
     <tr>
@@ -108,37 +109,38 @@
 
 <h2 id="google">Google</h2>
 <p>
-  Big G is the single most awkward engine to self-host against, and the Google
-  engine gives you a choice about how hard to try (If I were you, I'd just
+  Big G is the single most awkward engine to self-host against, and the Store
+  gives you a choice about how hard to try (If I were you, I'd just
   settle for the Google CSE store version and leave it at that, it works and I
   wouldn't question it lol)
 </p>
 <p>
-  The Google engine needs the <a href="#4play">4play (lolcat)</a> transport.
-  Google now wants a real browser session for both of its results pages, so
-  over <code>fetch</code>, <code>curl</code> or <code>curl-fallback</code> you
-  get 403s or the "Blocked by an interstitial page" failure, whichever results
-  format you pick. 4play runs through a Firefox extension, and there is no
-  Chromium version, so you need Firefox running on a real desktop. If you can't
-  run 4play, install Google CSE from the Store instead, it works over plain
-  HTTP.
+  The Google engine needs the <a href="#4play">4play (lolcat)</a> or
+  FlareSolverr transport. Google now wants a real browser session, so over
+  <code>fetch</code>, <code>curl</code> or <code>curl-fallback</code> you get
+  403s or the "Blocked by an interstitial page" failure. 4play runs through a
+  Firefox extension, and there is no Chromium version, so you need Firefox
+  running on a real desktop. If you can't run either, install Google CSE from
+  the Store instead, it works over plain HTTP.
 </p>
 <p>
-  With 4play selected, the <strong>Results format</strong> option in
-  <em>Settings, Engines, Google, Configure</em> picks which page to read:
+  Google Videos and Google Images have a <strong>Results format</strong> option
+  in their <em>Configure</em> window:
 </p>
 <ul>
   <li>
-    <strong>Lite results</strong> (the default) read the lightweight mobile
-    page. Titles and snippets are thinner than the real thing.
+    <strong>Lite results</strong> for videos and <strong>JSON results</strong>
+    for images are the defaults. They need a transport that sends plain
+    requests, and Google often refuses those.
   </li>
   <li>
-    <strong>HTML results</strong> read the full desktop results page, with much
-    better titles and snippets.
+    <strong>HTML results</strong> read the full desktop results page. Pick this
+    one with 4play. Newer degoog versions always use it with 4play, whatever the
+    option says.
   </li>
 </ul>
 <p>
-  The engine's bang shortcut is <code>!g</code>.
+  The Google engine's bang shortcut is <code>!g</code>.
 </p>
 
 <h2 id="cloudflare">Cloudflare-fronted engines</h2>
