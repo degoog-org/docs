@@ -29,7 +29,7 @@
   search engines. You can select a specific transport for each engine by
   navigating to Settings then Engines then Configure.
 </p>
-<p>We include three built in transports out of the box:</p>
+<p>We include these built in transports out of the box:</p>
 <table>
   <thead>
     <tr>
@@ -54,10 +54,18 @@
       </td>
     </tr>
     <tr>
-      <td><code>auto</code></td>
+      <td><code>curl-fallback</code></td>
       <td>
         Tries fetch first. If the server responds with a 403, 429, 502, or 503
         error, it automatically retries the request using curl.
+      </td>
+    </tr>
+    <tr>
+      <td><code>curl-impersonate</code></td>
+      <td>
+        Mimics Firefox's TLS fingerprint, for sites that block on the TLS
+        handshake. It needs libcurl-impersonate or the curl-impersonate
+        binaries installed.
       </td>
     </tr>
   </tbody>
@@ -154,6 +162,17 @@
         <code>Location</code> header instead of following it. Engines use this
         to resolve redirect links, and Degoog uses it to check each redirect
         hop against the allowed hosts list.
+      </td>
+    </tr>
+    <tr>
+      <td><code>match</code></td>
+      <td><code>{ urlMatch?, domMatch?, failUrlMatch? }</code></td>
+      <td>
+        What a real result page looks like, for transports that drive a
+        browser. <code>domMatch</code> is a CSS selector that should be on the
+        page, <code>urlMatch</code> is text the address should contain, and
+        <code>failUrlMatch</code> is text that, found in the address, means the
+        site blocked you. Ignore it if your transport only sends requests.
       </td>
     </tr>
     <tr>

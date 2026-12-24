@@ -942,9 +942,11 @@ window.addEventListener("degoog-results-ready", async () => {
     out without disabling the whole plugin.
   </li>
   <li>
-    Throw an <code>Error</code> with a translated message when it fails. Degoog
-    shows the message when the search has no other results, and the engines
-    that take the image still run.
+    Throw a plain <code>Error</code> with a translated message when it fails,
+    without a <code>cause</code> or <code>code</code> on it. Degoog shows that
+    message when the search has no other results, and the engines that take the
+    image still run. Any other error gets a generic message, and the details go
+    to the server log.
   </li>
   <li>
     Degoog asks once per image and words. The browser keeps the answer and sends
