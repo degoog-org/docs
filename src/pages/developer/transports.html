@@ -183,6 +183,16 @@
   </tbody>
 </table>
 
+<p>
+  If your transport gives up waiting on its own, give the error a
+  <code>name</code> that ends in <code>TimeoutError</code> and the sidebar shows
+  <em>Timed out</em>. A plain <code>Error</code> shows as
+  <em>Network error</em>, whatever the message says.
+</p>
+<pre><code>const err = new Error("my service took too long");
+err.name = "TimeoutError";
+throw err;</code></pre>
+
 <h3>context</h3>
 <table>
   <thead>

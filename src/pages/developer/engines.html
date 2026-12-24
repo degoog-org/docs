@@ -655,10 +655,18 @@ if (html.includes("cf-challenge")) {
   );
 }</code></pre>
 <p>
-  A plain <code>Error</code> still counts as a failure, but the sidebar usually
-  just calls it <em>Network error</em>. Your message goes to the server log, not
-  to the user. Use <code>context.engineError</code> when you want to say what
-  happened.
+  A plain <code>Error</code> still counts as a failure, but the sidebar just
+  calls it <em>Network error</em>, whatever the message says. Your message goes
+  to the server log, not to the user. Use <code>context.engineError</code> when
+  you want to say what happened. That message also comes back from
+  <code>/api/search</code>, so keep keys out of it.
+</p>
+<p>
+  To report a timeout, throw <code>context.engineError("timeout", ...)</code> or
+  an error whose <code>name</code> ends in <code>TimeoutError</code>, and the
+  sidebar shows <em>Timed out</em>. Keeping such an error as the
+  <code>cause</code> of your own works too. <code>AbortSignal.timeout()</code>
+  already throws one, so let it through your <code>catch</code>.
 </p>
 <p>
   The <code>timeFilter</code> parameter passed to
