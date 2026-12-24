@@ -279,6 +279,15 @@
   <code>"__SET__"</code> string, the existing stored value stays put. This
   ensures a page reload never wipes out a key you already entered.
 </p>
+<p>
+  Degoog also hides the saved values of <code>secret</code> and
+  <code>password</code> fields in the log line it writes when an engine or an
+  image describer fails. A key in any other field is not protected. A
+  <code>password</code> field without <code>secret: true</code> stays out of
+  that line, but its value is still sent back to the settings page, so set both.
+  Neither works on a field inside a <code>list</code> row, so don't keep keys
+  there.
+</p>
 
 <h2>HTTP method</h2>
 <p>

@@ -273,6 +273,13 @@ export default {
   choices itself.
 </p>
 <p>
+  Degoog also hides the values of <code>secret</code> and <code>password</code>
+  fields in the log line it writes when an engine or an image describer fails.
+  A key in a plain <code>text</code> field goes back to the browser and can end
+  up in that line, so mark it <code>secret: true</code>. Inside a
+  <code>list</code> row <code>secret</code> does nothing.
+</p>
+<p>
   The <code>hex</code> type shows a colour picker next to a text input and
   stores a <code>#rrggbb</code> string. The <code>range</code> type renders a
   slider. Set <code>min</code>, <code>max</code> and <code>step</code>, and it
