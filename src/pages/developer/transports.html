@@ -295,7 +295,8 @@
   Set <code>handlesChallenges = true</code> if your transport drives a real
   browser that gets through proof-of-work pages such as Anubis by itself.
   Degoog then hands those pages to the engine untouched instead of solving them,
-  even for engines that set <code>challenges</code>.
+  even for engines that set <code>challenges</code>. Engines can read it as
+  <code>context.handlesChallenges</code>.
 </p>
 <pre><code>handlesChallenges = true;</code></pre>
 

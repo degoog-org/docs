@@ -593,6 +593,17 @@ const response = await context.fetch("https://example.com/upload", {
         <code>context?.emit?.(...)</code>.
       </td>
     </tr>
+    <tr>
+      <td><code>context.handlesChallenges</code></td>
+      <td><code>boolean | undefined</code></td>
+      <td>
+        <code>true</code> when the transport your engine is set to use drives a
+        real browser that gets through bot checks by itself, like 4play. Read
+        this instead of looking for a transport by name. It is
+        <code>undefined</code> on degoog versions without it, so read it as
+        <code>context?.handlesChallenges</code>.
+      </td>
+    </tr>
   </tbody>
 </table>
 <p>If your engine can search by region, export the codes it takes:</p>
