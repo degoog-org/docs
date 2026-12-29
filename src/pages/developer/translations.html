@@ -16,8 +16,17 @@
 <p>We resolve your locale in this order:</p>
 <ol>
   <li>
-    The <code>DEGOOG_I18N</code> environment variable. If you set this, it
-    forces a specific locale for every single request.
+    The language you picked for your own browser in
+    <em>Settings &gt; General &gt; Appearance</em>. Visitors of a public
+    instance have it on their settings page too.
+  </li>
+  <li>
+    The instance language an admin picked in
+    <em>Settings &gt; Server &gt; Language</em>.
+  </li>
+  <li>
+    The <code>DEGOOG_I18N</code> environment variable. This one is deprecated and
+    will be removed in a future release, use the instance language instead.
   </li>
   <li>
     Your browser <code>Accept-Language</code> header. This is matched against
@@ -147,11 +156,14 @@ done</code></pre>
 
 <h3>3. Verify</h3>
 <p>
-  Start your development server with your locale forced so you can check
-  everything. Enable <code>LOG_TRANSLATION</code> to surface any missing keys or
-  locale resolution misses in the console:
+  Add your language to <code>INSTANCE_LANGUAGE_NAMES</code> in
+  <code>src/shared/settings/instance-language.ts</code>, otherwise nobody can
+  pick it. Then start your development server and choose it in
+  <em>Settings &gt; General &gt; Appearance</em> so you can check everything.
+  Enable <code>LOG_TRANSLATION</code> to surface any missing keys or locale
+  resolution misses in the console:
 </p>
-<pre><code>DEGOOG_I18N=it-IT LOG_TRANSLATION=true npm run dev</code></pre>
+<pre><code>LOG_TRANSLATION=true npm run dev</code></pre>
 <p>
   Take a look through the home page, every settings tab, the Configure modal for
   an engine and a plugin, and trigger each built in command like
