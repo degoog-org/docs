@@ -279,6 +279,15 @@
   <code>"__SET__"</code> string, the existing stored value stays put. This
   ensures a page reload never wipes out a key you already entered.
 </p>
+<p>
+  Degoog also hides the saved values of <code>secret</code> and
+  <code>password</code> fields in the log line it writes when an engine or an
+  image describer fails. A key in any other field is not protected. A
+  <code>password</code> field without <code>secret: true</code> stays out of
+  that line, but its value is still sent back to the settings page, so set both.
+  Neither works on a field inside a <code>list</code> row, so don't keep keys
+  there.
+</p>
 
 <h2>HTTP method</h2>
 <p>
@@ -465,13 +474,22 @@ const response = await context.fetch("https://example.com/upload", {
       </td>
     </tr>
     <tr>
+      <td><code>context.region</code></td>
+      <td><code>string | undefined</code></td>
+      <td>
+        The two letter region code for this search, like <code>"GB"</code> or
+        <code>"BR"</code>, usually the one picked in Settings. It is
+        <code>undefined</code> when no region is picked.
+      </td>
+    </tr>
+    <tr>
       <td><code>context.buildAcceptLanguage()</code></td>
       <td><code>() =&gt; string</code></td>
       <td>
         Returns a ready to use <code>Accept-Language</code> header value derived
-        from <code>context.lang</code>. It safely falls back to
-        <code>"en,en-US;q=0.9"</code> when no language is set so you can pass it
-        directly to your fetch headers.
+        from <code>context.lang</code> and <code>context.region</code>. It
+        safely falls back to <code>"en-US,en;q=0.9"</code> when neither is set
+        so you can pass it directly to your fetch headers.
       </td>
     </tr>
     <tr>
@@ -542,7 +560,8 @@ const response = await context.fetch("https://example.com/upload", {
         <code>(response: { ok, status }, name?: string) =&gt; void</code>
       </td>
       <td>
-        Call this right after every <code>doFetch</code> in your engine. If the
+        Call this right after every <code>doFetch</code> in your engine, apart
+        from redirects you asked for with <code>redirect: "manual"</code>. If the
         upstream returned a non-OK status (403, 429, 5xx, ...) it throws a
         structured <code>SentinelBreach</code> with a <code>status</code> of
         <code>"blocked"</code>, <code>"rate_limited"</code> or
@@ -583,8 +602,27 @@ const response = await context.fetch("https://example.com/upload", {
         <code>context?.emit?.(...)</code>.
       </td>
     </tr>
+    <tr>
+      <td><code>context.handlesChallenges</code></td>
+      <td><code>boolean | undefined</code></td>
+      <td>
+        <code>true</code> when the transport your engine is set to use drives a
+        real browser that gets through bot checks by itself, like 4play. Read
+        this instead of looking for a transport by name. It is
+        <code>undefined</code> on degoog versions without it, so read it as
+        <code>context?.handlesChallenges</code>.
+      </td>
+    </tr>
   </tbody>
 </table>
+<p>If your engine can search by region, export the codes it takes:</p>
+<pre><code>export const regions = ["BR", "GB", "US"];</code></pre>
+<p>
+  They feed the <strong>Region</strong> picker in <em>Settings, General</em>.
+  Stick to two letter codes, anything else is dropped. The picker mixes the
+  regions of every engine, so <code>context.region</code> can be one yours
+  never listed. Check it before you send it upstream.
+</p>
 <h3>Surfacing upstream failures</h3>
 <p>
   Engines used to silently <code>return []</code> on a 403 or 429, which made
@@ -596,7 +634,9 @@ const response = await context.fetch("https://example.com/upload", {
     After every <code>const response = await doFetch(...)</code>, call
     <code>context?.sentinel?.(response, this.name);</code>
     before reading the body. This converts non-OK HTTP into a structured throw
-    the orchestrator understands.
+    the orchestrator understands. With <code>redirect: "manual"</code> a 3xx is
+    not ok either, and <code>sentinel</code> calls it blocked, so only call it
+    there when the status isn't a redirect.
   </li>
   <li>
     If you have an outer <code>try / catch</code> that returns
@@ -623,6 +663,20 @@ if (html.includes("cf-challenge")) {
     { engine: this.name },
   );
 }</code></pre>
+<p>
+  A plain <code>Error</code> still counts as a failure, but the sidebar just
+  calls it <em>Network error</em>, whatever the message says. Your message goes
+  to the server log, not to the user. Use <code>context.engineError</code> when
+  you want to say what happened. That message also comes back from
+  <code>/api/search</code>, so keep keys out of it.
+</p>
+<p>
+  To report a timeout, throw <code>context.engineError("timeout", ...)</code> or
+  an error whose <code>name</code> ends in <code>TimeoutError</code>, and the
+  sidebar shows <em>Timed out</em>. Keeping such an error as the
+  <code>cause</code> of your own works too. <code>AbortSignal.timeout()</code>
+  already throws one, so let it through your <code>catch</code>.
+</p>
 <p>
   The <code>timeFilter</code> parameter passed to
   <code>executeSearch</code> will be one of these options: <code>"any"</code>,
@@ -683,6 +737,13 @@ if (html.includes("cf-challenge")) {
   <li>
     When the engine gets stopped, degoog keeps everything it emitted. That run
     is not cached, so the next search tries again.
+  </li>
+  <li>
+    Throwing after you have emitted works the same way. The results stay, the
+    run is not cached and the sidebar counts the engine as fine. Your error only
+    reaches the server log, so a rate limit hit halfway never shows as
+    <em>Rate limited</em>. If nothing was emitted yet, the error shows up as
+    usual.
   </li>
   <li>
     When <code>executeSearch</code> returns, the array you return sets the
@@ -788,9 +849,9 @@ async executeSearch(query, page = 1, timeFilter, context) {
 <p>
   Every engine also features an
   <strong>Outgoing HTTP client</strong> control in Settings then Engines. This
-  setting is stored per engine and can be set to <code>fetch</code>, system
-  <code>curl</code>, <code>auto</code>, or any custom
-  <a href="developer-transports.html">transport</a> you install from the Store.
+  setting is stored per engine and can be set to any of the built in
+  <a href="developer-transports.html">transports</a>, or any custom one you
+  install from the Store.
   You should still use <code>context.fetch</code> in your custom engines so this
   setting applies automatically.
 </p>
@@ -802,6 +863,18 @@ async executeSearch(query, page = 1, timeFilter, context) {
   <code>context.fetch</code> too, so the site sees one visitor instead of
   several. Pass <code>redirect: "manual"</code> when you only need the
   <code>Location</code> header.
+</p>
+<p>
+  Some pages arrive empty and fill themselves in afterwards. Pass
+  <code>match</code> along with your request to tell a browser transport what a
+  real result page looks like:
+</p>
+<pre><code>const response = await doFetch(url, { match: { domMatch: ".result" } });</code></pre>
+<p>
+  4play waits for that element before it hands you the page, and gives you the
+  page as it is if the element never shows up. Transports that only send the
+  request ignore <code>match</code>. The other fields are listed under
+  <a href="developer-transports.html">Transports</a>.
 </p>
 <p>
   <strong>Client exposure:</strong> The network indicator on extension cards in
