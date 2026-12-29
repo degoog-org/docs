@@ -173,6 +173,10 @@
     an optional <code>totalPages</code> number and an optional
     <code>searchType</code>.
   </li>
+  <li>
+    <strong>homeCards</strong> (optional, since 1.4.0) says the plugin puts cards on the
+    home page. See <a href="#home-cards">Cards on the home page</a>.
+  </li>
 </ul>
 <p>
   By default the results page hides its tabs while a command's output is
@@ -597,6 +601,10 @@ async getFieldOptions(key, values) {
     array is only filled when you set <code>waitForResults: true</code> on your
     plugin.
   </li>
+  <li>
+    <strong>homeCards</strong> (optional, since 1.4.0) says the plugin puts cards on the
+    home page. See <a href="#home-cards">Cards on the home page</a>.
+  </li>
 </ul>
 <p>
   The optional <strong>settingsId</strong> sets the key your settings are
@@ -720,6 +728,54 @@ async getFieldOptions(key, values) {
   returns only the glance panels. Slots also work on custom tabs. The
   client fetches the panels after a tab search and renders them in the
   same positions.
+</p>
+
+<h2 id="home-cards">Cards on the home page</h2>
+
+<p>
+  A plugin's <code>script.js</code> can add cards to <code>#main-home</code>. Those arrive after the page has painted. Set <code>homeCards</code> on the slot or command and degoog tells themes to leave room from the start (since 1.4.0). Older versions ignore the property.
+</p>
+
+<pre><code>export const slot = {
+  id: "my-plugin",
+  name: "My plugin",
+  position: "above-results",
+  isClientExposed: false,
+
+  homeCards: true,
+
+  trigger(query) {
+    return query.length &gt; 0;
+  },
+
+  async execute() {
+    return { html: "" };
+  },
+};</code></pre>
+
+<pre><code>(() =&gt; {
+  const main = document.getElementById("main-home");
+  const searching = new URLSearchParams(window.location.search).get("q");
+  if (!main || searching) return;
+
+  const card = document.createElement("div");
+  card.className = "my-plugin-card degoog-panel";
+  card.textContent = "my-plugin";
+  main.append(card);
+})();</code></pre>
+
+<p>
+  Use a function when it depends on settings, such as an API key. It returns a boolean or a Promise of one, and degoog calls it while rendering the home page, so keep it cheap. degoog skips disabled plugins.
+</p>
+
+<pre><code>apiKey: "",
+
+homeCards() {
+  return Boolean(this.apiKey);
+},</code></pre>
+
+<p>
+  Only say yes when a card will show. If none appears within 2.5 seconds, the page drops the space again, and visitors see it move.
 </p>
 
 <h2 id="search-result-tabs">Search result tabs</h2>
