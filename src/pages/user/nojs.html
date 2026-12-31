@@ -293,9 +293,9 @@ location / {
 <div class="block-note">
   <p>
     <strong>POST search works here too.</strong>
-    With the instance-wide <code>postMethodEnabled</code> setting on, the search
-    form, tabs, page numbers and retry all POST, so the query stays out of the
-    URL. The catch is that going back or refreshing makes the browser ask
+    It follows your own <strong>Use POST for searches</strong> switch. If you
+    never touched it, it follows the instance defaults. The search form, tabs,
+    page numbers and retry all POST, so the query stays out of the URL. The catch is that going back or refreshing makes the browser ask
     whether to send the form again. Themes with their own no-JS tabs or
     pagination keep plain links until they use <code>post_form</code>.
   </p>
