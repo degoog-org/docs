@@ -362,11 +362,14 @@
       <td>Freezes animated GIFs in the image grid.</td>
     </tr>
     <tr>
-      <td>Use POST method for search requests</td>
+      <td>Use POST for searches</td>
       <td>Off</td>
       <td>
-        Sends your query in a request body instead of the URL, so it never lands
-        in browser history or proxy logs. Not compatible with streaming results.
+        Sends your query in the request body, so it stays out of the address bar
+        and proxy logs. If Degoog is your browser's default search engine, the
+        browser opens <code>/search?q=</code> itself. Over HTTPS Degoog catches
+        that before it leaves the browser, from your second visit on. Over plain
+        HTTP your proxy still sees it.
       </td>
     </tr>
     <tr>

@@ -147,7 +147,8 @@
   Each engine also gets a retry link. On the normal page that is a fetch in the
   background. Here it is an ordinary link back to
   <code>/nojs/search</code> with a <code>retry=</code> parameter, carrying your
-  query, tab, page and filters with it. The server re-runs that one engine
+  query, tab, page and filters with it. With POST search on it is a button that
+  sends the same things in the request body. The server re-runs that one engine
   without its cache, merges the fresh results with what the others already
   returned and sends the page back. Worth knowing: after a retry the page links
   disappear, because a single-engine retry does not tell the server how many
@@ -291,13 +292,11 @@ location / {
 </div>
 <div class="block-note">
   <p>
-    <strong>POST search is honoured, but it cannot hide everything.</strong>
-    With the instance-wide POST search setting on, the no-JS search forms POST
-    and <code>/nojs/search</code> accepts them, so your query stays out of the
-    URL on submit. Pagination and the result tabs are plain links, though, and
-    links can only carry a query string. The moment someone opens page two or
-    switches tab, the query is back in the address bar and in browser history.
-    Restoring that would need JavaScript, which is the one thing this page does
-    not have.
+    <strong>POST search works here too.</strong>
+    With the instance-wide <code>postMethodEnabled</code> setting on, the search
+    form, tabs, page numbers and retry all POST, so the query stays out of the
+    URL. The catch is that going back or refreshing makes the browser ask
+    whether to send the form again. Themes with their own no-JS tabs or
+    pagination keep plain links until they use <code>post_form</code>.
   </p>
 </div>
