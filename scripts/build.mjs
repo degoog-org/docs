@@ -1,30 +1,15 @@
-import { cp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allPages, developerPages, userPages } from "../src/data/pages.mjs";
+import { allPages, deprecatedPages, developerPages, movedPages, userPages } from "../src/data/pages.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = root;
 const obsoleteDist = join(root, "dist");
-const staleGeneratedPages = [
-  "aliases.html",
-  "autocomplete.html",
-  "developer-api.html",
-  "developer-environment-variables.html",
-  "developer-extension-development.html",
-  "engines.html",
-  "env.html",
-  "plugins.html",
-  "shortcuts.html",
-  "store.html",
-  "styling.html",
-  "themes.html",
-  "translations.html",
-  "transports.html"
-];
 const generatedOutputs = [
   ...allPages.map((page) => page.file),
-  ...staleGeneratedPages,
+  ...Object.keys(movedPages),
+  "deprecated",
   "style.css",
   "docs.js",
   "docs-ui.js",
@@ -60,23 +45,90 @@ const plainText = (html) =>
     .replace(/\s+/g, " ")
     .trim();
 
-function navItem(page) {
-  return `<a href="${page.file}" class="degoog-docs-nav-item" data-page="${page.file}">
+const rootFor = (file) => "../".repeat(file.split("/").length - 1);
+
+const idsIn = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+
+const readSource = (page) => readFile(join(root, page.source), "utf8");
+
+function banner(label, text) {
+  return `<div class="block-note block-important">
+  <span class="block-label">${label}</span>
+  <p>${text}</p>
+</div>`;
+}
+
+function pageBanner(page, base) {
+  if (page.newSystem) {
+    return banner(
+      "This is the new extension system",
+      `Plugins written the old way keep working. Their docs are under <a href="${base}deprecated/developer.html">Deprecated</a>.`
+    );
+  }
+
+  if (!deprecatedPages.includes(page)) return "";
+
+  const note = page.note ? ` ${escapeHtml(page.note)}` : "";
+  return banner(
+    "This is the old extension system",
+    `It keeps working and there is no plan to remove it. New plugins use <a href="${base}developer.html">the new system</a>.${note}`
+  );
+}
+
+async function hashForwarder(page) {
+  const target = movedPages[page.file];
+  if (!target) return "";
+
+  const ids = idsIn(await readSource(deprecatedPages.find((entry) => entry.file === target)));
+  return `
+    <script>
+      if (${JSON.stringify(ids)}.indexOf(location.hash.slice(1)) !== -1) {
+        location.replace("${target}" + location.search + location.hash);
+      }
+    </script>`;
+}
+
+function redirectPage(target) {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved - Degoog Docs</title>
+    <link rel="canonical" href="${target}" />
+    <script>
+      location.replace("${target}" + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=${target}" /></noscript>
+  </head>
+  <body>
+    <p><a href="${target}">This page moved</a></p>
+  </body>
+</html>
+`;
+}
+
+function navItem(page, base) {
+  return `<a href="${base}${page.file}" class="degoog-docs-nav-item" data-page="${page.file}">
               <i class="fa-solid ${page.icon} fa-lg"></i>
               <span class="degoog-docs-nav-item-name">${escapeHtml(page.navTitle)}</span>
             </a>`;
 }
 
-function navSection(title, pages) {
+function navSection(title, pages, base) {
   return `<div class="doc-nav-section">
             <div class="doc-nav-section-title">${escapeHtml(title)}</div>
-            ${pages.map(navItem).join("\n")}
+            ${pages.map((page) => navItem(page, base)).join("\n")}
           </div>`;
 }
 
-function renderPage(page, content) {
-  const mode = developerPages.some((entry) => entry.file === page.file) ? "developer" : "user";
-  const activeNav = mode === "developer" ? navSection("Developer docs", developerPages) : navSection("User docs", userPages);
+async function renderPage(page, content) {
+  const base = rootFor(page.file);
+  const mode = userPages.includes(page) ? "user" : "developer";
+  const activeNav =
+    mode === "developer"
+      ? `${navSection("Developer docs", developerPages, base)}
+          ${navSection("Deprecated", deprecatedPages, base)}`
+      : navSection("User docs", userPages, base);
   const userActive = mode === "user" ? "doc-mode-active" : "";
   const developerActive = mode === "developer" ? "doc-mode-active" : "";
 
@@ -85,7 +137,7 @@ function renderPage(page, content) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escapeHtml(page.title)}</title>
+    <title>${escapeHtml(page.title)}</title>${await hashForwarder(page)}
     <script>
       (function () {
         try {
@@ -97,12 +149,12 @@ function renderPage(page, content) {
         } catch (e) {}
       })();
     </script>
-    <link rel="icon" href="images/degoog-logo.png" />
-    <link rel="stylesheet" href="fontawesome/css/all.min.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="${base}images/degoog-logo.png" />
+    <link rel="stylesheet" href="${base}fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="${base}style.css" />
   </head>
   <body>
-    <div class="degoog-docs-layout" data-doc-mode="${mode}">
+    <div class="degoog-docs-layout" data-doc-mode="${mode}" data-doc-page="${page.file}" data-doc-root="${base}">
       <header class="degoog-docs-mobile-header">
         <button id="degoog-docs-burger" type="button" class="degoog-docs-btn degoog-docs-btn-burger" aria-label="Open navigation">
           <i class="fa-solid fa-bars"></i>
@@ -112,12 +164,12 @@ function renderPage(page, content) {
       <div class="degoog-docs-content">
         <aside class="degoog-docs-sidebar">
           <div class="degoog-docs-sidebar-brand">
-            <img src="images/degoog-logo.png" alt="degoog logo" class="degoog-docs-brand-img" onerror="this.style.display = 'none'" />
-            <a href="index.html" class="degoog-docs-brand-name">Degoog Docs</a>
+            <img src="${base}images/degoog-logo.png" alt="degoog logo" class="degoog-docs-brand-img" onerror="this.style.display = 'none'" />
+            <a href="${base}index.html" class="degoog-docs-brand-name">Degoog Docs</a>
           </div>
           <div class="doc-mode-switch" aria-label="Documentation mode">
-            <a href="index.html" data-doc-mode="user" class="doc-mode-option ${userActive}">User docs</a>
-            <a href="developer.html" data-doc-mode="developer" class="doc-mode-option ${developerActive}">Developer docs</a>
+            <a href="${base}index.html" data-doc-mode="user" class="doc-mode-option ${userActive}">User docs</a>
+            <a href="${base}developer.html" data-doc-mode="developer" class="doc-mode-option ${developerActive}">Developer docs</a>
           </div>
           <div class="degoog-docs-sidebar-search">
             <div class="doc-search-wrap">
@@ -136,14 +188,15 @@ function renderPage(page, content) {
           </div>
         </aside>
         <main class="degoog-docs-main">
+${pageBanner(page, base)}
 ${content}
         </main>
       </div>
       <div id="degoog-docs-backdrop" class="degoog-docs-backdrop"></div>
     </div>
-    <script src="search-index.js"></script>
-    <script src="docs.js"></script>
-    <script src="docs-ui.js"></script>
+    <script src="${base}search-index.js"></script>
+    <script src="${base}docs.js"></script>
+    <script src="${base}docs-ui.js"></script>
   </body>
 </html>
 `;
@@ -165,15 +218,21 @@ await cp(join(root, "assets", "fontawesome"), join(outDir, "fontawesome"), { rec
 const searchEntries = [];
 
 for (const page of allPages) {
-  const contentPath = join(root, page.source);
-  const content = await readFile(contentPath, "utf8");
-  await writeFile(join(outDir, page.file), renderPage(page, content), "utf8");
+  const content = await readSource(page);
+  const output = join(outDir, page.file);
+  await mkdir(dirname(output), { recursive: true });
+  await writeFile(output, await renderPage(page, content), "utf8");
   searchEntries.push({
     file: page.file,
-    title: page.navTitle,
+    title: deprecatedPages.includes(page) ? `${page.navTitle} (deprecated)` : page.navTitle,
     description: page.description,
     text: plainText(content)
   });
+}
+
+for (const [from, target] of Object.entries(movedPages)) {
+  if (allPages.some((page) => page.file === from)) continue;
+  await writeFile(join(outDir, from), redirectPage(target), "utf8");
 }
 
 await writeFile(

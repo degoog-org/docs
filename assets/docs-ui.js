@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
-  var page = window.location.pathname.split("/").pop() || "index.html";
-  if (!page || page === "") page = "index.html";
+  var layout = document.querySelector(".degoog-docs-layout");
+  var page = layout ? layout.getAttribute("data-doc-page") : "";
   document.querySelectorAll(".degoog-docs-nav-item").forEach(function (link) {
-    if (link.getAttribute("href") === page) {
+    if (link.getAttribute("data-page") === page) {
       link.classList.add("degoog-docs-nav-active");
     }
   });

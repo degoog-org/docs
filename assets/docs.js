@@ -20,10 +20,9 @@
     return div.innerHTML;
   }
 
-  var currentPage = function () {
-    var parts = window.location.pathname.split("/").filter(Boolean);
-    var last = parts.length ? parts[parts.length - 1] : "";
-    return last.indexOf(".html") === -1 ? "index.html" : last;
+  var layoutData = function () {
+    var layout = qs(".degoog-docs-layout");
+    return layout ? layout.dataset : {};
   };
 
   var countHits = function (lowerText, qLower) {
@@ -132,16 +131,16 @@
     }
 
     var qLower = q.toLowerCase();
-    var here = currentPage();
+    var page = layoutData();
     var results = [];
 
     SEARCH_INDEX.forEach(function (entry) {
-      if (entry.file === here) return;
+      if (entry.file === page.docPage) return;
       var haystack = entry.title + " " + (entry.description || "") + " " + entry.text;
       var hits = countHits(haystack.toLowerCase(), qLower);
       if (!hits) return;
       results.push({
-        url: entry.file,
+        url: page.docRoot + entry.file,
         title: entry.title || entry.file,
         hits: hits,
         snippet: makeSnippet(entry.text, qLower, 45) || escapeHtml(entry.description || ""),

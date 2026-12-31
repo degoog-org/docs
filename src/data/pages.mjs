@@ -125,18 +125,11 @@ export const developerPages = [
   {
     file: "developer.html",
     title: "Extension Development - Degoog Docs",
-    navTitle: "Extension development",
+    navTitle: "Start here",
     icon: "fa-puzzle-piece",
-    source: "src/pages/developer/extension-development.html",
-    description: "Build plugins, bang commands, slots, routes, middleware, and search bar actions."
-  },
-  {
-    file: "developer-nojs.html",
-    title: "No-JS Support - Degoog Docs",
-    navTitle: "No-JS support",
-    icon: "fa-plug-circle-check",
-    source: "src/pages/developer/nojs.html",
-    description: "Opt slots, commands and theme templates into the script-free /nojs page."
+    source: "src/pages/developer/start.html",
+    description: "The new extension system, and the order to learn it in.",
+    newSystem: true
   },
   {
     file: "developer-engines.html",
@@ -220,4 +213,44 @@ export const developerPages = [
   }
 ];
 
-export const allPages = [...userPages, ...developerPages];
+export const deprecatedPages = [
+  {
+    file: "deprecated/developer.html",
+    title: "Plugins (deprecated) - Degoog Docs",
+    navTitle: "Plugins",
+    icon: "fa-puzzle-piece",
+    source: "src/pages/deprecated/extension-development.html",
+    description: "Plugins written the old way: bang commands, slots, routes, middleware, and search bar actions.",
+    was: "developer.html"
+  },
+  {
+    file: "deprecated/developer-nojs.html",
+    title: "No-JS Support (deprecated) - Degoog Docs",
+    navTitle: "No-JS support",
+    icon: "fa-plug-circle-check",
+    source: "src/pages/deprecated/nojs.html",
+    description: "Opt slots, commands and theme templates into the script-free /nojs page, the old way.",
+    was: "developer-nojs.html",
+    note: "The theme overrides on this page still apply to every theme."
+  }
+];
+
+export const movedPages = {
+  ...Object.fromEntries(deprecatedPages.map((page) => [page.was, page.file])),
+  "aliases.html": "developer-aliases.html",
+  "autocomplete.html": "developer-autocomplete.html",
+  "developer-api.html": "api.html",
+  "developer-environment-variables.html": "environment-variables.html",
+  "developer-extension-development.html": "developer.html",
+  "engines.html": "developer-engines.html",
+  "env.html": "environment-variables.html",
+  "plugins.html": "developer.html",
+  "shortcuts.html": "developer-shortcuts.html",
+  "store.html": "developer-plugins-themes-store.html",
+  "styling.html": "developer-styling.html",
+  "themes.html": "developer-themes.html",
+  "translations.html": "developer-translations.html",
+  "transports.html": "developer-transports.html"
+};
+
+export const allPages = [...userPages, ...developerPages, ...deprecatedPages];

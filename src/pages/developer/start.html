@@ -1,0 +1,35 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Extension development</h1>
+  <p class="doc-page-desc">
+    A plugin is an <code>index.jsx</code> with one <code>ctx</code> and ready
+    made components. Needs degoog 1.4.0 or newer.
+  </p>
+</div>
+
+<p>
+  These pages are being written. This is the order to read them in if you have
+  never written an extension.
+</p>
+
+<ol>
+  <li><strong>Your first extension.</strong> A bang command in one file, installed and answering a search.</li>
+  <li><strong>Showing things.</strong> The components, their variants, and when plain HTML is enough.</li>
+  <li><strong>ctx.</strong> The one object your code gets: the query, settings, translations, fetch and cache.</li>
+  <li><strong>Settings.</strong> Declare a field once, read it from <code>ctx.settings</code>, keep keys secret.</li>
+  <li><strong>Panels around the results.</strong> Where a panel can sit and when it shows.</li>
+  <li><strong>Loading more.</strong> Routes, and a button that fetches from one.</li>
+  <li><strong>Your own styles.</strong> <code>index.css</code> for your extension, <code>page.css</code> for the whole page, and the theme's variables.</li>
+  <li><strong>Code in the browser.</strong> <code>.client.jsx</code> components, <code>state</code>, page scripts and workers.</li>
+  <li><strong>Images and privacy.</strong> Show a remote image without giving away the visitor's IP.</li>
+  <li><strong>Translations.</strong> <code>locales/</code> and <code>ctx.t</code>.</li>
+  <li><strong>Everything else a plugin can hook.</strong> Search tabs, search bar buttons, interceptors and middleware.</li>
+  <li><strong>Without JavaScript.</strong> What your extension shows on <code>/nojs</code>.</li>
+  <li><strong>Check and publish.</strong> <code>degoog-cli doctor</code>, your store entry and its minimum degoog version.</li>
+  <li><strong>Moving an old plugin.</strong> <code>degoog-cli migrate</code>, the <code>deprecated/</code> folder, and who gets which version.</li>
+  <li><strong>Themes and new plugins.</strong> The line in <code>theme.json</code> that gives a theme the new versions.</li>
+</ol>
+
+<p>
+  Engines, autocomplete, transports, favicon providers and shortcuts keep the
+  shape they have. Their pages in the sidebar still apply.
+</p>

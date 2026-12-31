@@ -15,10 +15,12 @@ The server defaults to `http://127.0.0.1:4173`. Set `PORT=4174 npm run serve` to
 
 ## Editing pages
 
-Add or edit HTML fragments under `src/pages/user/` or `src/pages/developer/`. Keep page chrome, search, sidebar, scripts, and theme controls out of those fragments; the build script adds the shared shell.
+Add or edit HTML fragments under `src/pages/user/`, `src/pages/developer/` or `src/pages/deprecated/`. Keep page chrome, search, sidebar, scripts, and theme controls out of those fragments; the build script adds the shared shell.
 
 When adding a page, add one entry to `src/data/pages.mjs`. The generated cross-document search index uses the combined list, while each generated page renders only the sidebar section for its active docs mode.
 
 Never edit generated root pages by hand. Update `src/pages/`, `src/data/pages.mjs`, or `assets/`, then run `npm run build`.
 
-The build also removes known stale legacy root pages from the previous static docs layout so old generated HTML does not survive a root-served replacement.
+`src/pages/deprecated/` holds the docs for the old extension system. The build adds the warning at the top of those pages, so don't write one into a fragment.
+
+When a page moves, add its old file name to `movedPages` in `src/data/pages.mjs`. The build writes a redirect there, so bookmarks keep working.
