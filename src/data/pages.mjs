@@ -284,6 +284,14 @@ export const developerPages = [
     description: "Create full UI themes, templates, assets, and theme settings."
   },
   {
+    file: "developer-theming-plugins.html",
+    title: "Styling Plugins From a Theme - Degoog Docs",
+    navTitle: "Styling plugins",
+    icon: "fa-wand-magic-sparkles",
+    source: "src/pages/developer/theming-plugins.html",
+    description: "Restyle components and single plugins from a theme, one CSS file each, with \"toolkit\": 1 in theme.json."
+  },
+  {
     file: "developer-nojs-themes.html",
     title: "No-JS Themes - Degoog Docs",
     navTitle: "No-JS themes",
@@ -385,7 +393,7 @@ export const developerOutline = [
   {
     title: "Themes",
     icon: "fa-palette",
-    files: ["developer-themes.html", "developer-nojs-themes.html", "developer-styling.html"]
+    files: ["developer-themes.html", "developer-theming-plugins.html", "developer-nojs-themes.html", "developer-styling.html"]
   },
   {
     title: "Engines and more",
