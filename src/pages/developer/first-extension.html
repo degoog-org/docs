@@ -38,6 +38,11 @@ export default extension({
   Search <code>!hello world</code> and it greets the world instead.
 </p>
 <p>
+  The output of the degoog process has a line for it from the start,
+  <code>Loaded hello (!hello)</code>. Look for it whenever you're not sure your
+  file was picked up.
+</p>
+<p>
   Degoog reads plugins when it starts, so restart it after every change to your
   code.
 </p>
@@ -83,10 +88,20 @@ export default extension({
 
 <h2 id="nothing">If nothing happens</h2>
 <p>
-  A broken file looks like "Unknown command" in the browser. The reason is in
-  the output of the degoog process, so search it for the name of your folder,
-  <code>hello</code>. Errors about other things can sit around it.
+  Search the output of the degoog process for the name of your folder,
+  <code>hello</code>. Errors about other things can sit around yours.
 </p>
+
+<h3 id="empty">A heading with nothing under it</h3>
+<p>
+  <code>execute</code> gave nothing back. When its body is inside
+  <code>{ }</code>, you have to write <code>return</code>. The log says this
+  once you search:
+  <code>the command gave back nothing. Is there a return missing?</code>
+</p>
+
+<h3 id="unknown">"Unknown command", or somebody else's answer</h3>
+<p>Your command isn't there. The log says why.</p>
 <table>
   <thead>
     <tr>
@@ -96,8 +111,11 @@ export default extension({
   </thead>
   <tbody>
     <tr>
-      <td><code>Could not read .../index.jsx</code></td>
-      <td>A typo. The lines under it point at the spot.</td>
+      <td><code>Failed to load .../index.jsx</code></td>
+      <td>
+        Read the lines under it. For a typo they show your code with a mark
+        under the spot.
+      </td>
     </tr>
     <tr>
       <td><code>command needs a trigger</code></td>
@@ -112,10 +130,7 @@ export default extension({
     </tr>
     <tr>
       <td><code>is not loaded, because nothing in it comes from "degoog"</code></td>
-      <td>
-        Add the <code>import</code> line at the top. If you also see
-        <code>Could not read</code>, fix that typo instead.
-      </td>
+      <td>Add the <code>import</code> line at the top.</td>
     </tr>
     <tr>
       <td><code>has no command, because "hello" belongs to ...</code></td>
