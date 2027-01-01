@@ -34,17 +34,24 @@ export default extension({
 
 <h2 id="run">Run it</h2>
 <p>
-  Restart degoog and search <code>!hello</code>. A card says "Hello, friend."
-  Search <code>!hello world</code> and it greets the world instead.
+  Restart degoog with <code>DEGOOG_WATCH=true</code> and search
+  <code>!hello</code>. A card says "Hello, friend." Search
+  <code>!hello world</code> and it greets the world instead. In Docker, add the
+  variable with <code>-e</code>, or under <code>environment</code> in your
+  compose file.
 </p>
 <p>
-  The output of the degoog process has a line for it from the start,
+  While degoog is watching, you save a file and the next search runs the new
+  version. Reload the page in your browser to see it. A save with a mistake
+  leaves the last working version running, and the log says so. Without the
+  variable, restart degoog after every change.
+</p>
+<p>
+  The output of the degoog process has a line for your plugin,
   <code>Loaded hello (!hello)</code>. Look for it whenever you're not sure your
-  file was picked up.
-</p>
-<p>
-  Degoog reads plugins when it starts, so restart it after every change to your
-  code.
+  file was picked up. In Docker, <code>docker logs degoog</code> shows the
+  output. Other setups are under
+  <a href="environment-variables.html#viewing-server-logs">Viewing server logs</a>.
 </p>
 
 <h2 id="what">What you wrote</h2>
@@ -100,6 +107,13 @@ export default extension({
   <code>the command gave back nothing. Is there a return missing?</code>
 </p>
 
+<h3 id="unchanged">Your change doesn't show</h3>
+<p>
+  While degoog is watching, a save with a mistake changes nothing on screen.
+  The log says <code>so the last working version keeps running</code> and shows
+  the mistake. If degoog isn't watching, restart it.
+</p>
+
 <h3 id="unknown">"Unknown command", or somebody else's answer</h3>
 <p>Your command isn't there. The log says why.</p>
 <table>
@@ -114,7 +128,7 @@ export default extension({
       <td><code>Failed to load .../index.jsx</code></td>
       <td>
         Read the lines under it. For a typo they show your code with a mark
-        under the spot.
+        where degoog got lost. The mistake is there or just above.
       </td>
     </tr>
     <tr>
@@ -134,7 +148,10 @@ export default extension({
     </tr>
     <tr>
       <td><code>has no command, because "hello" belongs to ...</code></td>
-      <td>Another extension has your trigger. Pick a different one.</td>
+      <td>
+        Another extension has your trigger, or degoog itself does, as with
+        <code>help</code>. Pick a different one.
+      </td>
     </tr>
   </tbody>
 </table>

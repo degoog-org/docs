@@ -8,8 +8,8 @@
 
 <h2 id="example">A dice roller</h2>
 <p>
-  Make <code>data/plugins/dice/index.jsx</code>, restart degoog and search
-  <code>!dice</code>.
+  Make <code>data/plugins/dice/index.jsx</code> and search <code>!dice</code>.
+  If degoog isn't watching for saves, restart it first.
 </p>
 <pre><code>import { Accordion, Badge, Card, Grid, List, Stat, extension } from "degoog";
 
@@ -73,7 +73,12 @@ export default extension({
     </tr>
     <tr>
       <td><code>List</code></td>
-      <td>One row under the other. An empty list shows nothing.</td>
+      <td>
+        One row under the other. A row is text or any JSX, so one of them can
+        look different:
+        <code>&lt;List items={["Thursday", &lt;strong class="today"&gt;Friday&lt;/strong&gt;]} /&gt;</code>
+        An empty list shows nothing.
+      </td>
       <td><code>items</code>, an array</td>
     </tr>
     <tr>
@@ -109,7 +114,9 @@ export default extension({
 <ul>
   <li>
     An icon name like <code>droplet</code> means the solid icon. For another
-    style write both classes, such as <code>fa-brands fa-github</code>.
+    style write both classes, such as <code>fa-brands fa-github</code>. The
+    names are Font Awesome's free icons, which you can
+    <a href="https://fontawesome.com/search?ic=free" class="external" target="_blank" rel="noopener">search on their site</a>.
   </li>
   <li>
     <code>columns</code> is the most a <code>Grid</code> will use. On a narrow
