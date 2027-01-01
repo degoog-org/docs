@@ -121,10 +121,15 @@
     engine. Panels that don't need results show straight away either way.
   </li>
   <li>
-    Streaming is <strong>not compatible</strong> with the POST search method. If you turn on POST in your search
-    options, streaming will stop applying to you.
+    Streaming works the same with <strong>Use POST for searches</strong> on.
   </li>
 </ul>
+<p>
+  <strong>Compress results</strong> sits in <em>Settings, Server, Search
+  options</em> and works with streaming off too. It's on Brotli out of the box,
+  which takes a streamed search across 10 engines from about 306 KB down to 22
+  KB. You can switch to Zstandard or Gzip, or turn it off.
+</p>
 
 <h2 id="rate-limit">Rate limiting</h2>
 <p>

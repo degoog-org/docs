@@ -1,16 +1,17 @@
 <div class="doc-page-header">
-  <h1><a href="developer.html">Degoog</a> No-JS support</h1>
+  <h1><a href="../developer.html">Degoog</a> No-JS for old plugins</h1>
   <p class="doc-page-desc">
-    Opting a slot, a command or a theme into the script-free page at
-    <code>/nojs</code>.
+    Opting an old plugin's slot or command into the script-free page at
+    <code>/nojs</code>. Theming that page is on
+    <a href="../developer-nojs-themes.html">No-JS themes</a>.
   </p>
 </div>
 
 <p>
   <code>/nojs</code> is a second, server-rendered search page that ships no
   JavaScript. What it is and how an admin turns it on is covered in
-  <a href="nojs.html">The no-JS page</a>. This page is the contract your
-  extension codes against.
+  <a href="../nojs.html">The no-JS page</a>. This page is the contract your
+  old plugin codes against.
 </p>
 
 <h2 id="default-deny">Default deny, and why</h2>
@@ -84,9 +85,10 @@
   same classes, open by default.
 </p>
 <p>
-  Panels keep their <code>data-slot</code> attribute, so the CSS you already
-  wrote against <code>[data-slot="my-panel"]</code> applies here too. Your
-  <code>style.css</code> is loaded on the no-JS page like any other page.
+  Panels keep their <code>data-slot</code> attribute, so theme CSS and custom
+  CSS written against <code>[data-slot="my-panel"]</code> apply here too. Your
+  plugin's <code>style.css</code> does not, because the no-JS page loads no
+  plugin CSS.
 </p>
 <p>
   A slot that has not opted in is skipped in silence. Nobody asked for the
@@ -214,211 +216,4 @@
   <code>/nojs</code> gets the notice. That notice is the feature working. If
   your command is in this category, leave the flag off and let the page tell the
   truth about it.
-</p>
-
-<h2 id="themes">Theme overrides</h2>
-<p>
-  The no-JS page is built out of the same shells and partials your theme already
-  ships. It loads <code>index.html</code> and <code>search.html</code>, fills
-  the empty <code>#id</code> containers in them server side the way the client
-  fills them at runtime, and renders the partials named in your
-  <code>theme.json</code>. Restyle the normal page and the no-JS page follows.
-  You do not have to write it twice.
-</p>
-<p>
-  Where a section genuinely cannot survive without scripts, drop a
-  <code>nojs/&lt;name&gt;.html</code> file into your theme folder. There is
-  nothing to add to <code>theme.json</code>. Each name resolves down four tiers
-  and stops at the first hit.
-</p>
-<ol>
-  <li>your theme's <code>nojs/&lt;name&gt;.html</code></li>
-  <li>the default theme's <code>nojs/&lt;name&gt;.html</code></li>
-  <li>
-    your theme's own template for that name, through the <code>html</code> or
-    <code>templates</code> map in your <code>theme.json</code>
-  </li>
-  <li>the default theme's template for that name</li>
-</ol>
-<p>
-  Tier three is the one that matters. Ship a <code>result.html</code> and no
-  <code>nojs/</code> folder and <code>/nojs</code> uses <em>your</em> result
-  card, not degoog's.
-</p>
-<pre><code>my-theme/
-  theme.json
-  style.css
-  search-templates/
-    result.html       &lt;- used on both pages
-  nojs/
-    tabs.html         &lt;- only if you need a different filter form</code></pre>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Where it comes from</th>
-      <th>What it is</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>layout</code></td>
-      <td><code>html.layout</code></td>
-      <td>
-        The HTML shell. The same one the normal page uses, with its scripts
-        stripped and the no-JS stylesheets added.
-      </td>
-    </tr>
-    <tr>
-      <td><code>index</code></td>
-      <td><code>html.index</code></td>
-      <td>The home shell. Its empty containers are filled server side.</td>
-    </tr>
-    <tr>
-      <td><code>search</code></td>
-      <td><code>html.search</code></td>
-      <td>The results shell, containers and all.</td>
-    </tr>
-    <tr>
-      <td><code>home-header</code></td>
-      <td><code>templates.home-header</code></td>
-      <td>The settings gear, dropped into <code>#header</code>.</td>
-    </tr>
-    <tr>
-      <td><code>home-search</code></td>
-      <td><code>templates.home-search</code></td>
-      <td>
-        The home search form. It is already a real
-        <code>&lt;form&gt;</code>; the server only rewrites its
-        <code>action</code> and <code>method</code> and removes the
-        feeling-lucky button, which cannot work here.
-      </td>
-    </tr>
-    <tr>
-      <td><code>home-footer</code></td>
-      <td><code>templates.home-footer</code></td>
-      <td>
-        Version, repo and docs links. The server appends one more link back to
-        the full app.
-      </td>
-    </tr>
-    <tr>
-      <td><code>search-header</code></td>
-      <td><code>templates.search-header</code></td>
-      <td>
-        Small logo plus the results search bar. The bar is not a form on the
-        normal page, so the server wraps it in one, names the input
-        <code>q</code> and makes the submit button a real submit button.
-      </td>
-    </tr>
-    <tr>
-      <td><code>result</code></td>
-      <td><code>templates.result</code></td>
-      <td>
-        One web result, favicon, engine tags, insecure badge and video overlay
-        included. The actions menu collapses because the server passes
-        <code>show_actions: false</code>.
-      </td>
-    </tr>
-    <tr>
-      <td><code>image-card</code></td>
-      <td><code>templates.image-card</code></td>
-      <td>
-        One tile in the image grid, wrapped in a link since the lightbox needs
-        scripts. Video searches use <code>result</code>, exactly as the normal
-        page does.
-      </td>
-    </tr>
-    <tr>
-      <td><code>logo</code></td>
-      <td><code>nojs/logo.html</code></td>
-      <td>
-        The home logo. The default theme renders its letters in binary in a
-        monospace face here, which is a deliberate difference rather than a
-        thing to inherit.
-      </td>
-    </tr>
-    <tr>
-      <td><code>tabs</code></td>
-      <td><code>nojs/tabs.html</code></td>
-      <td>
-        The tab row and the filter form. The normal tools panel is
-        <code>&lt;button&gt;</code>s driving dropdowns, so this one is a
-        <code>&lt;details&gt;</code> whose <code>&lt;summary&gt;</code> is
-        <code>#results-tabs</code>, with a real <code>&lt;form&gt;</code> of
-        <code>&lt;select&gt;</code>s below it. Same class names as the normal
-        one, so the same CSS applies.
-      </td>
-    </tr>
-    <tr>
-      <td><code>pagination</code></td>
-      <td><code>nojs/pagination.html</code></td>
-      <td>
-        Page links. The client builds pagination in code, so there is no normal
-        template to inherit. Only rendered when there is more than one page.
-      </td>
-    </tr>
-  </tbody>
-</table>
-<p>
-  Two kinds of placeholder appear in these files.
-  <code>__UPPER_SNAKE__</code> tokens are substituted by the server:
-  <code>__PAGE_CONTENT__</code> and <code>__BODY_CLASS__</code> in the layout,
-  and <code>__THEME_CSS__</code>, <code>__CUSTOM_CSS__</code>,
-  <code>__LANG_ATTR__</code>, <code>__THEME_ATTRS__</code>,
-  <code>__RTL_SUPPORT__</code> and <code>__APP_VERSION__</code> in the head.
-  <code>__PLUGIN_ASSETS__</code> and <code>__THEME_TEMPLATES__</code> resolve to
-  nothing, because neither has anything to do on a page with no client code.
-  Alongside them, result, tab, filter and pagination templates use the same
-  small mustache-style engine as the rest of the theme system, with
-  <code>{{ value }}</code>, <code>{{#if key}}</code>,
-  <code>{{^if key}}</code> and <code>{{#each list}}</code>. Values are HTML
-  escaped for you. Translated strings use
-  <code>{{t:namespace.key}}</code>, and <code>__THEME_PATH__</code> resolves to
-  your theme's asset directory as it does everywhere else.
-</p>
-<h3 id="override-failures">When an override does not load</h3>
-<p>
-  Overrides are matched by exact filename. Name a file something degoog never
-  asks for and the page still works, quietly, using the tier below. It warns
-  twice over rather than leaving no trace.
-</p>
-<ul>
-  <li>
-    The first time a theme's <code>nojs/</code> folder is read, any
-    <code>.html</code> file in it that is not one of the names above produces a
-    warning naming the stray files and the names degoog accepts. This is the
-    typo case, and it is the one that used to cost people an afternoon.
-  </li>
-  <li>
-    A file that is there but cannot be read or parsed warns on every load and
-    falls back to the tier below. Only the file genuinely being absent stays
-    quiet, because not overriding a template is the normal case.
-  </li>
-</ul>
-
-<div class="block-note">
-  <p>
-    <strong>You do not have to strip your own scripts.</strong> Every template
-    the no-JS page renders, the layout included, is run through a sanitiser that
-    removes <code>&lt;script&gt;</code> blocks, inline <code>on*=</code>
-    handlers and module preloads before anything else touches it. That is why
-    your normal <code>layout.html</code> can be reused unchanged. It also means
-    a section that only works once a script hydrates it will render empty rather
-    than render broken, so check what your template looks like with its
-    behaviour taken away. The one thing the sanitiser cannot clean is slot and
-    command HTML, which is why those are opt-in.
-  </p>
-</div>
-<p>
-  The CSS bot check needs nothing from your layout either. When the admin turns
-  it on, the server injects the signed stylesheet link before
-  <code>&lt;/head&gt;</code> itself, along with the no-JS and icon stylesheets.
-</p>
-<p>
-  Dark mode needs nothing from you. The page ships no theme switcher and no
-  cookie, so <code>prefers-color-scheme</code> in the core stylesheet decides,
-  unless the admin set an instance default theme. If your
-  <code>style.css</code> hardcodes light colours, the no-JS page is where that
-  shows up first.
 </p>

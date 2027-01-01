@@ -1,0 +1,198 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Styling plugins from a theme</h1>
+  <p class="doc-page-desc">
+    Your theme can give one plugin, or every card on the page, a look of its
+    own. One CSS file each. Needs degoog 1.4.0 or newer.
+  </p>
+</div>
+
+<p>
+  Plugins built with the <a href="components/index.html">components</a> draw
+  their cards, tabs and badges with the same class names, so a theme can restyle
+  them. The files below are plain CSS.
+</p>
+
+<figure class="doc-shot">
+  <img class="doc-shot-light" src="images/screenshots/guide/theme-plugin-files-light.webp"
+    alt="A film panel twice. On the right the poster and the title are bigger and the cast cards have square corners." loading="lazy" />
+  <img class="doc-shot-dark" src="images/screenshots/guide/theme-plugin-files-dark.webp"
+    alt="A film panel twice. On the right the poster and the title are bigger and the cast cards have square corners." loading="lazy" />
+  <figcaption>Left, the built-in look. Right, the same panel with the two files from this page. The film is made up.</figcaption>
+</figure>
+
+<h2 id="folder">The folder</h2>
+<pre><code>my-theme/
+  theme.json
+  style.css
+  components/
+    card.css
+  plugins/
+    tmdb-slot.css</code></pre>
+<p>
+  <code>components/</code> and <code>plugins/</code> are names to keep things
+  tidy. degoog only reads what <code>style.css</code> imports.
+</p>
+
+<h2 id="toolkit">theme.json</h2>
+<pre data-file="theme.json"><code>{
+  "name": "My theme",
+  "css": "style.css",
+  "toolkit": 1
+}</code></pre>
+<p>
+  Some plugins come in two versions, an old one and a new one.
+  <code>"toolkit": 1</code> says your theme is made for the new one. Without
+  that line degoog draws the old one, and what you wrote for the new one may
+  match nothing. A plugin with only a new version looks the same either way.
+  The old versions are planned to go in March 2027, so give your theme that line
+  before then.
+</p>
+
+<h2 id="style-css">style.css</h2>
+<pre data-file="style.css"><code>@import url("components/card.css");
+@import url("plugins/tmdb-slot.css");</code></pre>
+<p>
+  Keep the imports at the top. CSS skips an <code>@import</code> that comes
+  after a rule, and you get no error.
+</p>
+<p>
+  List every file here instead of importing one from another. Inside an
+  imported file, the two ways of writing <code>@import</code> look in different
+  folders.
+</p>
+
+<h2 id="component">One file for a component</h2>
+<p><code>components/card.css</code> squares off the corners of every card.</p>
+<pre data-file="components/card.css"><code>[data-ext] .degoog-card {
+  border-radius: 0;
+}</code></pre>
+<p>
+  <code>[data-ext]</code> is the box degoog puts around whatever a plugin or a
+  command shows. Without it the rule also styles degoog's own pages, which use
+  many of the same classes. Inside a plugin it can also lose to a rule of
+  degoog's. The border of a tag under a plugin's result, for one, only changes
+  with <code>[data-ext] .degoog-badge--engine-tag</code>. Write both selectors
+  to style both places.
+</p>
+
+<h2 id="plugin">One file for a plugin</h2>
+<p>
+  <code>plugins/tmdb-slot.css</code> gives the film panel of the TMDb plugin a
+  bigger poster and title.
+</p>
+<pre data-file="plugins/tmdb-slot.css"><code>[data-ext$="tmdb-slot"] {
+  .tm-poster {
+    width: 8.5rem;
+    height: 12.75rem;
+  }
+
+  .tm-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+  }
+
+  @media (max-width: 767px) {
+    .tm-poster {
+      width: 6rem;
+      height: 9rem;
+    }
+
+    .tm-title {
+      font-size: 1.5rem;
+    }
+  }
+}</code></pre>
+<ul>
+  <li>
+    <code>data-ext</code> holds the name of the plugin's folder. The store
+    installs into a long one, such as
+    <code>degoog-org-official-extensions-tmdb-slot</code>, so match the end with
+    <code>$=</code>.
+  </li>
+  <li>
+    <code>$=</code> only looks at the end, so <code>[data-ext$="rss"]</code> also
+    matches <code>freshrss</code>. Write <code>$="-rss"</code> if you mean the
+    store's <code>rss</code> alone.
+  </li>
+  <li>
+    <code>.tm-title</code> and the like belong to the plugin. Find them with
+    your browser's inspector. They can change when the plugin does.
+  </li>
+  <li>
+    Your rules win over the plugin's <code>index.css</code>, because the theme
+    loads after it and <code>[data-ext]</code> adds weight. A plugin's
+    <code>page.css</code> is different, it loads after your theme.
+  </li>
+</ul>
+
+<p>
+  For a whole theme split up like this, look at
+  <a href="https://github.com/degoog-org/official-extensions/tree/main/themes/second-opinion" target="_blank" rel="noopener">second-opinion</a>
+  in the official store.
+</p>
+
+<h2 id="addresses">Images and fonts</h2>
+<p>
+  An address in <code>url()</code> starts at your theme's folder, also in a file
+  inside <code>components/</code> or <code>plugins/</code>. Ordinary CSS would
+  start at the file.
+</p>
+<pre><code>background-image: url("images/film.svg");</code></pre>
+<p>
+  That reads <code>my-theme/images/film.svg</code>.
+  <code>../images/film.svg</code> finds nothing.
+</p>
+
+<h2 id="import">The short @import</h2>
+<p>
+  <code>@import "plugins/tmdb-slot.css";</code> works too since 1.4.0. Older
+  versions only load the <code>url()</code> form, so use that one if your theme
+  should work on them.
+</p>
+
+<h2 id="reload">While you work</h2>
+<p>
+  Reload the page to see a change in <code>components/</code> or
+  <code>plugins/</code>. A change to <code>style.css</code> needs a restart of
+  degoog.
+</p>
+
+<h2 id="classes">Class names</h2>
+<p>
+  These are the ones to style. The <a href="components/index.html">component
+  library</a> shows what each one looks like.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Classes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Accordion</td><td><code>.degoog-accordion</code>, <code>.degoog-accordion-toggle</code>, <code>.degoog-accordion-body</code></td></tr>
+    <tr><td>Badge</td><td><code>.degoog-badge</code></td></tr>
+    <tr><td>Button</td><td><code>.degoog-btn</code>, <code>.degoog-btn--primary</code>, <code>.degoog-btn--secondary</code>, <code>.degoog-btn--danger</code>, <code>.degoog-link-btn</code>, <code>.degoog-icon-btn</code></td></tr>
+    <tr><td>Card</td><td><code>.degoog-card</code>, <code>.degoog-panel--slot-title</code> for the title, <code>.degoog-card-picture</code>, <code>.degoog-card-above</code>, <code>.degoog-card-link</code></td></tr>
+    <tr><td>Chart</td><td><code>.degoog-chart</code>, <code>.degoog-chart-plot</code>, <code>.degoog-chart-labels</code></td></tr>
+    <tr><td>Checkbox</td><td><code>.degoog-checkbox-wrap</code>, <code>.degoog-checkbox</code></td></tr>
+    <tr><td>Facts</td><td><code>.degoog-facts</code></td></tr>
+    <tr><td>Grid</td><td><code>.degoog-columns</code>, or <code>.degoog-strip</code> when it scrolls</td></tr>
+    <tr><td>Image</td><td><code>.degoog-image</code>, <code>.degoog-image--round</code></td></tr>
+    <tr><td>Input, Select, Textarea</td><td><code>.degoog-field</code>, <code>.degoog-field-label</code>, <code>.degoog-input</code>, <code>.degoog-select-wrap</code>. A number field's box is <code>.settings-num</code></td></tr>
+    <tr><td>List</td><td><code>.degoog-list</code>, <code>.degoog-empty</code> when there's nothing in it</td></tr>
+    <tr><td>Loading</td><td><code>.degoog-loading</code></td></tr>
+    <tr><td>Notice</td><td><code>.degoog-notice</code>, <code>.degoog-notice--info</code>, <code>.degoog-notice--success</code>, <code>.degoog-notice--warning</code>, <code>.degoog-notice--error</code></td></tr>
+    <tr><td>Popover</td><td><code>.degoog-popover</code></td></tr>
+    <tr><td>Progress</td><td><code>.degoog-progress</code>, <code>.degoog-progress-fill</code>, <code>.degoog-progress-label</code></td></tr>
+    <tr><td>Result</td><td><code>.degoog-result</code>, <code>.degoog-result--title</code>, <code>.degoog-result--cite</code>, <code>.degoog-result--snippet</code></td></tr>
+    <tr><td>Stat</td><td><code>.degoog-stat</code>, <code>.degoog-stat-label</code>, <code>.degoog-stat-value</code></td></tr>
+    <tr><td>Switch</td><td><code>.degoog-toggle-wrap</code>, <code>.degoog-toggle</code></td></tr>
+    <tr><td>Table</td><td><code>.degoog-table</code></td></tr>
+    <tr><td>Tabs</td><td><code>.degoog-tabs</code>, <code>.degoog-tab</code>. On <code>/nojs</code> each tab is a headed section, <code>.degoog-tab-section</code></td></tr>
+  </tbody>
+</table>
+<p>
+  A dialog is <code>dialog.ext-modal</code>, the same as degoog's own windows.
+  Icons are Font Awesome <code>&lt;i&gt;</code> elements.
+</p>

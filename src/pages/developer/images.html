@@ -1,0 +1,132 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Images and privacy</h1>
+  <p class="doc-page-desc">
+    A picture loaded from another site tells that site who is looking. degoog
+    handles most of them for you, and this page is the rest.
+  </p>
+</div>
+
+<h2 id="remote">A picture from somewhere else</h2>
+<p>
+  Write the address and that's it. A picture your server code draws, in a
+  command, a slot or a route that returns JSX, goes through degoog on its own.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Picture",
+  isClientExposed: false,
+  command: {
+    trigger: "picture",
+    execute: () =&gt; &lt;img src="https://example.com/cat.jpg" alt="A cat" width="300" /&gt;,
+  },
+});</code></pre>
+<p>
+  Put a real picture's address there and search <code>!picture</code>. The page
+  asks your degoog for the picture, and degoog fetches it, so the other site
+  sees your server and never the visitor. The address is signed, so nobody can
+  use your degoog to fetch something you didn't hand it.
+</p>
+<p>
+  <code>isClientExposed: false</code> tells the owner your extension never makes
+  a browser contact anybody else.
+</p>
+
+<h3 id="exposed">What the owner sees</h3>
+<p>
+  The card of an extension in Settings has a small network icon, which comes
+  from <code>isClientExposed</code>.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>You wrote</th>
+      <th>What it says</th>
+      <th>Icon</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>true</code></td>
+      <td>The visitor's browser contacts other sites itself.</td>
+      <td>Warning triangle</td>
+    </tr>
+    <tr>
+      <td><code>false</code></td>
+      <td>Everything goes through the server.</td>
+      <td>Tick</td>
+    </tr>
+    <tr>
+      <td>Nothing</td>
+      <td>You haven't said.</td>
+      <td>Info</td>
+    </tr>
+  </tbody>
+</table>
+<p>The next part is how to keep <code>false</code> true.</p>
+
+<h2 id="browser">When you sign it yourself</h2>
+<p>
+  What a <code>.client.jsx</code> component draws in the browser isn't covered,
+  even though its first drawing on the server is. Neither is an address in
+  <code>Response.json</code>, or in HTML you put in a <code>Response</code>
+  yourself. The browser can't sign anything, so do it on the server with
+  <code>ctx.signProxyUrl</code>. Say this is your <code>photo.client.jsx</code>.
+</p>
+<pre><code>export default function Photo({ picture }) {
+  return &lt;img src={picture} alt="" /&gt;;
+}</code></pre>
+<p>Import it in <code>index.jsx</code> and hand it the signed address.</p>
+<pre><code>execute: (_args, ctx) =&gt; (
+  &lt;Photo picture={ctx.signProxyUrl("https://example.com/cat.jpg")} /&gt;
+),</code></pre>
+<p>Or send it from your route.</p>
+<pre><code>handler: (_request, ctx) =&gt;
+  Response.json({ picture: ctx.signProxyUrl("https://example.com/cat.jpg") }),</code></pre>
+<p>
+  Addresses in your <code>.css</code> files are left alone, so never point one
+  at another site. Videos, sound and frames can't go through the proxy, it only
+  passes pictures.
+</p>
+
+<h2 id="favicons">Site icons and your own files</h2>
+<pre><code>const icon = ctx.signFaviconUrl("https://example.com/article");
+const logo = ctx.file("logo.svg");</code></pre>
+<ul>
+  <li>
+    <code>signFaviconUrl</code> takes the address of a page and gives the icon of
+    its site. It gives an empty string when the instance has no favicon source,
+    so check before you draw the <code>&lt;img&gt;</code>.
+  </li>
+  <li>
+    A picture that ships with your extension needs none of this. Put it in your
+    folder and use <code>ctx.file</code>.
+  </li>
+</ul>
+
+<h2 id="own-server">Pictures on the owner's own server</h2>
+<p>
+  Say your extension reads from a server the owner runs, such as their feed
+  reader. Its pictures need care for two reasons.
+</p>
+<ul>
+  <li>
+    The signed address carries the original one, also when degoog signs it for
+    you,
+    <code>/api/proxy/image?url=http%3A%2F%2F192.168.1.20%2F...</code>. Anybody who
+    sees the page can read where that server is. A favicon's address carries the
+    host name too.
+  </li>
+  <li>
+    degoog doesn't fetch pictures from a local network unless the owner turns on
+    <em>Allow local network images</em> in the server settings. Until then the
+    picture is broken and the log says
+    <code>blocked image proxy to local/reserved host</code>.
+  </li>
+</ul>
+<p>
+  The <code>freshrss</code> extension leaves those pictures out. This checks
+  whether a picture lives on the configured server.
+</p>
+<pre><code>const isOnMyServer = URL.parse(image)?.host === URL.parse(ctx.settings.instanceUrl)?.host;
+const picture = isOnMyServer ? "" : ctx.signProxyUrl(image);</code></pre>

@@ -1,0 +1,51 @@
+<div class="doc-page-header">
+  <h1>Popover</h1>
+  <p class="doc-page-desc">
+    A box under a button.
+  </p>
+</div>
+
+<pre><code>import { Popover } from "degoog";</code></pre>
+
+<h2 id="text">A button with a word</h2>
+<iframe class="doc-example" src="../examples/popover-text.html" title="An open box under a button"></iframe>
+<pre data-example="popover-text" data-height="8.5rem"><code>&lt;Popover label="Details"&gt;
+  &lt;p&gt;Nine to five, Monday to Friday.&lt;/p&gt;
+&lt;/Popover&gt;</code></pre>
+
+<h2 id="icon">A button with an icon</h2>
+<p>
+  The <code>label</code> is what a screen reader says.
+</p>
+<iframe class="doc-example" src="../examples/popover-icon.html" title="An open box under an icon button"></iframe>
+<pre data-example="popover-icon" data-height="8.5rem"><code>&lt;Popover label="Settings" icon="gear"&gt;
+  &lt;p&gt;Whatever you like goes in here.&lt;/p&gt;
+&lt;/Popover&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>The button's words. With an <code>icon</code> it names the button instead. You have to give one.</td>
+    </tr>
+    <tr>
+      <td><code>icon</code></td>
+      <td>An icon name, or your own JSX.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What's in the box.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class on the box.</td>
+    </tr>
+  </tbody>
+</table>

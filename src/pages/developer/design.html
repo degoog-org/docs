@@ -1,0 +1,540 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Design guidelines</h1>
+  <p class="doc-page-desc">
+    The colours, sizes and spaces degoog is built from, so your plugin or theme
+    looks like it belongs. Needs degoog 1.4.0 or newer.
+  </p>
+</div>
+
+<p>
+  Use the <a href="components/index.html">components</a> and write no CSS, and
+  nearly all of this is already right. When you need your own, take the
+  variable, and a plain value only where there is no variable.
+</p>
+<p>
+  The values here are the built-in look. A theme can change them, and people can
+  make their text bigger. A variable follows along and a plain value doesn't.
+  Sizes are in <code>rem</code>, so they grow with the text.
+</p>
+<h2 id="backgrounds">Backgrounds</h2>
+<p>
+  There are two colours and they take turns. The page has one, a card has the
+  other, and what sits inside the card goes back to the first.
+</p>
+<table>
+  <thead>
+    <tr><th>Where</th><th>Light</th><th>Dark</th><th>Write</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The page</td>
+      <td><span class="doc-chip" style="background: #f1f1f1"></span> <code>#f1f1f1</code></td>
+      <td><span class="doc-chip" style="background: #25272e"></span> <code>#25272e</code></td>
+      <td>nothing</td>
+    </tr>
+    <tr>
+      <td>A card on the page</td>
+      <td><span class="doc-chip" style="background: #fafafa"></span> <code>#fafafa</code></td>
+      <td><span class="doc-chip" style="background: #303134"></span> <code>#303134</code></td>
+      <td><code>Card</code>, or <code>var(--bg-light)</code></td>
+    </tr>
+    <tr>
+      <td>Something in a card</td>
+      <td><span class="doc-chip" style="background: #f1f1f1"></span> <code>#f1f1f1</code></td>
+      <td><span class="doc-chip" style="background: #25272e"></span> <code>#25272e</code></td>
+      <td><code>Card</code>, <code>Table</code>, <code>Notice</code>, or <code>var(--degoog-tint)</code></td>
+    </tr>
+    <tr>
+      <td>A button in that</td>
+      <td><span class="doc-chip" style="background: #fafafa"></span> <code>#fafafa</code></td>
+      <td><span class="doc-chip" style="background: #303134"></span> <code>#303134</code></td>
+      <td><code>Button</code></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>--degoog-tint</code> is always the other colour, wherever your plugin ends up.</li>
+  <li>Two cards deep is the limit. For more, use <code>Facts</code>, <code>List</code> or <code>Table</code>.</li>
+  <li>No third grey. One that looks fine in light can hide the text in dark.</li>
+  <li>No gradients and no blur.</li>
+</ul>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-backgrounds.html" title="Two boxes in a card, in the page's colour"></iframe>
+<pre data-example="design-do-backgrounds"><code>&lt;Card title="Backup"&gt;
+  &lt;p&gt;The last one is from this morning.&lt;/p&gt;
+  &lt;Grid columns={2}&gt;
+    &lt;Card title="Settings"&gt;&lt;p&gt;24 KB&lt;/p&gt;&lt;/Card&gt;
+    &lt;Card title="Extensions"&gt;&lt;p&gt;3.1 MB&lt;/p&gt;&lt;/Card&gt;
+  &lt;/Grid&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-backgrounds.html" title="Two boxes in a card, in a grey of their own"></iframe>
+<pre data-example="design-dont-backgrounds"><code>&lt;Card title="Backup"&gt;
+  &lt;p&gt;The last one is from this morning.&lt;/p&gt;
+  &lt;Grid columns={2}&gt;
+    &lt;Card title="Settings" style="background: #d1d5db"&gt;&lt;p&gt;24 KB&lt;/p&gt;&lt;/Card&gt;
+    &lt;Card title="Extensions" style="background: #d1d5db"&gt;&lt;p&gt;3.1 MB&lt;/p&gt;&lt;/Card&gt;
+  &lt;/Grid&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="text">Text</h2>
+<p>
+  The font is Inter and you never set it. Google Sans is only for the logo.
+</p>
+<table>
+  <thead>
+    <tr><th>Size</th><th>Weight</th><th>For</th><th>Write</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>1.75rem</code></td>
+      <td>400</td>
+      <td>The one answer people came for, such as a temperature. Once per panel. A clock may be bigger.</td>
+      <td>your own class</td>
+    </tr>
+    <tr>
+      <td><code>1.125rem</code></td>
+      <td>600</td>
+      <td>A heading over several cards.</td>
+      <td><code>&lt;h2&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>0.875rem</code></td>
+      <td>600</td>
+      <td>The title of a card, a label, the value of a <code>Stat</code>.</td>
+      <td><code>title</code>, <code>label</code></td>
+    </tr>
+    <tr>
+      <td><code>0.875rem</code></td>
+      <td>400</td>
+      <td>Everything you read.</td>
+      <td><code>&lt;p&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>0.8125rem</code></td>
+      <td>400</td>
+      <td>Help, dates, buttons.</td>
+      <td><code>&lt;small&gt;</code>, <code>Button</code></td>
+    </tr>
+    <tr>
+      <td><code>0.6875rem</code></td>
+      <td>400</td>
+      <td>Tags of one or two words.</td>
+      <td><code>Badge</code></td>
+    </tr>
+  </tbody>
+</table>
+<iframe class="doc-example" src="examples/design-text.html" title="Every text size, each saying how big it is"></iframe>
+<pre data-example="design-text"><code>&lt;h2&gt;A heading, 1.125rem&lt;/h2&gt;
+&lt;Card title="The title of a card, 0.875rem and bold"&gt;
+  &lt;p style="font-size: 1.75rem"&gt;The answer, 1.75rem&lt;/p&gt;
+  &lt;p&gt;Everything you read, 0.875rem.&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;Help and dates, 0.8125rem.&lt;/small&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;Badge&gt;0.6875rem&lt;/Badge&gt;&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+<ul>
+  <li>Most text is <code>0.875rem</code> or <code>0.8125rem</code>. What matters more gets weight or the quieter colour, hardly ever size.</li>
+  <li>Nothing below <code>0.6875rem</code>. Lines are 1.5 high, headings 1.3.</li>
+  <li>No capitals with wide spacing, no weight 700 or 800.</li>
+  <li>There are no variables for text sizes. Write the value in <code>rem</code>.</li>
+</ul>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-text.html" title="A weather card with a title, a line and a small date"></iframe>
+<pre data-example="design-do-text"><code>&lt;Card title="Weather in Milan"&gt;
+  &lt;p&gt;Dry until the evening, then light rain.&lt;/p&gt;
+  &lt;small&gt;Updated 10 minutes ago&lt;/small&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-text.html" title="The same card with spaced capitals, a huge heavy name and tiny text"></iframe>
+<pre data-example="design-dont-text"><code>&lt;Card&gt;
+  &lt;p style="font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase"&gt;Weather&lt;/p&gt;
+  &lt;p style="font-size: 2.25rem; font-weight: 800; line-height: 1.1"&gt;Milan&lt;/p&gt;
+  &lt;p style="font-size: 0.95rem; font-weight: 700"&gt;Dry until the evening, then light rain.&lt;/p&gt;
+  &lt;p style="font-size: 0.5625rem"&gt;Updated 10 minutes ago&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="spacing">Spacing</h2>
+<p>
+  The steps are 0.25, 0.5, 0.75, 1, 1.5 and 2rem. If two things belong
+  together, go one step down. If they don't, go one step up.
+</p>
+<table>
+  <thead>
+    <tr><th>Space</th><th>Size</th><th>Between</th><th>Write</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="doc-bar" style="width: 0.25rem"></span></td>
+      <td><code>0.25rem</code></td>
+      <td>A label and its field, the line above a title and the title.</td>
+      <td><code>Input</code>, <code>above</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-bar" style="width: 0.5rem"></span></td>
+      <td><code>0.5rem</code></td>
+      <td>An icon and its text, the rows of a list.</td>
+      <td><code>List</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-bar" style="width: 0.75rem"></span></td>
+      <td><code>0.75rem</code></td>
+      <td>Everything else in your plugin, cards next to each other too.</td>
+      <td><code>Grid</code>, or <code>var(--degoog-gap)</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-bar" style="width: 1rem"></span></td>
+      <td><code>1rem</code></td>
+      <td>The edge of a card and what's in it.</td>
+      <td><code>Card</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-bar" style="width: 1rem"></span></td>
+      <td><code>1rem</code></td>
+      <td>Your panel and the next one on the page.</td>
+      <td>nothing, degoog does it</td>
+    </tr>
+  </tbody>
+</table>
+<iframe class="doc-example" src="examples/design-spacing.html" title="A card with a field and two cards side by side"></iframe>
+<pre data-example="design-spacing"><code>&lt;Card above="0.25rem above the title" title="1rem from the edge of the card"&gt;
+  &lt;Input label="0.25rem between a label and its field" /&gt;
+  &lt;Grid columns={2}&gt;
+    &lt;Card title="0.75rem"&gt;between cards&lt;/Card&gt;
+    &lt;Card title="0.75rem"&gt;in a grid&lt;/Card&gt;
+  &lt;/Grid&gt;
+&lt;/Card&gt;</code></pre>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-spacing.html" title="Four film cards, evenly spaced"></iframe>
+<pre data-example="design-do-spacing"><code>&lt;Grid columns={2}&gt;
+  &lt;Card title="Alien" above="1979"&gt;&lt;p&gt;A crew answers a signal.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Heat" above="1995"&gt;&lt;p&gt;A thief and a detective.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Arrival" above="2016"&gt;&lt;p&gt;Twelve ships, one linguist.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Paterson" above="2016"&gt;&lt;p&gt;A bus driver writes poems.&lt;/p&gt;&lt;/Card&gt;
+&lt;/Grid&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-spacing.html" title="The same four cards with a different space on each side"></iframe>
+<pre data-example="design-dont-spacing"><code>&lt;div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 0.3rem"&gt;
+  &lt;Card title="Alien" above="1979" style="padding: 1.7rem"&gt;&lt;p&gt;A crew answers a signal.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Heat" above="1995" style="padding: 0.4rem"&gt;&lt;p&gt;A thief and a detective.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Arrival" above="2016" style="padding: 0.4rem"&gt;&lt;p&gt;Twelve ships, one linguist.&lt;/p&gt;&lt;/Card&gt;
+  &lt;Card title="Paterson" above="2016" style="padding: 1.7rem"&gt;&lt;p&gt;A bus driver writes poems.&lt;/p&gt;&lt;/Card&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="corners">Corners</h2>
+<p>Something inside never has rounder corners than what it's in.</p>
+<table>
+  <thead>
+    <tr><th>Corner</th><th>Size</th><th>For</th><th>Write</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="doc-corner" style="border-radius: 0.25rem"></span></td>
+      <td><code>0.25rem</code></td>
+      <td>A tag.</td>
+      <td><code>Badge</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-corner" style="border-radius: 0.375rem"></span></td>
+      <td><code>0.375rem</code></td>
+      <td>Buttons, fields, notices, tables.</td>
+      <td><code>var(--degoog-radius)</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-corner" style="border-radius: 0.5rem"></span></td>
+      <td><code>0.5rem</code></td>
+      <td>Cards and popovers.</td>
+      <td><code>Card</code>, <code>Popover</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-corner" style="border-radius: 0.75rem"></span></td>
+      <td><code>0.75rem</code></td>
+      <td>Dialogs.</td>
+      <td><code>Dialog</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-corner" style="border-radius: 50%"></span></td>
+      <td><code>50%</code></td>
+      <td>Pictures of people and site icons.</td>
+      <td><code>&lt;Image round&gt;</code></td>
+    </tr>
+    <tr>
+      <td><span class="doc-corner doc-corner-wide" style="border-radius: 1.5rem"></span></td>
+      <td><code>1.5rem</code></td>
+      <td>degoog's search field, and nothing else.</td>
+      <td>never</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="shadows">Shadows</h2>
+<p>
+  There is one and you hardly see it. A <code>Card</code> on the page and a
+  <code>Popover</code> have it. Buttons, text and cards inside cards never do.
+  Don't write your own.
+</p>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-corners.html" title="A card with small corners and a faint shadow"></iframe>
+<pre data-example="design-do-corners"><code>&lt;Card title="One card"&gt;
+  &lt;p&gt;0.5rem corners, and a shadow you hardly see.&lt;/p&gt;
+  &lt;p&gt;&lt;Button&gt;A button&lt;/Button&gt;&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-corners.html" title="The same card as a pill that floats"></iframe>
+<pre data-example="design-dont-corners"><code>&lt;Card title="One card" style="border-radius: 1.75rem; box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.25)"&gt;
+  &lt;p&gt;Everything is a pill, and it floats.&lt;/p&gt;
+  &lt;p&gt;&lt;Button style="border-radius: 2rem; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2)"&gt;A button&lt;/Button&gt;&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="borders">Borders</h2>
+<p>
+  There are none. To keep things apart use space first, then the other
+  background, then a <code>Table</code>.
+</p>
+<p>
+  Three things look like a border and are fine: the ring around what the
+  keyboard is on, the thin line around the field you're typing in and the line
+  under the open tab. The components draw all of them.
+</p>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-borders.html" title="A list of servers in a table"></iframe>
+<pre data-example="design-do-borders"><code>&lt;Card title="Servers"&gt;
+  &lt;Table
+    label="Servers"
+    columns={["Name", { label: "Answers in", align: "end" }]}
+    rows={[["London", "24 ms"], ["Milan", "31 ms"], ["Oslo", "40 ms"]]}
+  /&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-borders.html" title="The same list as boxes with lines around them"></iframe>
+<pre data-example="design-dont-borders"><code>&lt;Card title="Servers" style="border: 0.125rem solid var(--text-secondary)"&gt;
+  &lt;div style="display: grid; grid-template-columns: 1fr 1fr; text-align: center"&gt;
+    &lt;b style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;Name&lt;/b&gt;
+    &lt;b style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;Answers in&lt;/b&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;London&lt;/span&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;24 ms&lt;/span&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;Milan&lt;/span&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;31 ms&lt;/span&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;Oslo&lt;/span&gt;
+    &lt;span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem"&gt;40 ms&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="colour">Colour</h2>
+<p>
+  Colour means something, or it isn't there. The two numbers are the contrast of
+  text in that colour on a card, in light and dark. Small text needs 4.5.
+</p>
+<table>
+  <thead>
+    <tr><th>Variable</th><th>Light</th><th>Dark</th><th>For</th><th>Contrast</th><th>Write</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--text-primary</code></td>
+      <td><span class="doc-chip" style="background: #343536"></span> <code>#343536</code></td>
+      <td><span class="doc-chip" style="background: #dddddd"></span> <code>#dddddd</code></td>
+      <td>What you read.</td>
+      <td>11.8 and 9.6</td>
+      <td>nothing</td>
+    </tr>
+    <tr>
+      <td><code>--text-secondary</code></td>
+      <td><span class="doc-chip" style="background: #4b5563"></span> <code>#4b5563</code></td>
+      <td><span class="doc-chip" style="background: #9aa0a6"></span> <code>#9aa0a6</code></td>
+      <td>Dates, sources, help.</td>
+      <td>7.2 and 4.9</td>
+      <td><code>&lt;small&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>--text-link</code></td>
+      <td><span class="doc-chip" style="background: #1a0dab"></span> <code>#1a0dab</code></td>
+      <td><span class="doc-chip" style="background: #8ab4f8"></span> <code>#8ab4f8</code></td>
+      <td>Links, and only links.</td>
+      <td>11.9 and 6.2</td>
+      <td><code>&lt;a&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>--primary</code></td>
+      <td><span class="doc-chip" style="background: #5673ac"></span> <code>#5673ac</code></td>
+      <td><span class="doc-chip" style="background: #5673ac"></span> <code>#5673ac</code></td>
+      <td>The main button, a switch that's on, a bar. Not for text.</td>
+      <td>4.5 and 2.8</td>
+      <td><code>Button</code>, <code>Switch</code>, <code>Progress</code></td>
+    </tr>
+    <tr>
+      <td><code>--success</code></td>
+      <td><span class="doc-chip" style="background: #34a853"></span> <code>#34a853</code></td>
+      <td><span class="doc-chip" style="background: #34a853"></span> <code>#34a853</code></td>
+      <td>The icon of something that worked. Not for text.</td>
+      <td>2.9 and 4.3</td>
+      <td><code>Notice</code></td>
+    </tr>
+    <tr>
+      <td><code>--warning</code></td>
+      <td><span class="doc-chip" style="background: #c17d00"></span> <code>#c17d00</code></td>
+      <td><span class="doc-chip" style="background: #fbbc05"></span> <code>#fbbc05</code></td>
+      <td>The icon of a warning. Not for text.</td>
+      <td>3.2 and 7.6</td>
+      <td><code>Notice</code></td>
+    </tr>
+    <tr>
+      <td><code>--danger</code></td>
+      <td><span class="doc-chip" style="background: #ea4335"></span> <code>#ea4335</code></td>
+      <td><span class="doc-chip" style="background: #ea4335"></span> <code>#ea4335</code></td>
+      <td>The icon of an error. Not for text.</td>
+      <td>3.8 and 3.3</td>
+      <td><code>Notice</code></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li>Say it in words too. A red icon on its own tells some people nothing.</li>
+  <li>A pale red, green or yellow background is fine where it says how something went or what a button does, and the component draws it. The text on it has to make sense without the colour.</li>
+  <li>No other coloured backgrounds and no gradients.</li>
+  <li>The four colours of <a href="#name">the logo</a> belong to the logo.</li>
+</ul>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-colour.html" title="Two notices in a card, each with a coloured icon"></iframe>
+<pre data-example="design-do-colour"><code>&lt;Card title="Backup"&gt;
+  &lt;Notice variant="success"&gt;The backup is done.&lt;/Notice&gt;
+  &lt;Notice variant="error"&gt;The disk is full.&lt;/Notice&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-colour.html" title="The same two lines on bright backgrounds inside a gradient card"></iframe>
+<pre data-example="design-dont-colour"><code>&lt;Card title="Backup" style="background: linear-gradient(135deg, #4285f4, #34a853); color: #fff"&gt;
+  &lt;p style="background: #fbbc05; padding: 0.75rem; border-radius: 0.375rem"&gt;The backup is done.&lt;/p&gt;
+  &lt;p style="background: #ea4335; padding: 0.75rem; border-radius: 0.375rem"&gt;The disk is full.&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="controls">Buttons, fields and states</h2>
+<ul>
+  <li>One <code>primary</code> button at most, for what most people came to do. The others stay the normal <code>Button</code>. <code>danger</code> is for what can't be undone.</li>
+  <li>A button is <code>2rem</code> high, a field <code>2.25rem</code>, degoog's search field <code>2.75rem</code>.</li>
+  <li>Pointed at, the background changes in 0.2 seconds. Nothing moves or grows.</li>
+  <li>Reached with the keyboard, a button or a link has a ring in <code>--primary</code>. Clicking one never shows it. If you make your own control, use <code>:focus-visible</code> for the ring and don't take it away.</li>
+  <li>A field or a dropdown you're in has a thin line in the text colour at 35%, whether you clicked it or came with the keyboard.</li>
+  <li>Disabled is the same look at 60%.</li>
+</ul>
+<iframe class="doc-example" src="examples/design-controls.html" title="A primary, a normal, a danger and a disabled button, and a field"></iframe>
+<pre data-example="design-controls"><code>&lt;Card title="The components do all of this"&gt;
+  &lt;p&gt;
+    &lt;Button variant="primary"&gt;Save&lt;/Button&gt;{" "}
+    &lt;Button&gt;Cancel&lt;/Button&gt;{" "}
+    &lt;Button variant="danger"&gt;Delete&lt;/Button&gt;{" "}
+    &lt;Button disabled&gt;Not yet&lt;/Button&gt;
+  &lt;/p&gt;
+  &lt;Input label="A field" hint="Help goes here." /&gt;
+&lt;/Card&gt;</code></pre>
+<div class="doc-pair">
+  <div class="doc-pair-do">
+<p><i class="fa-solid fa-check"></i> <strong>Do</strong></p>
+<iframe class="doc-example" src="examples/design-do-buttons.html" title="One red button to delete and a plain one to keep"></iframe>
+<pre data-example="design-do-buttons"><code>&lt;Card title="Delete this list?"&gt;
+  &lt;p&gt;It has 12 films in it.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;Button variant="danger"&gt;Delete&lt;/Button&gt;{" "}
+    &lt;Button&gt;Keep it&lt;/Button&gt;
+  &lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+  <div class="doc-pair-dont">
+<p><i class="fa-solid fa-xmark"></i> <strong>Don't</strong></p>
+<iframe class="doc-example" src="examples/design-dont-buttons.html" title="Three buttons that all look like the main one"></iframe>
+<pre data-example="design-dont-buttons"><code>&lt;Card title="Delete this list?"&gt;
+  &lt;p&gt;It has 12 films in it.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;Button variant="primary"&gt;Delete&lt;/Button&gt;{" "}
+    &lt;Button variant="primary"&gt;Keep it&lt;/Button&gt;{" "}
+    &lt;Button variant="primary"&gt;Ask me later&lt;/Button&gt;
+  &lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+  </div>
+</div>
+<h2 id="icons">Icons, pictures and movement</h2>
+<ul>
+  <li>Icons are Font Awesome solid, in the colour and size of the text next to them. One per thing, and only if it helps to find it. No emoji. An icon without text needs a <code>label</code>.</li>
+  <li>Pictures are 16:9 at the top of a <code>Card</code>, and round only for people and site icons. Without a photo, use <a href="components/card.html#pattern"><code>pattern</code></a>.</li>
+  <li>Movement takes 0.2 seconds, for a colour or an arrow that turns. Nothing slides in, and nothing moves by itself except while it loads.</li>
+  <li>The loading components stand still for people who asked for less movement. Your own CSS has to do that itself.</li>
+</ul>
+<iframe class="doc-example" src="examples/design-icons.html" title="Two cards, one with a photo and one with squares, and a button with an icon"></iframe>
+<pre data-example="design-icons"><code>&lt;Grid columns={2}&gt;
+  &lt;Card title="With a photo" image="https://example.com/cat.jpg" /&gt;
+  &lt;Card title="Without one" pattern /&gt;
+&lt;/Grid&gt;
+&lt;p&gt;&lt;Button&gt;&lt;Icon name="rotate" /&gt; Check again&lt;/Button&gt;&lt;/p&gt;</code></pre>
+<h2 id="phones">Phones</h2>
+<ul>
+  <li>On a phone everything goes into one column, with <code>1rem</code> left and right on the results page.</li>
+  <li><code>Grid</code> drops columns on its own. Don't set a fixed width.</li>
+  <li>In your own CSS, ask how wide your plugin is with <code>@container (min-width: 30rem)</code>, not how wide the screen is.</li>
+  <li>What you press is at least <code>1.5rem</code> high and wide.</li>
+  <li>On touch screens fields have <code>1rem</code> text, so iPhones don't zoom in.</li>
+</ul>
+<h2 id="name">Name and logo</h2>
+<p>
+  The name on the home page is set in Google Sans, weight 500, one colour per
+  letter.
+</p>
+<figure class="doc-shot doc-shot-small">
+  <img class="doc-shot-light" src="images/screenshots/guide/branding-wordmark-light.webp"
+    alt="The word degoog in blue, red, yellow, blue, green and red on a light page." loading="lazy" />
+  <img class="doc-shot-dark" src="images/screenshots/guide/branding-wordmark-dark.webp"
+    alt="The word degoog in blue, red, yellow, blue, green and red on a dark page." loading="lazy" />
+</figure>
+<table>
+  <thead>
+    <tr><th>Colour</th><th>Letters</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="doc-chip" style="background: #4285f4"></span> <code>#4285f4</code></td>
+      <td>d, o</td>
+    </tr>
+    <tr>
+      <td><span class="doc-chip" style="background: #ea4335"></span> <code>#ea4335</code></td>
+      <td>e, g</td>
+    </tr>
+    <tr>
+      <td><span class="doc-chip" style="background: #fbbc05"></span> <code>#fbbc05</code></td>
+      <td>g</td>
+    </tr>
+    <tr>
+      <td><span class="doc-chip" style="background: #34a853"></span> <code>#34a853</code></td>
+      <td>o</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  The logo is <a href="images/degoog-logo.svg">degoog-logo.svg</a>, also as
+  <a href="images/degoog-logo.png">a PNG</a>.
+</p>

@@ -130,7 +130,9 @@
   </li>
   <li>
     <strong>Plugin panels.</strong> The built-in Wikipedia card lands here, and
-    so do slot plugins configured for the sidebar.
+    so do slot plugins configured for the sidebar. Their order follows the list
+    in <a href="settings.html#tabs">Settings, Plugins</a>, drag one up to move
+    its panel up.
   </li>
 </ul>
 <p>
@@ -360,11 +362,14 @@
       <td>Freezes animated GIFs in the image grid.</td>
     </tr>
     <tr>
-      <td>Use POST method for search requests</td>
+      <td>Use POST for searches</td>
       <td>Off</td>
       <td>
-        Sends your query in a request body instead of the URL, so it never lands
-        in browser history or proxy logs. Not compatible with streaming results.
+        Sends your query in the request body, so it stays out of the address bar
+        and proxy logs. If Degoog is your browser's default search engine, the
+        browser opens <code>/search?q=</code> itself. Over HTTPS Degoog catches
+        that before it leaves the browser, from your second visit on. Over plain
+        HTTP your proxy still sees it.
       </td>
     </tr>
     <tr>

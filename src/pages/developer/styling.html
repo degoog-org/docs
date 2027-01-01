@@ -116,11 +116,65 @@
   </tbody>
 </table>
 
+<h2 id="toolkit-state">State set by the theming toolkit (since 1.4.0)</h2>
+
+<p>
+  These appear when degoog or your theme's script asks for them. Style from them. The helpers are described on the <a href="developer-themes.html#theme-scripts">themes page</a>.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute or variable</th>
+      <th>Set by</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>html[data-home-cards="expected"]</code> / <code>"shown"</code></td>
+      <td>degoog</td>
+      <td>Cards are coming, or are on the home page. Absent when there are none</td>
+    </tr>
+    <tr>
+      <td><code>[data-fade="start|end|both"]</code>, <code>--fade-start</code>, <code>--fade-end</code></td>
+      <td><code>fadeEdges</code></td>
+      <td>Which edges of a scroller hide content, and by how much up to the fade size</td>
+    </tr>
+    <tr>
+      <td><code>[data-packed]</code></td>
+      <td><code>packGrid</code></td>
+      <td>The grid is packed</td>
+    </tr>
+    <tr>
+      <td><code>[data-hint-hidden]</code></td>
+      <td><code>fitPlaceholder</code></td>
+      <td>No placeholder fits. Hide it with <code>::placeholder</code></td>
+    </tr>
+    <tr>
+      <td><code>[data-above]</code>, <code>--menu-room</code></td>
+      <td><code>keepOnScreen</code></td>
+      <td>The menu opens upwards, and the height it has</td>
+    </tr>
+    <tr>
+      <td><code>--keyboard-height</code>, <code>--visible-height</code></td>
+      <td><code>trackKeyboard</code></td>
+      <td>Space the on-screen keyboard covers, and what's left</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>.search-input[data-hint-hidden]::placeholder { color: transparent !important; }
+.degoog-dropdown--actions-menu[data-above] { top: auto; bottom: calc(100% + 0.25rem); }</code></pre>
+
+<p>
+  A theme with <code>"layerCoreCss": true</code> doesn't need <code>!important</code> to beat core. See <a href="developer-themes.html#layer-core-css">Layered core CSS</a>.
+</p>
+
 <h2>Example theme or plugin CSS</h2>
 <pre><code>.my-panel {
   background: var(--bg-light);
   color: var(--text-primary);
-  border: 1px solid var(--border);
 }
 .my-panel a {
   color: var(--text-link);

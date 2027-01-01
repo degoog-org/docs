@@ -21,6 +21,12 @@
   </p>
 </div>
 
+<p>
+  <strong>New in 1.4.0.</strong> Your theme can restyle every component, and
+  any plugin built with them, one CSS file each. See
+  <a href="developer-theming-plugins.html">Styling plugins from a theme</a>.
+</p>
+
 <h2 id="default-theme">Default theme reference</h2>
 <p>
   The default theme lives at
@@ -175,6 +181,11 @@
       </td>
     </tr>
     <tr>
+      <td><code>toolkit</code></td>
+      <td>no</td>
+      <td>Set to <code>1</code> when the theme is made for the new plugins. Since 1.4.0, see <a href="developer-theming-plugins.html#toolkit">Styling plugins from a theme</a></td>
+    </tr>
+    <tr>
       <td><code>templates</code></td>
       <td>no</td>
       <td>
@@ -201,6 +212,26 @@
         stored under <code>theme-&lt;id&gt;</code>
       </td>
     </tr>
+    <tr>
+      <td><code>dataAttrsFromSettings</code></td>
+      <td>no</td>
+      <td>Copies a setting onto <code>&lt;html&gt;</code> as a <code>data-*</code> attribute. <code>{ "accent": "accent" }</code> gives <code>data-accent</code></td>
+    </tr>
+    <tr>
+      <td><code>cssVarsFromSettings</code></td>
+      <td>no</td>
+      <td>Turns a setting into a CSS variable. Since 1.4.0, see <a href="#css-vars">Settings as CSS variables</a></td>
+    </tr>
+    <tr>
+      <td><code>layerCoreCss</code></td>
+      <td>no</td>
+      <td>Puts degoog's stylesheet in a cascade layer so yours wins. Since 1.4.0, see <a href="#layer-core-css">Layered core CSS</a></td>
+    </tr>
+    <tr>
+      <td><code>regions</code></td>
+      <td>no</td>
+      <td>Moves the sidebar, filters or preview. Since 1.4.0, see <a href="#regions">Regions</a></td>
+    </tr>
   </tbody>
 </table>
 <p>
@@ -210,6 +241,241 @@
   <code>__APP_VERSION__</code>, <code>__THEME_TEMPLATES__</code>,
   <code>__PAGE_CONTENT__</code>, and <code>__BODY_CLASS__</code>.
 </p>
+
+<h2 id="theming-toolkit">Theming toolkit (since 1.4.0)</h2>
+
+<p>
+  Everything in this section is opt-in. A theme that uses none of it behaves as before. Extensions can't share code with each other, so the helpers your theme would otherwise copy around live in degoog itself.
+</p>
+
+<p>
+  If your theme needs any of it, set <code>"minDegoogVersion": "1.4.0"</code> on its entry in your store's <code>package.json</code>. Older instances show a warning on the store card. They still let people install it.
+</p>
+
+<p>
+  <code>degoog-cli create theme</code> can scaffold each piece, and <code>degoog-cli doctor</code> checks them (CLI 0.12.0 and newer).
+</p>
+
+<h3 id="css-vars">Settings as CSS variables</h3>
+
+<p>
+  Map a setting key to a variable name. Add a <code>unit</code> when the setting is a bare number.
+</p>
+
+<pre><code>{
+  "name": "My Theme",
+  "css": "style.css",
+  "settingsSchema": [
+    {
+      "key": "radius",
+      "label": "Corner radius",
+      "type": "range",
+      "min": "0",
+      "max": "24",
+      "step": "1",
+      "default": "8"
+    }
+  ],
+  "cssVarsFromSettings": {
+    "radius": { "name": "--theme-radius", "unit": "px" }
+  }
+}</code></pre>
+
+<pre><code>.degoog-panel,
+.degoog-search-bar {
+  border-radius: var(--theme-radius);
+}</code></pre>
+
+<p>
+  The short form <code>"radius": "--theme-radius"</code> works when you need no unit. degoog writes the variables on <code>:root</code> right after your stylesheet.
+</p>
+
+<ul>
+  <li>The unit is letters or <code>%</code>, and degoog appends it to numbers only.</li>
+  <li><code>range</code> and <code>number</code> values must be numbers. degoog clamps them to <code>min</code> and <code>max</code>.</li>
+  <li>Other values may hold letters, digits, spaces and <code># % . , ( ) + -</code>. Anything with <code>url()</code> or an image function is refused.</li>
+  <li>A refused value falls back to the field's <code>default</code>, or to the first option of a <code>select</code>. With neither, degoog skips the variable, so give your <code>var()</code> a fallback.</li>
+</ul>
+
+<h3 id="layer-core-css">Layered core CSS</h3>
+
+<p>
+  With <code>"layerCoreCss": true</code> degoog serves its own stylesheet inside <code>@layer degoog</code>. Any rule in your theme then beats a core rule, whatever the specificity, and you can drop the <code>!important</code>s.
+</p>
+
+<p>
+  It cuts both ways. A broad rule such as <code>a {}</code> or <code>input {}</code> now beats core too, including places you never meant to touch. Scope your selectors. Plugin CSS stays outside the layer, so it competes with yours as before.
+</p>
+
+<h3 id="regions">Regions</h3>
+
+<p>
+  <code>regions</code> tells degoog where to put three parts of the results page: <code>sidebar</code>, <code>filters</code> (the image filter bar) and <code>preview</code> (the media preview panel). Each takes a <code>desktop</code> spot, a <code>phone</code> spot or both.
+</p>
+
+<pre><code>{
+  "regions": {
+    "phoneQuery": "(max-width: 767px)",
+    "sidebar": {
+      "phone": { "into": "#results-main", "first": true }
+    }
+  }
+}</code></pre>
+
+<p>
+  A spot is a CSS selector string, or an object with <code>into</code> and an optional <code>first</code>. degoog moves the real element there, and moves it again when <code>phoneQuery</code> starts or stops matching. The default query is <code>(max-width: 767px)</code>. With no spot, or a selector that matches nothing, the element stays where core puts it. degoog ignores entries it can't read.
+</p>
+
+<p>
+  <code>"first": true</code> puts the element before everything else in <code>into</code>. Without it, degoog adds the element at the end, or leaves it alone when it already sits there.
+</p>
+
+<h3 id="theme-scripts">Theme scripts and window.degoog.ui</h3>
+
+<p>
+  Load your script from <code>layout.html</code>, after <code>app.js</code>. <code>app.js</code> creates <code>window.degoog.ui</code>, so a script that runs earlier finds nothing there. <code>type="module"</code> after it, or waiting for <code>DOMContentLoaded</code>, both work.
+</p>
+
+<pre><code>&lt;script type="module" src="/public/app.js?v=__APP_VERSION__"&gt;&lt;/script&gt;
+&lt;script type="module" src="__THEME_PATH__/js/theme.js"&gt;&lt;/script&gt;</code></pre>
+
+<pre><code>const { ui } = window.degoog;
+
+ui.fadeEdges("#results-tabs", { follow: ".results-tab.active" });
+ui.fitPlaceholder("#results-search-input");</code></pre>
+
+<p>
+  A <code>target</code> below is an element or a selector. With a selector the helper also handles matching elements that appear later, and calling it twice on the same element does nothing the second time.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Helper</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>each(selector, visit)</code></td>
+      <td>Calls <code>visit(element)</code> once for every match, now and later. Returns a function that stops it</td>
+    </tr>
+    <tr>
+      <td><code>fadeEdges(target, { size, mask, follow })</code></td>
+      <td>Fades the edges of a scroller that hide content. Sets <code>data-fade</code> and <code>--fade-start</code> / <code>--fade-end</code>. <code>size</code> defaults to 24. <code>mask: false</code> sets the attributes and leaves the drawing to you. <code>follow</code> is a selector for the child to keep in view</td>
+    </tr>
+    <tr>
+      <td><code>fitPlaceholder(target, { shorter, when })</code></td>
+      <td>Swaps a placeholder that doesn't fit for the first of <code>shorter</code> that does. Sets <code>data-hint-hidden</code> when none does. <code>when(input)</code> limits it</td>
+    </tr>
+    <tr>
+      <td><code>textFits(field, text, "::placeholder")</code></td>
+      <td>True when the text fits in the field. Leave the third argument out to measure with the field's own font</td>
+    </tr>
+    <tr>
+      <td><code>keepOnScreen(target, { gap, min, flip, floor })</code></td>
+      <td>Caps a menu's height to the visible page. Sets <code>--menu-room</code>, and <code>data-above</code> when <code>flip</code> opens it upwards. <code>floor()</code> returns the lowest usable y. <code>gap</code> defaults to 12, <code>min</code> to 112</td>
+    </tr>
+    <tr>
+      <td><code>packGrid(target)</code></td>
+      <td>Packs a CSS grid like masonry by giving each child a <code>grid-row-end</code> span</td>
+    </tr>
+    <tr>
+      <td><code>reveal(element, { scroller, align, gap })</code></td>
+      <td>Scrolls one scroller, not the page, until the element shows. <code>align</code> is <code>"nearest"</code> or <code>"center"</code></td>
+    </tr>
+    <tr>
+      <td><code>trackKeyboard()</code></td>
+      <td>Keeps <code>--keyboard-height</code> and <code>--visible-height</code> on <code>&lt;html&gt;</code> up to date while the on-screen keyboard opens and closes</td>
+    </tr>
+    <tr>
+      <td><code>isPhone()</code></td>
+      <td>True when the theme's <code>phoneQuery</code> matches</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  <code>packGrid</code> needs rows measured in pixels, and leaves a grid with automatic rows alone, which is handy for a one column layout on phones. It uses the column gap as the space between cards, so set the row gap to zero:
+</p>
+
+<pre><code>.dyn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.dyn-grid[data-packed] { grid-auto-flow: dense; grid-auto-rows: 1px; row-gap: 0; margin-block-end: -1rem; }</code></pre>
+
+<p>
+  If a card's height changes because of the span it was given, <code>packGrid</code> gives up on that grid and removes <code>data-packed</code>, so it can't grow forever.
+</p>
+
+<h3 id="layout-events">Layout events</h3>
+
+<p>
+  degoog fires these on <code>window</code> when part of the page changes, at most once per frame. <code>detail.element</code> is the element that changed.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Event</th>
+      <th>Watches</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>degoog-tabs-changed</code></td>
+      <td><code>#results-tabs</code></td>
+    </tr>
+    <tr>
+      <td><code>degoog-sidebar-changed</code></td>
+      <td><code>#sidebar-col</code></td>
+    </tr>
+    <tr>
+      <td><code>degoog-filters-changed</code></td>
+      <td>the image filter bar and tools panel</td>
+    </tr>
+    <tr>
+      <td><code>degoog-home-changed</code></td>
+      <td><code>#main-home</code></td>
+    </tr>
+    <tr>
+      <td><code>degoog-list-changed</code></td>
+      <td><code>#results-list</code>, when items are added or removed</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre><code>window.addEventListener("degoog-sidebar-changed", ({ detail }) =&gt; {
+  const panels = detail.element.querySelectorAll(".sidebar-panel").length;
+  detail.element.dataset.panels = String(panels);
+});</code></pre>
+
+<h3 id="home-cards">The home page before cards load</h3>
+
+<p>
+  Plugins and commands can put cards under the search box. When one of them <a href="developer-panels.html#home">has a card to put there</a>, <code>&lt;html&gt;</code> carries <code>data-home-cards="expected"</code> from the first paint, then <code>data-home-cards="shown"</code> once a card is on screen. The attribute is absent when there are no cards, and degoog drops it if none arrives within 2.5 seconds. Lay out the home page from it and the search box won't jump. On <code>/nojs</code> it reads <code>shown</code>.
+</p>
+
+<p>
+  If your own theme adds something to <code>#main-home</code> that isn't a card, give it <code>data-theme-part</code> so degoog doesn't count it.
+</p>
+
+<h3 id="header-buttons">Buttons next to the cog</h3>
+
+<p>
+  Extensions can put buttons in <code>.degoog-header-tools</code>, right before your cog. An icon button there gets the classes of your theme's cog, so it matches without a new rule. Two classes stay on the cog alone, <code>settings-gear</code> and <code>degoog-icon-btn--results-gear</code>. If you style the cog only by one of those, or by its id, add a rule for <code>.degoog-header-tools .degoog-icon-btn</code>.
+</p>
+
+<h3 id="core-handles">What you can delete from your theme</h3>
+
+<p>
+  From 1.4.0 degoog does these itself:
+</p>
+
+<ul>
+  <li>keeps a tab marked active on <code>!commands</code></li>
+  <li>makes tabs, pagination, retry links and picture cards usable with the keyboard</li>
+  <li>scrolls the suggestion list as you arrow through it</li>
+  <li>focuses the search field after clearing it, and shows the clear button on <code>!commands</code></li>
+</ul>
 
 <h2>Static assets</h2>
 <p>
@@ -259,7 +525,7 @@
   override it with a <code>nojs/&lt;name&gt;.html</code> file inside your theme
   folder, with no <code>theme.json</code> entry at all. The names and the
   four-tier resolution order are in
-  <a href="developer-nojs.html#themes">No-JS support</a>.
+  <a href="developer-nojs-themes.html">No-JS themes</a>.
 </p>
 
 <h3>Search page templates</h3>
@@ -352,8 +618,101 @@
         >
       </td>
     </tr>
+    <tr>
+      <td><code>engine-performance</code></td>
+      <td>Engine timings in the sidebar (since 1.4.0)</td>
+      <td><a href="#panel-templates">engine-performance hooks</a></td>
+    </tr>
+    <tr>
+      <td><code>related-searches</code></td>
+      <td>Related searches in the sidebar (since 1.4.0)</td>
+      <td><a href="#panel-templates">related-searches hooks</a></td>
+    </tr>
+    <tr>
+      <td><code>image-filters</code></td>
+      <td>Image filter groups (since 1.4.0)</td>
+      <td><a href="#panel-templates">image-filters hooks</a></td>
+    </tr>
   </tbody>
 </table>
+
+<h3 id="panel-templates">Sidebar and filter templates (since 1.4.0)</h3>
+
+<p>
+  degoog fills these in the browser and then looks for the classes and data attributes below. Change the markup around them as much as you like. The engine performance and related searches templates need one root element, because degoog only uses the first.
+</p>
+
+<h4><code>engine-performance</code></h4>
+
+<p>
+  Values: <code>title</code>, <code>retry</code> and <code>retrying</code> (labels), <code>live</code> and an <code>engines</code> list. Each engine has <code>id</code>, <code>name</code>, <code>results</code>, <code>results_label</code>, <code>time</code>, <code>page</code>, <code>failed_page</code>, <code>reason</code>, <code>is_index</code>, <code>busy</code>, <code>failed</code>, <code>can_retry</code>.
+</p>
+
+<pre><code>&lt;div class="sidebar-panel sidebar-accordion degoog-panel degoog-panel--accordion degoog-panel--stack-item"&gt;
+  &lt;button class="sidebar-accordion-toggle degoog-accordion-toggle degoog-accordion-toggle--sidebar" type="button"&gt;
+    &lt;span&gt;{{ title }}&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="sidebar-accordion-body degoog-accordion-body"&gt;
+    {{#each engines}}
+    &lt;div class="engine-stat-row{{#if failed}} engine-failed{{/if failed}}"&gt;
+      &lt;span class="engine-origin" data-engine="{{ name }}" data-engine-id="{{ id }}"&gt;&lt;/span&gt;
+      {{ name }} {{ time }}ms
+      {{#if can_retry}}&lt;a class="engine-retry-link degoog-link" data-engine="{{ id }}" data-page="{{ page }}"&gt;{{ retry }}&lt;/a&gt;{{/if can_retry}}
+    &lt;/div&gt;
+    {{/each engines}}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<ul>
+  <li><code>.sidebar-accordion-toggle</code> inside <code>.sidebar-accordion</code> opens and closes <code>.sidebar-accordion-body</code>.</li>
+  <li><code>.engine-retry-link</code> with <code>data-engine</code> and <code>data-page</code> retries a failed engine. degoog writes its text.</li>
+  <li>Leave <code>.engine-origin</code> empty. degoog draws the engine's origin icon in it.</li>
+</ul>
+
+<h4><code>related-searches</code></h4>
+
+<p>
+  Values: <code>title</code> and a <code>terms</code> list of <code>{ term }</code>. Each link needs the class <code>related-search-link</code> and <code>data-query="{{ term }}"</code>.
+</p>
+
+<pre><code>&lt;div class="sidebar-panel sidebar-accordion degoog-panel degoog-panel--accordion degoog-panel--stack-item"&gt;
+  &lt;button class="sidebar-accordion-toggle degoog-accordion-toggle degoog-accordion-toggle--sidebar" type="button"&gt;
+    &lt;span&gt;{{ title }}&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="sidebar-accordion-body degoog-accordion-body"&gt;
+    {{#each terms}}
+    &lt;a class="related-search-link degoog-link" data-query="{{ term }}"&gt;{{ term }}&lt;/a&gt;
+    {{/each terms}}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+<h4><code>image-filters</code></h4>
+
+<p>
+  Values: a <code>groups</code> list. Each group has <code>group</code>, <code>title</code>, <code>active</code>, <code>active_label</code> and <code>options</code>, and each option has <code>value</code>, <code>label</code> and <code>selected</code>. Inside an <code>each</code> over options, <code>group</code> still refers to the group.
+</p>
+
+<pre><code>{{#each groups}}
+&lt;div class="degoog-accordion degoog-img-filter-group degoog-panel degoog-panel--accordion degoog-panel--stack-item"&gt;
+  &lt;button class="degoog-accordion-toggle" type="button"&gt;
+    &lt;span class="degoog-img-filter-head"&gt;{{ title }}&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="degoog-accordion-body degoog-img-filter-options" role="radiogroup" aria-label="{{ title }}"&gt;
+    {{#each options}}
+    &lt;button type="button" class="degoog-img-filter-option{{#if selected}} is-active{{/if selected}}" role="radio" aria-checked="{{ selected }}" data-group="{{ group }}" data-value="{{ value }}"&gt;
+      &lt;span class="degoog-img-filter-text"&gt;{{ label }}&lt;/span&gt;
+    &lt;/button&gt;
+    {{/each options}}
+  &lt;/div&gt;
+&lt;/div&gt;
+{{/each groups}}</code></pre>
+
+<ul>
+  <li>Options need <code>.degoog-img-filter-option</code> with <code>data-group</code> and <code>data-value</code>. degoog handles the clicks and toggles <code>is-active</code> and <code>aria-checked</code>.</li>
+  <li>Keep <code>.degoog-img-filter-options</code> around them and <code>.degoog-img-filter-group</code> around each group.</li>
+  <li>If the group has a <code>.degoog-img-filter-head</code>, degoog appends the chosen value to it.</li>
+  <li><code>.degoog-accordion-toggle</code> inside <code>.degoog-accordion</code> opens and closes the group.</li>
+</ul>
 
 <h3>Home page templates</h3>
 <table>

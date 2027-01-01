@@ -1,0 +1,68 @@
+<div class="doc-page-header">
+  <h1>Loading</h1>
+  <p class="doc-page-desc">
+    Something to show while your data is on its way.
+  </p>
+</div>
+
+<pre><code>import { Loading } from "degoog";</code></pre>
+
+<h2 id="dots">Dots</h2>
+<iframe class="doc-example" src="../examples/loading-dots.html" title="Three dots"></iframe>
+<pre data-example="loading-dots"><code>&lt;Loading label="Loading the weather" /&gt;</code></pre>
+
+<h2 id="lines">Lines</h2>
+<p>
+  Use lines when text is coming. The last one is shorter.
+</p>
+<iframe class="doc-example" src="../examples/loading-lines.html" title="Three empty lines of text"></iframe>
+<pre data-example="loading-lines"><code>&lt;Loading lines={3} label="Loading the story" /&gt;</code></pre>
+
+<h2 id="waiting">Until your data arrives</h2>
+<p>
+  Draw it from a <code>.client</code> file while there's nothing to show yet.
+  <code>index.jsx</code> has the command and a route.
+</p>
+<pre><code>import { extension } from "degoog";
+import Weather from "./weather.client.jsx";
+
+export default extension({
+  name: "Weather",
+  command: { trigger: "weather", execute: () =&gt; &lt;Weather /&gt; },
+  routes: [{ method: "get", path: "/now", handler: () =&gt; Response.json({ sky: "Sunny" }) }],
+});</code></pre>
+<p><code>weather.client.jsx</code> shows the dots until the answer is there.</p>
+<pre><code>import { Loading } from "degoog";
+
+export default function Weather(_props, { state }) {
+  if (!state.sky) return &lt;Loading label="Loading the weather" /&gt;;
+  return &lt;p&gt;{state.sky}&lt;/p&gt;;
+}
+
+export async function mount(_props, { state, api }) {
+  state.sky = (await api("now")).sky;
+}</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>lines</code></td>
+      <td>How many lines to draw. Without it you get dots.</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>What a screen reader says. Without one it skips the whole thing.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,155 @@
+<div class="doc-page-header">
+  <h1>Components</h1>
+  <p class="doc-page-desc">
+    The pieces degoog gives your plugin. They follow the theme, light or dark.
+  </p>
+</div>
+
+<h2 id="use">Use one</h2>
+<p>Import what you use from <code>"degoog"</code> and return it.</p>
+<iframe class="doc-example" src="../examples/hello.html" title="A card with a button"></iframe>
+<pre data-example="hello"><code>import { Button, Card, extension } from "degoog";
+
+export default extension({
+  name: "Hello",
+  command: {
+    trigger: "hello",
+    execute: () =&gt; (
+      &lt;Card title="Hello"&gt;
+        &lt;p&gt;Your first component.&lt;/p&gt;
+        &lt;Button variant="primary"&gt;A button&lt;/Button&gt;
+      &lt;/Card&gt;
+    ),
+  },
+});</code></pre>
+<p>
+  The other pages show only the JSX, which goes where the <code>Card</code> is
+  here. Add its names to the <code>import</code> line. degoog draws every
+  picture from the code under it, in the default theme.
+</p>
+
+<h2 id="layout">Layout</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><a href="card.html">Card</a></td>
+      <td>A box for one thing.</td>
+    </tr>
+    <tr>
+      <td><a href="grid.html">Grid</a></td>
+      <td>Things side by side.</td>
+    </tr>
+    <tr>
+      <td><a href="list.html">List</a></td>
+      <td>One row under the other.</td>
+    </tr>
+    <tr>
+      <td><a href="table.html">Table</a></td>
+      <td>Rows and columns.</td>
+    </tr>
+    <tr>
+      <td><a href="facts.html">Facts</a></td>
+      <td>Names and their values.</td>
+    </tr>
+    <tr>
+      <td><a href="accordion.html">Accordion</a></td>
+      <td>A row that opens.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="forms">Forms</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><a href="input.html">Input</a></td>
+      <td>A field for one line.</td>
+    </tr>
+    <tr>
+      <td><a href="textarea.html">Textarea</a></td>
+      <td>A field for longer text.</td>
+    </tr>
+    <tr>
+      <td><a href="select.html">Select</a></td>
+      <td>A dropdown.</td>
+    </tr>
+    <tr>
+      <td><a href="switch.html">Switch</a></td>
+      <td>On or off.</td>
+    </tr>
+    <tr>
+      <td><a href="checkbox.html">Checkbox</a></td>
+      <td>A box to tick.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="tabs">Tabs and windows</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><a href="tabs.html">Tabs</a></td>
+      <td>A row of tabs, or of links.</td>
+    </tr>
+    <tr>
+      <td><a href="dialog.html">Dialog</a></td>
+      <td>A window over the page.</td>
+    </tr>
+    <tr>
+      <td><a href="popover.html">Popover</a></td>
+      <td>A box under a button.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="small">Small pieces</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><a href="button.html">Button</a></td>
+      <td>A button, or a link that looks like one.</td>
+    </tr>
+    <tr>
+      <td><a href="badge.html">Badge</a></td>
+      <td>A small marker.</td>
+    </tr>
+    <tr>
+      <td><a href="icon.html">Icon</a></td>
+      <td>A Font Awesome icon.</td>
+    </tr>
+    <tr>
+      <td><a href="image.html">Image</a></td>
+      <td>A picture with a size.</td>
+    </tr>
+    <tr>
+      <td><a href="notice.html">Notice</a></td>
+      <td>A line that stands out.</td>
+    </tr>
+    <tr>
+      <td><a href="loading.html">Loading</a></td>
+      <td>While your data is on its way.</td>
+    </tr>
+    <tr>
+      <td><a href="progress.html">Progress</a></td>
+      <td>How far something got.</td>
+    </tr>
+    <tr>
+      <td><a href="chart.html">Chart</a></td>
+      <td>Numbers as a line or as bars.</td>
+    </tr>
+    <tr>
+      <td><a href="stat.html">Stat</a></td>
+      <td>A value with its name.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="search">Search</h2>
+<table>
+  <tbody>
+    <tr>
+      <td><a href="result.html">Result</a></td>
+      <td>One search result.</td>
+    </tr>
+  </tbody>
+</table>

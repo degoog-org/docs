@@ -1,0 +1,244 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Settings</h1>
+  <p class="doc-page-desc">
+    Declare a field once. Degoog draws the form, saves the value and hands it
+    to your code.
+  </p>
+</div>
+
+<h2 id="example">Dice with options</h2>
+<p>
+  This is the <a href="developer-showing-things.html">dice roller</a> with
+  three settings. Replace its <code>index.jsx</code> with this one.
+</p>
+<pre><code>import { Accordion, Badge, Card, Grid, List, Stat, extension } from "degoog";
+
+const _roll = (sides) =&gt; 1 + Math.floor(Math.random() * sides);
+
+const Die = ({ roll, number }) =&gt; (
+  &lt;Stat label={`Die ${number}`} value={roll} icon="dice" /&gt;
+);
+
+export default extension({
+  name: "Dice",
+  description: "Rolls some dice.",
+  isClientExposed: false,
+  settingsSchema: [
+    { key: "count", label: "How many dice", type: "number", default: 4, min: 1, max: 12 },
+    { key: "sides", label: "Sides", type: "select", options: ["6", "20"], default: "6" },
+    { key: "total", label: "Show the total", type: "toggle", default: true },
+  ],
+  command: {
+    trigger: "dice",
+    execute: (args, { settings }) =&gt; {
+      const sides = Number(settings.sides);
+      const rolls = Array.from({ length: settings.count }, () =&gt; _roll(sides));
+      const total = rolls.reduce((sum, roll) =&gt; sum + roll, 0);
+      return (
+        &lt;Card title="Your roll"&gt;
+          &lt;Grid columns={2}&gt;
+            {rolls.map((roll, i) =&gt; (
+              &lt;Die roll={roll} number={i + 1} /&gt;
+            ))}
+          &lt;/Grid&gt;
+          {settings.total &amp;&amp; (
+            &lt;p&gt;
+              Total &lt;Badge&gt;{total}&lt;/Badge&gt;
+            &lt;/p&gt;
+          )}
+          &lt;Accordion title="In the order they fell"&gt;
+            &lt;List items={rolls.map((roll) =&gt; `Rolled a ${roll}`)} /&gt;
+          &lt;/Accordion&gt;
+        &lt;/Card&gt;
+      );
+    },
+  },
+});</code></pre>
+<p>
+  Go to <code>/settings/plugins</code> on your degoog, such as
+  <code>http://localhost:4444/settings/plugins</code>, find Dice and press
+  Configure. A saved change counts from the next search. On a first visit a
+  welcome tour may take you to the Store. Skip it and open that address
+  again.
+</p>
+<p>
+  Settings are locked with a password. Set
+  <code>DEGOOG_SETTINGS_PASSWORDS</code> to choose your own. Without it degoog
+  prints one in its log, and it's a new one every time it starts.
+</p>
+
+<h2 id="fields">A field</h2>
+<p>
+  Every field needs a <code>key</code>, a <code>label</code> and a
+  <code>type</code>. You can add <code>default</code>,
+  <code>description</code> and <code>placeholder</code>. A
+  <code>select</code> takes <code>options</code>, and a number takes
+  <code>min</code>, <code>max</code> and <code>step</code>.
+</p>
+<p>
+  Your code gets a number that keeps to <code>default</code>, <code>min</code>
+  and <code>max</code>. An empty field gives the default, and a number past
+  either end gives that end. A fraction such as 2.5 arrives as it is, so round
+  it if you need a whole one.
+</p>
+
+<h2 id="types">What you read back</h2>
+<p>
+  <code>ctx.settings</code> already has the right JavaScript type, with your
+  default filled in.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th><code>type</code></th>
+      <th>In <code>ctx.settings</code></th>
+      <th>Nothing saved and no default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>text</code>, <code>textarea</code>, <code>password</code>,
+        <code>url</code>, <code>hex</code>, <code>select</code>
+      </td>
+      <td>a string</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>number</code>, <code>range</code></td>
+      <td>a number</td>
+      <td><code>undefined</code></td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td><code>true</code> or <code>false</code></td>
+      <td><code>false</code></td>
+    </tr>
+    <tr>
+      <td><code>multiselect</code>, <code>urllist</code></td>
+      <td>an array of strings</td>
+      <td><code>[]</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="secrets">Keys and passwords</h2>
+<p>Mark anything private with <code>secret: true</code>.</p>
+<pre><code>{ key: "apiKey", label: "API key", type: "password", secret: true }</code></pre>
+<p>
+  Degoog never sends a saved secret back to the browser. Your code gets the real
+  value from <code>ctx.settings.apiKey</code>, so don't print it in your output
+  or in a log.
+</p>
+
+<h2 id="looked-up">Choices you look up</h2>
+<p>
+  When the choices aren't known in advance, give the field
+  <code>optionsFrom</code> and write <code>getFieldOptions</code>. This one
+  asks degoog which results tabs there are.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Start tab",
+  settingsSchema: [
+    {
+      key: "tab",
+      label: "Results tab",
+      type: "select",
+      default: "web",
+      optionsFrom: { auto: true, refreshLabel: "Load tabs" },
+    },
+  ],
+  getFieldOptions: async (key, values, signal, ctx) =&gt; {
+    const tabs = await ctx.searchTypes();
+    return { options: tabs.map((tab) =&gt; ({ value: tab, label: tab })) };
+  },
+  command: {
+    trigger: "starttab",
+    execute: (_args, { settings }) =&gt; &lt;p&gt;You picked {settings.tab}.&lt;/p&gt;,
+  },
+});</code></pre>
+<ul>
+  <li>
+    <code>key</code> says which field is asking. <code>values</code> is what the
+    form holds right now, saved or not.
+  </li>
+  <li>
+    Pass <code>signal</code> to <code>ctx.fetch</code> if you ask another
+    server. Degoog gives up after 15 seconds.
+  </li>
+  <li>
+    <code>ctx.settings</code> is what is saved, and <code>ctx.t</code> speaks
+    the language of whoever has Settings open.
+  </li>
+  <li>
+    Besides <code>options</code> you can return <code>notice</code>, a line shown
+    under the field, and <code>value</code>, which picks that choice.
+  </li>
+  <li>
+    <code>auto: true</code> loads the choices when the window opens. With
+    <code>dependsOn: ["server"]</code> it does that only if <code>server</code>
+    is already filled in. Somebody who fills it in later presses the button.
+  </li>
+</ul>
+
+<h2 id="configured">Say when it isn't set up</h2>
+<p>
+  <code>isConfigured</code> goes inside <code>command</code>. While it answers
+  <code>false</code>, degoog leaves the command out of its command list.
+</p>
+<pre><code>import { extension } from "degoog";
+
+let ready = false;
+
+export default extension({
+  name: "Library",
+  settingsSchema: [{ key: "server", label: "Server", type: "url" }],
+  configure: (settings) =&gt; {
+    ready = Boolean(settings.server);
+  },
+  command: {
+    trigger: "library",
+    isConfigured: async () =&gt; ready,
+    execute: (_args, { settings }) =&gt; &lt;p&gt;{settings.server || "Add your server in Settings."}&lt;/p&gt;,
+  },
+});</code></pre>
+<ul>
+  <li>
+    It's given nothing, no <code>ctx</code>. Remember what it needs in
+    <code>configure</code>, which gets the saved settings as text.
+  </li>
+  <li>
+    The command still runs when somebody types it, so <code>execute</code> has
+    to cope without the setting.
+  </li>
+</ul>
+
+<h2 id="share-with-engine">Share settings with an engine</h2>
+<p>
+  Got an engine that needs the same address or key as your plugin? Give your
+  extension an <code>id</code>, then export a <code>plugin</code> from the
+  engine with that <code>id</code> and the fields they share.
+</p>
+<pre><code>// plugins/my-service/index.jsx
+import { extension } from "degoog";
+
+export default extension({
+  id: "my-service",
+  name: "My service",
+  settingsSchema: [{ key: "url", label: "Service URL", type: "url" }],
+});
+
+// engines/my-service/index.js
+export const plugin = {
+  id: "my-service",
+  name: "My service",
+  settingsSchema: [{ key: "url", label: "Service URL", type: "url" }],
+};</code></pre>
+<p>
+  People fill it in once, on the plugin's card, and your engine gets it in
+  <code>configure</code>.
+</p>
+
+<p>Next, <a href="developer-own-styles.html">give the total some colour</a>.</p>

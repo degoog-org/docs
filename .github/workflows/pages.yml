@@ -2,7 +2,7 @@ name: Deploy docs to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -19,30 +19,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - uses: actions/checkout@v4
+        continue-on-error: ${{ github.ref_name == 'main' }}
+        with:
+          ref: develop
+          path: develop
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Build the docs
+        working-directory: main
+        run: npm run build
+
+      - name: Build the next version's docs
+        continue-on-error: ${{ github.ref_name == 'main' }}
+        working-directory: develop
+        env:
+          DOCS_CHANNEL: develop
         run: npm run build
 
       - name: Assemble the published site
         run: |
-          mkdir -p _site
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='.gitignore' \
-            --exclude='_site' \
-            --exclude='src' \
-            --exclude='scripts' \
-            --exclude='assets' \
-            --exclude='node_modules' \
-            --exclude='package.json' \
-            --exclude='package-lock.json' \
-            --exclude='README.md' \
-            ./ _site/
+          publish() {
+            mkdir -p "$2"
+            rsync -a \
+              --exclude='.git' \
+              --exclude='.github' \
+              --exclude='.gitignore' \
+              --exclude='_site' \
+              --exclude='src' \
+              --exclude='scripts' \
+              --exclude='assets' \
+              --exclude='node_modules' \
+              --exclude='package.json' \
+              --exclude='package-lock.json' \
+              --exclude='README.md' \
+              "$1/" "$2/"
+          }
+
+          publish main _site
+
+          if grep -qs 'content="noindex"' develop/index.html; then
+            publish develop _site/develop
+          else
+            echo "::warning::develop has no next version docs, so /develop/ is not published"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

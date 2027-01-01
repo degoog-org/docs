@@ -23,8 +23,8 @@
 </p>
 <p>
   It is a second front door to the same instance, not a separate instance. Same
-  engines, same cache, same rate limits, same extensions where those extensions
-  said they can cope.
+  engines, same cache, same rate limits, and the extensions that work without
+  scripts.
 </p>
 
 <h2 id="turning-on">Turning it on</h2>
@@ -147,7 +147,8 @@
   Each engine also gets a retry link. On the normal page that is a fetch in the
   background. Here it is an ordinary link back to
   <code>/nojs/search</code> with a <code>retry=</code> parameter, carrying your
-  query, tab, page and filters with it. The server re-runs that one engine
+  query, tab, page and filters with it. With POST search on it is a button that
+  sends the same things in the request body. The server re-runs that one engine
   without its cache, merges the fresh results with what the others already
   returned and sends the page back. Worth knowing: after a retry the page links
   disappear, because a single-engine retry does not tell the server how many
@@ -161,22 +162,23 @@
 <h2 id="bangs-and-slots">Bangs, commands and panels</h2>
 <p>
   Bang commands work, including engine shortcuts. Result panels from plugins
-  work. Both are opt-in per extension, and the default is no.
+  work. An extension written the new way shows here unless it says otherwise.
+  An older one has to opt in.
 </p>
 <p>
-  A panel that has not opted in is simply absent. You never asked for it, so
-  nothing announces its absence. A command that has not opted in shows a short
-  notice instead of its output, because you did type <code>!something</code> and
-  deserve an answer rather than an empty page. The notice points you at the
-  extension's developer, which is the only person who can change it.
+  A panel that is left out is simply absent. You never asked for it, so nothing
+  announces its absence. A command that is left out shows a short notice instead
+  of its output, because you did type <code>!something</code> and deserve an
+  answer rather than an empty page. The notice points you at the extension's
+  developer, which is the only person who can change it.
 </p>
 <p>
-  The reason for the default is that panel and command HTML comes from
-  third-party code, and it is free to contain a <code>&lt;script&gt;</code> tag
-  or an inline <code>onclick</code>. This page promises it contains neither, and
-  the only honest way to keep that promise is to render nothing the author has
-  not explicitly cleared. Developers can read the whole contract in
-  <a href="developer-nojs.html">No-JS extension support</a>.
+  Panel and command HTML comes from third-party code, and it is free to contain
+  a <code>&lt;script&gt;</code> tag or an inline <code>onclick</code>. This page
+  promises it contains neither. degoog takes both out of what a new extension
+  shows, and an older one has to opt in.
+  Developers can read more in
+  <a href="developer-without-javascript.html">Without JavaScript</a>.
 </p>
 
 <h2 id="css-check">The CSS bot check</h2>
@@ -291,13 +293,11 @@ location / {
 </div>
 <div class="block-note">
   <p>
-    <strong>POST search is honoured, but it cannot hide everything.</strong>
-    With the instance-wide POST search setting on, the no-JS search forms POST
-    and <code>/nojs/search</code> accepts them, so your query stays out of the
-    URL on submit. Pagination and the result tabs are plain links, though, and
-    links can only carry a query string. The moment someone opens page two or
-    switches tab, the query is back in the address bar and in browser history.
-    Restoring that would need JavaScript, which is the one thing this page does
-    not have.
+    <strong>POST search works here too.</strong>
+    It follows your own <strong>Use POST for searches</strong> switch. If you
+    never touched it, it follows the instance defaults. The search form, tabs,
+    page numbers and retry all POST, so the query stays out of the URL. The catch is that going back or refreshing makes the browser ask
+    whether to send the form again. Themes with their own no-JS tabs or
+    pagination keep plain links until they use <code>post_form</code>.
   </p>
 </div>

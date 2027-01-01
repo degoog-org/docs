@@ -1,0 +1,182 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Your first extension</h1>
+  <p class="doc-page-desc">
+    One command in one file. You search <code>!hello</code> and it answers.
+  </p>
+</div>
+
+<div class="doc-cli-banner">
+  <i class="fa-solid fa-terminal"></i>
+  <p>
+    <strong>degoog-cli is now available.</strong>
+    Scaffold plugin boilerplate directly from your terminal - no copy-pasting,
+    no guessing the folder structure. Install with
+    <code
+      >curl -fsSL
+      https://raw.githubusercontent.com/degoog-org/cli/main/install.sh |
+      sh</code
+    >
+    or grab it from
+    <a href="https://github.com/degoog-org/cli" target="_blank" rel="noopener"
+      >github.com/degoog-org/cli</a
+    >.
+  </p>
+</div>
+
+<h2 id="folder">Make the folder</h2>
+<p>
+  Plugins live in <code>data/plugins/</code>, or in the folder
+  <code>DEGOOG_PLUGINS_DIR</code> points at. Each plugin is a folder of its own.
+  Make one called <code>hello</code> with a single file in it.
+</p>
+<pre><code>data/plugins/
+  hello/
+    index.jsx</code></pre>
+
+<h2 id="write">Write it</h2>
+<pre><code>import { Card, extension } from "degoog";
+
+export default extension({
+  name: "Hello",
+  description: "Says hello back.",
+  isClientExposed: false,
+  command: {
+    trigger: "hello",
+    execute: (args) => (
+      &lt;Card&gt;
+        &lt;p&gt;Hello, {args || "friend"}.&lt;/p&gt;
+      &lt;/Card&gt;
+    ),
+  },
+});</code></pre>
+
+<h2 id="run">Run it</h2>
+<p>
+  Restart degoog with <code>DEGOOG_WATCH=true</code> and search
+  <code>!hello</code>. A card says "Hello, friend." Search
+  <code>!hello world</code> and it greets the world instead. In Docker, add the
+  variable with <code>-e</code>, or under <code>environment</code> in your
+  compose file.
+</p>
+<p>
+  While degoog is watching, you save a file and the next search runs the new
+  version. Reload the page in your browser to see it. A save with a mistake
+  leaves the last working version running, and the log says so. Without the
+  variable, restart degoog after every change.
+</p>
+<p>
+  The output of the degoog process has a line for your plugin,
+  <code>Loaded hello (!hello)</code>. Look for it whenever you're not sure your
+  file was picked up. In Docker, <code>docker logs degoog</code> shows the
+  output. Other setups are under
+  <a href="environment-variables.html#viewing-server-logs">Viewing server logs</a>.
+</p>
+
+<h2 id="what">What you wrote</h2>
+<ul>
+  <li>
+    There is nothing to install for <code>from "degoog"</code>, degoog hands
+    those over while it runs. That import is also how it knows this is a new
+    extension, so the file needs it.
+  </li>
+  <li>
+    <code>name</code> and <code>description</code> are what people read on the
+    settings page. The name is also the heading above your card.
+  </li>
+  <li>
+    <code>isClientExposed: false</code> tells them this extension never makes
+    their browser contact anybody else. Set it to <code>true</code> if yours
+    does, for example by showing an image from another site.
+  </li>
+  <li>
+    <code>trigger</code> is the word after the <code>!</code>.
+  </li>
+  <li>
+    <code>execute</code> runs on the server every time somebody uses the
+    command. <code>args</code> is whatever they typed after the trigger.
+  </li>
+  <li>
+    The tags are JSX. Degoog turns them into HTML on the server, and your file
+    never reaches the browser. <code>Card</code> is one of the ready made
+    <a href="developer-showing-things.html">components</a>.
+  </li>
+</ul>
+<p>
+  Anything you put between the tags is shown as text. Search
+  <code>!hello &lt;b&gt;you&lt;/b&gt;</code> and you get the tags back on
+  screen, not bold letters.
+</p>
+<p>
+  <strong>Keep what people type out of your logs.</strong> <code>args</code> is
+  somebody's search.
+</p>
+
+<h2 id="nothing">If nothing happens</h2>
+<p>
+  Search the output of the degoog process for the name of your folder,
+  <code>hello</code>. Errors about other things can sit around yours.
+</p>
+
+<h3 id="empty">A heading with nothing under it</h3>
+<p>
+  <code>execute</code> gave nothing back. When its body is inside
+  <code>{ }</code>, you have to write <code>return</code>. The log says this
+  once you search:
+  <code>the command gave back nothing. Is there a return missing?</code>
+</p>
+
+<h3 id="unchanged">Your change doesn't show</h3>
+<p>
+  While degoog is watching, a save with a mistake changes nothing on screen.
+  The log says <code>so the last working version keeps running</code> and shows
+  the mistake. If degoog isn't watching, restart it.
+</p>
+
+<h3 id="unknown">"Unknown command", or somebody else's answer</h3>
+<p>Your command isn't there. The log says why.</p>
+<table>
+  <thead>
+    <tr>
+      <th>The log says</th>
+      <th>What to fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Failed to load .../index.jsx</code></td>
+      <td>
+        Read the lines under it. For a typo they show your code with a mark
+        where degoog got lost. The mistake is there or just above.
+      </td>
+    </tr>
+    <tr>
+      <td><code>command needs a trigger</code></td>
+      <td>
+        Your command has no trigger. Other missing parts get a message like
+        this one, with their name in it.
+      </td>
+    </tr>
+    <tr>
+      <td><code>The file has to end with: export default extension({ ... })</code></td>
+      <td>Export what <code>extension()</code> returns.</td>
+    </tr>
+    <tr>
+      <td><code>is not loaded, because nothing in it comes from "degoog"</code></td>
+      <td>Add the <code>import</code> line at the top.</td>
+    </tr>
+    <tr>
+      <td><code>has no command, because "hello" belongs to ...</code></td>
+      <td>
+        Another extension has your trigger, or degoog itself does, as with
+        <code>help</code>. Pick a different one.
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>If the log never mentions your folder, check these.</p>
+<ul>
+  <li>The folder is inside the plugins folder degoog is using.</li>
+  <li>The file is called <code>index.jsx</code> (<code>index.tsx</code> works too).</li>
+</ul>
+
+<p>Next, <a href="developer-showing-things.html">show more than one line</a>.</p>

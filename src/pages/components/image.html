@@ -1,0 +1,78 @@
+<div class="doc-page-header">
+  <h1>Image</h1>
+  <p class="doc-page-desc">
+    A picture with a size, and something to show when it fails.
+  </p>
+</div>
+
+<pre><code>import { Image } from "degoog";</code></pre>
+
+<h2 id="basic">A picture</h2>
+<p>
+  In server code, write the picture's own address and <a href="../developer-images.html">degoog fetches it</a>.
+</p>
+<iframe class="doc-example" src="../examples/image-basic.html" title="A picture of a cat on a mat"></iframe>
+<pre data-example="image-basic"><code>&lt;p&gt;
+  &lt;Image src="https://example.com/cat.jpg" alt="A cat on a mat" width={240} height={135} /&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="missing">When there's none</h2>
+<p>
+  In a <code>.client</code> file, a picture from another site is left out until <a href="../developer-images.html#browser">your server signs its address</a>.
+</p>
+<iframe class="doc-example" src="../examples/image-missing.html" title="Two boxes without a picture"></iframe>
+<pre data-example="image-missing"><code>&lt;p&gt;
+  &lt;Image alt="No poster" width={120} height={180} /&gt;{" "}
+  &lt;Image alt="Nothing yet" width={240} height={180} fallback="No picture" /&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="round">Round</h2>
+<p>
+  For faces and logos. Without a picture you get the first letter of <code>alt</code>, or a person when there's no <code>alt</code>.
+</p>
+<iframe class="doc-example" src="../examples/image-round.html" title="Three round pictures, two without an image"></iframe>
+<pre data-example="image-round"><code>&lt;p&gt;
+  &lt;Image round src="https://example.com/cat.jpg" alt="Miso" width={64} /&gt;{" "}
+  &lt;Image round alt="Ada Lovelace" width={64} /&gt;{" "}
+  &lt;Image round width={64} /&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>src</code></td>
+      <td>The picture's address.</td>
+    </tr>
+    <tr>
+      <td><code>alt</code></td>
+      <td>What it shows, for screen readers.</td>
+    </tr>
+    <tr>
+      <td><code>width</code>, <code>height</code></td>
+      <td>In pixels. With both, the box keeps that shape.</td>
+    </tr>
+    <tr>
+      <td><code>round</code></td>
+      <td>Cuts it to a circle. <code>width</code> is enough.</td>
+    </tr>
+    <tr>
+      <td><code>fallback</code></td>
+      <td>What to show without a picture. An icon unless you say otherwise.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr data-attributes>
+      <td>any other attribute</td>
+      <td>Put on the box around the picture.</td>
+    </tr>
+  </tbody>
+</table>

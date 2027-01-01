@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="design-dont-corners-example"><div class="degoog-panel degoog-card" style="border-radius: 1.75rem; box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.25)"><h3 class="degoog-panel--slot-title">One card</h3><p>Everything is a pill, and it floats.</p><p><button class="btn btn--secondary degoog-btn degoog-btn--secondary" type="button" style="border-radius: 2rem; box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2)">A button</button></p></div></div></div>
+
+</body>
+</html>

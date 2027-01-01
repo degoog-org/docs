@@ -1,0 +1,43 @@
+<div class="doc-page-header">
+  <h1>Icon</h1>
+  <p class="doc-page-desc">
+    A Font Awesome icon.
+  </p>
+</div>
+
+<pre><code>import { Icon } from "degoog";</code></pre>
+
+<h2 id="names">Names</h2>
+<p>
+  A name like <code>droplet</code> is the solid icon. For another style write both classes. <a href="https://fontawesome.com/search?ic=free" class="external" target="_blank" rel="noopener">Search the free icons</a>.
+</p>
+<iframe class="doc-example" src="../examples/icon-names.html" title="A drop, a GitHub mark and a warning"></iframe>
+<pre data-example="icon-names"><code>&lt;p&gt;
+  &lt;Icon name="droplet" /&gt;{" "}
+  &lt;Icon name="fa-brands fa-github" /&gt;{" "}
+  &lt;Icon name="triangle-exclamation" label="Warning" /&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>name</code></td>
+      <td>Which icon.</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>For screen readers, when the icon says something on its own.</td>
+    </tr>
+    <tr>
+      <td><code>hidden</code></td>
+      <td>Hides it from screen readers.</td>
+    </tr>
+  </tbody>
+</table>

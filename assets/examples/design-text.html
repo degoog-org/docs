@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="design-text-example"><h2>A heading, 1.125rem</h2><div class="degoog-panel degoog-card"><h3 class="degoog-panel--slot-title">The title of a card, 0.875rem and bold</h3><p style="font-size: 1.75rem">The answer, 1.75rem</p><p>Everything you read, 0.875rem.</p><p><small>Help and dates, 0.8125rem.</small></p><p><span class="degoog-badge">0.6875rem</span></p></div></div></div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<div class="doc-page-header">
+  <h1>Accordion</h1>
+  <p class="doc-page-desc">
+    A row that opens when pressed, with or without JavaScript.
+  </p>
+</div>
+
+<pre><code>import { Accordion } from "degoog";</code></pre>
+
+<h2 id="closed">Closed</h2>
+<iframe class="doc-example" src="../examples/accordion-closed.html" title="A closed row"></iframe>
+<pre data-example="accordion-closed"><code>&lt;Accordion title="Opening hours"&gt;
+  &lt;p&gt;Nine to five, Monday to Friday.&lt;/p&gt;
+&lt;/Accordion&gt;</code></pre>
+
+<h2 id="open">Open from the start</h2>
+<iframe class="doc-example" src="../examples/accordion-open.html" title="An open row"></iframe>
+<pre data-example="accordion-open"><code>&lt;Accordion title="Opening hours" open&gt;
+  &lt;p&gt;Nine to five, Monday to Friday.&lt;/p&gt;
+&lt;/Accordion&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>title</code></td>
+      <td>The row you press.</td>
+    </tr>
+    <tr>
+      <td><code>open</code></td>
+      <td>Starts open.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What the row opens to.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

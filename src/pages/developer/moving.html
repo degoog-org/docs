@@ -1,0 +1,238 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Moving an old plugin</h1>
+  <p class="doc-page-desc">
+    Your plugin still works as it is, but not for long! We plan on removing the
+    old system in March 2027. Moving it now gives you one folder with both
+    versions, so nobody loses anything in the meantime.
+  </p>
+</div>
+
+<div class="block-note">
+  <p>
+    <strong>Moving old plugins to the new system?</strong> There's a skill for
+    that, <a href="migration-skill.md">migration-skill.md</a>. If you use an AI
+    agent, have it read that file and follow it.
+  </p>
+</div>
+
+<h2 id="before">Before you start</h2>
+<p>
+  Write down what the plugin answers today. Each command, the second page, its
+  options and routes, in two languages, and what it says when its server is down
+  or a key is wrong. You compare against this twice.
+</p>
+
+<h2 id="migrate">Move the old code</h2>
+<p>
+  In your store's root, with <code>degoog-cli</code> 0.12.0 or newer. Here the
+  plugin is called <code>shout</code>.
+</p>
+<pre><code>degoog-cli migrate plugins/shout</code></pre>
+<ul>
+  <li>
+    <code>index.js</code> becomes <code>deprecated/index.ts</code>, and files
+    only it imports go with it.
+  </li>
+  <li>
+    A new <code>index.js</code> of one line points at it, so older degoog
+    versions still find your plugin.
+  </li>
+  <li>
+    <code>index.js</code>, <code>style.css</code> and <code>script.js</code> get
+    a comment that says they are deprecated.
+  </li>
+  <li>
+    It starts <code>index.draft.jsx</code>, and <code>index.draft.css</code> if
+    you have a <code>style.css</code>. degoog ignores both. It tells you when
+    some of the CSS probably belongs in
+    <a href="developer-own-styles.html#page-css"><code>page.css</code></a>.
+  </li>
+  <li>
+    It raises the plugin's version in <code>package.json</code>, such as
+    <code>1.4.1</code> to <code>1.5.0</code>. It leaves <code>locales/</code>
+    alone.
+  </li>
+  <li>
+    When it can't move a plugin without changing what it does, it says why and
+    leaves it as it was.
+  </li>
+</ul>
+<p>
+  <code>degoog-cli migrate .</code> does every plugin in the store. Ask your
+  plugin again now, it should answer exactly what you wrote down.
+</p>
+
+<h2 id="write">Write the new one</h2>
+<p>Say this is what was in <code>index.js</code>.</p>
+<pre><code>const _escape = (text) =&gt;
+  text.replace(/[&amp;&lt;&gt;"]/g, (c) =&gt; ({ "&amp;": "&amp;amp;", "&lt;": "&amp;lt;", "&gt;": "&amp;gt;", '"': "&amp;quot;" })[c]);
+
+export default {
+  name: "Shout",
+  description: "Shouts it back.",
+  trigger: "shout",
+  async execute(args) {
+    return {
+      title: "Shout",
+      html: `&lt;div class="command-result"&gt;&lt;p class="loud"&gt;{{ t:shout-command.said }} ${_escape(args.toUpperCase())}&lt;/p&gt;&lt;/div&gt;`,
+    };
+  },
+};</code></pre>
+<p>
+  Its <code>locales/en.json</code> has
+  <code>{ "shout-command": { "said": "You said:" } }</code>. This is the
+  <code>index.draft.jsx</code> you get for it.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Shout",
+  description: "Shouts it back.",
+  command: {
+    trigger: "shout",
+    supportsNojs: false,
+    execute: (args, ctx) =&gt; {},
+  },
+});</code></pre>
+<ul>
+  <li>
+    The name, description, trigger, settings and the constants they use are
+    filled in. <code>execute</code> is empty.
+  </li>
+  <li>
+    Your functions and routes are yours to bring over. A slot's
+    <code>trigger</code> is the one function it copies, unless it reads
+    something <code>configure</code> sets. Then <code>migrate</code> says so.
+  </li>
+  <li>
+    <code>supportsNojs: false</code> is added when your old one didn't show on
+    <code>/nojs</code>, to keep it that way. Delete the line if yours works
+    <a href="developer-without-javascript.html">without scripts</a>.
+  </li>
+  <li>
+    If the draft uses something that is now in <code>deprecated/</code>,
+    <code>migrate</code> names it. Copy it into your new code.
+  </li>
+</ul>
+<p>
+  Finish the draft, then take <code>draft</code> out of both names, which gives
+  you <code>index.jsx</code> and <code>index.css</code> next to the old files.
+  Running <code>migrate</code> again never overwrites a draft. Here is
+  <code>index.jsx</code>, finished. The <code>supportsNojs</code> line is gone,
+  because a line of text needs no script.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Shout",
+  description: "Shouts it back.",
+  command: {
+    trigger: "shout",
+    execute: (args, ctx) =&gt; (
+      &lt;p class="loud"&gt;
+        {ctx.t("said")} {args.toUpperCase()}
+      &lt;/p&gt;
+    ),
+  },
+});</code></pre>
+<ul>
+  <li>
+    JSX escapes for you, so your escaping helper goes. So does the
+    <code>command-result</code> wrapper, degoog adds it.
+  </li>
+  <li>
+    <code>{{ t:shout-command.said }}</code> becomes <code>ctx.t("said")</code>.
+    Leave the language files as they are, the old version reads them too.
+  </li>
+  <li>A title that is only your plugin's name can go.</li>
+  <li>
+    Whatever <code>init</code> kept for later, such as <code>fetch</code> or
+    <code>signProxyUrl</code>, take from <code>ctx</code> where you use it.
+  </li>
+  <li>
+    An old command, tab or route was never given a <code>fetch</code>, so
+    <code>context?.fetch ?? fetch</code> there went direct. To keep it that way
+    for a server the owner runs, use <code>ctx.fetch</code> with
+    <code>{ proxy: false }</code>.
+  </li>
+  <li>
+    Routes go into <code>routes</code> in <code>extension</code>, with
+    <code>(request, ctx)</code> handlers. Build their addresses with
+    <code>ctx.routeUrl</code>, the old address still runs the old code. The new
+    one has <code>~</code> before the folder, so compare there.
+  </li>
+  <li>
+    A new route counts against the owner's rate limit unless it says
+    <code>rateLimit: false</code>, an old one only with
+    <code>rateLimit: true</code>.
+  </li>
+  <li>
+    <code>index.css</code> starts as your old <code>style.css</code>. It only
+    reaches what your extension shows, so rules for the rest of the page go in
+    <a href="developer-own-styles.html"><code>page.css</code></a>. Components
+    space and weigh text their own way, so compare old and new side by side.
+    <a href="developer-own-styles.html#links">Link colours in a panel</a> can
+    change too.
+  </li>
+  <li>
+    <code>script.js</code> becomes <code>page.client.jsx</code> or a component.
+  </li>
+  <li>
+    Keep your trigger and your setting keys, and owners keep their settings.
+  </li>
+</ul>
+<p>
+  Then run
+  <a href="developer-publishing.html#doctor"><code>degoog-cli doctor</code></a>
+  and compare with what you wrote down.
+</p>
+
+<h2 id="who">Who gets which version</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Who is looking</th>
+      <th>Which one runs for them</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>degoog older than 1.4.0</td>
+      <td>The old one.</td>
+    </tr>
+    <tr>
+      <td>1.4.0, on a theme without <code>toolkit</code> in its
+        <code>theme.json</code></td>
+      <td>The old one.</td>
+    </tr>
+    <tr>
+      <td>1.4.0, on the built in look, or a theme with <code>toolkit</code></td>
+      <td>The new one.</td>
+    </tr>
+  </tbody>
+</table>
+<p>So a folder with both needs no <code>minDegoogVersion</code>.</p>
+
+<h2 id="later">In March 2027</h2>
+<p>
+  Time to tidy up! Delete the <code>deprecated/</code> folder, along with the
+  <code>index.js</code>, <code>style.css</code> and <code>script.js</code> at
+  the top. You can do it all in one go, there's no need to move anything first.
+</p>
+<ul>
+  <li>
+    Your plugin then needs degoog 1.4.0, so add
+    <code>"minDegoogVersion": "1.4.0"</code>. <code>degoog-cli doctor</code>
+    will remind you.
+  </li>
+  <li>Anyone on an older degoog has to update it to keep using your plugin.</li>
+  <li>People on an older theme get your new version.</li>
+  <li>
+    The route address without <code>~</code> runs your new route, so a script
+    somebody wrote against it keeps working.
+  </li>
+  <li>
+    Don't import from <code>deprecated/</code> in your new code, so that
+    deleting it can't break anything.
+  </li>
+</ul>

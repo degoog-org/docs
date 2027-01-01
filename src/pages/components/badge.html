@@ -1,0 +1,47 @@
+<div class="doc-page-header">
+  <h1>Badge</h1>
+  <p class="doc-page-desc">
+    A small marker.
+  </p>
+</div>
+
+<pre><code>import { Badge } from "degoog";</code></pre>
+
+<h2 id="basic">In a line of text</h2>
+<iframe class="doc-example" src="../examples/badge-basic.html" title="A badge after some words"></iframe>
+<pre data-example="badge-basic"><code>&lt;p&gt;Open now &lt;Badge&gt;new&lt;/Badge&gt;&lt;/p&gt;</code></pre>
+
+<h2 id="tooltip">With a tooltip</h2>
+<p>
+  Point at it to read the tooltip.
+</p>
+<iframe class="doc-example" src="../examples/badge-tooltip.html" title="A badge with a tooltip"></iframe>
+<pre data-example="badge-tooltip"><code>&lt;p&gt;Server &lt;Badge tooltip="Checked a minute ago"&gt;ok&lt;/Badge&gt;&lt;/p&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>tooltip</code></td>
+      <td>A line shown when you point at it.</td>
+    </tr>
+    <tr>
+      <td><code>modifier</code></td>
+      <td>Adds the class <code>degoog-badge--</code> plus your word, for your own CSS.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What it says.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,80 @@
+<div class="doc-page-header">
+  <h1>Textarea</h1>
+  <p class="doc-page-desc">
+    A field for longer text.
+  </p>
+</div>
+
+<pre><code>import { Textarea } from "degoog";</code></pre>
+
+<h2 id="label">With a name</h2>
+<iframe class="doc-example" src="../examples/textarea-label.html" title="A field for a question"></iframe>
+<pre data-example="textarea-label"><code>&lt;Textarea name="question" label="Question" rows={3} placeholder="Ask about the results" /&gt;</code></pre>
+
+<h2 id="mono">For code</h2>
+<iframe class="doc-example" src="../examples/textarea-mono.html" title="A field with two lines of settings"></iframe>
+<pre data-example="textarea-mono"><code>&lt;Textarea name="rules" label="Rules" mono rows={3} value={"timeout: 5\nretries: 2"} /&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>The name of the field.</td>
+    </tr>
+    <tr>
+      <td><code>hint</code></td>
+      <td>A smaller line that helps.</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>A line saying what's wrong.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>The text in it.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>The text it starts with, when you give no <code>value</code>.</td>
+    </tr>
+    <tr>
+      <td><code>placeholder</code></td>
+      <td>Grey text while it's empty.</td>
+    </tr>
+    <tr>
+      <td><code>rows</code></td>
+      <td>How many lines tall.</td>
+    </tr>
+    <tr>
+      <td><code>mono</code></td>
+      <td>A fixed width font, for code.</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td>It can't be typed in.</td>
+    </tr>
+    <tr>
+      <td><code>onInput</code>, <code>onChange</code></td>
+      <td>Run as somebody types or changes it, in a <code>.client</code> file.</td>
+    </tr>
+    <tr>
+      <td><code>id</code></td>
+      <td>The field's id.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr data-attributes>
+      <td><code>name</code> and any other attribute</td>
+      <td>Put on the field as written. A plain form sends what has a <code>name</code>.</td>
+    </tr>
+  </tbody>
+</table>

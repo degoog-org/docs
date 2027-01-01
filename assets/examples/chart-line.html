@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="chart-line-example"><figure class="degoog-chart degoog-chart--line" aria-label="Temperature this week"><figcaption aria-hidden="true">Temperature this week</figcaption><div class="degoog-chart-plot" dir="ltr" style="--count: 7; --zero: 0"><div class="degoog-chart-ends" aria-hidden="true"><span>19°</span><span>11°</span></div><div class="degoog-chart-area"><svg viewBox="0 0 7 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 100L1.5 62.5L2.5 75L3.5 25L4.5 50L5.5 0L6.5 12.5"></path></svg><ol><li tabindex="0" style="--x: 0.07142857142857142; --y: 0%"><span><b>11°</b> Mon</span></li><li tabindex="-1" style="--x: 0.21428571428571427; --y: 37.5%"><span><b>14°</b> Tue</span></li><li tabindex="-1" style="--x: 0.35714285714285715; --y: 25%"><span><b>13°</b> Wed</span></li><li tabindex="-1" style="--x: 0.5; --y: 75%"><span><b>17°</b> Thu</span></li><li tabindex="-1" style="--x: 0.6428571428571429; --y: 50%"><span><b>15°</b> Fri</span></li><li tabindex="-1" style="--x: 0.7857142857142857; --y: 100%"><span><b>19°</b> Sat</span></li><li tabindex="-1" style="--x: 0.9285714285714286; --y: 87.5%"><span><b>18°</b> Sun</span></li></ol></div><div class="degoog-chart-labels" aria-hidden="true"><span style="--x: 0.07142857142857142">Mon</span><span style="--x: 0.21428571428571427">Tue</span><span style="--x: 0.35714285714285715">Wed</span><span style="--x: 0.5">Thu</span><span style="--x: 0.6428571428571429">Fri</span><span style="--x: 0.7857142857142857">Sat</span><span style="--x: 0.9285714285714286" data-last>Sun</span></div></div><noscript><details class="degoog-accordion"><summary class="degoog-accordion-toggle"><span><i class="fa-solid fa-table" aria-hidden="true"></i> Temperature this week</span><svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="degoog-accordion-body"><div class="degoog-table degoog-scrollbar" role="region" aria-label="Temperature this week" tabindex="0"><table><thead><tr><th></th><th class="degoog-table-end">Temperature this week</th></tr></thead><tbody><tr><td>Mon</td><td class="degoog-table-end">11°</td></tr><tr><td>Tue</td><td class="degoog-table-end">14°</td></tr><tr><td>Wed</td><td class="degoog-table-end">13°</td></tr><tr><td>Thu</td><td class="degoog-table-end">17°</td></tr><tr><td>Fri</td><td class="degoog-table-end">15°</td></tr><tr><td>Sat</td><td class="degoog-table-end">19°</td></tr><tr><td>Sun</td><td class="degoog-table-end">18°</td></tr></tbody></table></div></div></details></noscript></figure></div></div>
+<script src="core/chart.js"></script>
+</body>
+</html>
