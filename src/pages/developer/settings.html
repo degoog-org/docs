@@ -1,0 +1,122 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Settings</h1>
+  <p class="doc-page-desc">
+    Declare a field once. Degoog draws the form, saves the value and hands it
+    to your code.
+  </p>
+</div>
+
+<h2 id="example">Dice with options</h2>
+<p>
+  This is the <a href="developer-showing-things.html">dice roller</a> with
+  three settings. Replace its <code>index.jsx</code> and restart degoog.
+</p>
+<pre><code>import { Accordion, Badge, Card, Grid, List, Stat, extension } from "degoog";
+
+const _roll = (sides) =&gt; 1 + Math.floor(Math.random() * sides);
+
+const Die = ({ roll, number }) =&gt; (
+  &lt;Stat label={`Die ${number}`} value={roll} icon="dice" /&gt;
+);
+
+export default extension({
+  name: "Dice",
+  description: "Rolls some dice.",
+  isClientExposed: false,
+  settingsSchema: [
+    { key: "count", label: "How many dice", type: "number", default: 4, min: 1, max: 12 },
+    { key: "sides", label: "Sides", type: "select", options: ["6", "20"], default: "6" },
+    { key: "total", label: "Show the total", type: "toggle", default: true },
+  ],
+  command: {
+    trigger: "dice",
+    execute: (args, { settings }) =&gt; {
+      const count = Math.min(12, Math.max(1, settings.count ?? 4));
+      const sides = Number(settings.sides);
+      const rolls = Array.from({ length: count }, () =&gt; _roll(sides));
+      const total = rolls.reduce((sum, roll) =&gt; sum + roll, 0);
+      return (
+        &lt;Card title="Your roll"&gt;
+          &lt;Grid columns={2}&gt;
+            {rolls.map((roll, i) =&gt; (
+              &lt;Die roll={roll} number={i + 1} /&gt;
+            ))}
+          &lt;/Grid&gt;
+          {settings.total &amp;&amp; (
+            &lt;p&gt;
+              Total &lt;Badge&gt;{total}&lt;/Badge&gt;
+            &lt;/p&gt;
+          )}
+          &lt;Accordion title="In the order they fell"&gt;
+            &lt;List items={rolls.map((roll) =&gt; `Rolled a ${roll}`)} /&gt;
+          &lt;/Accordion&gt;
+        &lt;/Card&gt;
+      );
+    },
+  },
+});</code></pre>
+<p>
+  Open Settings, then Plugins, and configure Dice. A saved change counts from
+  the next search, without a restart.
+</p>
+
+<h2 id="fields">A field</h2>
+<p>
+  Every field needs a <code>key</code>, a <code>label</code> and a
+  <code>type</code>. You can add <code>default</code>,
+  <code>description</code> and <code>placeholder</code>. A
+  <code>select</code> takes <code>options</code>. <code>min</code>,
+  <code>max</code> and <code>step</code> shape a number input, and your code
+  should still check the number, as the example does.
+</p>
+
+<h2 id="types">What you read back</h2>
+<p>
+  <code>ctx.settings</code> already has the right JavaScript type, with your
+  default filled in.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th><code>type</code></th>
+      <th>In <code>ctx.settings</code></th>
+      <th>Nothing saved and no default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>text</code>, <code>textarea</code>, <code>password</code>,
+        <code>url</code>, <code>hex</code>, <code>select</code>
+      </td>
+      <td>a string</td>
+      <td><code>""</code></td>
+    </tr>
+    <tr>
+      <td><code>number</code>, <code>range</code></td>
+      <td>a number</td>
+      <td><code>undefined</code></td>
+    </tr>
+    <tr>
+      <td><code>toggle</code></td>
+      <td><code>true</code> or <code>false</code></td>
+      <td><code>false</code></td>
+    </tr>
+    <tr>
+      <td><code>multiselect</code>, <code>urllist</code></td>
+      <td>an array of strings</td>
+      <td><code>[]</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="secrets">Keys and passwords</h2>
+<p>Mark anything private with <code>secret: true</code>.</p>
+<pre><code>{ key: "apiKey", label: "API key", type: "password", secret: true }</code></pre>
+<p>
+  Degoog never sends a saved secret back to the browser. Your code gets the real
+  value from <code>ctx.settings.apiKey</code>, so don't print it in your output
+  or in a log.
+</p>
+
+<p>Next, <a href="developer-own-styles.html">give the total some colour</a>.</p>

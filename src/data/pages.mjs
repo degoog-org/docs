@@ -132,6 +132,42 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-first-extension.html",
+    title: "Your First Extension - Degoog Docs",
+    navTitle: "Your first extension",
+    icon: "fa-seedling",
+    source: "src/pages/developer/first-extension.html",
+    description: "Write one command in one file and see it answer.",
+    newSystem: true
+  },
+  {
+    file: "developer-showing-things.html",
+    title: "Showing Things - Degoog Docs",
+    navTitle: "Showing things",
+    icon: "fa-shapes",
+    source: "src/pages/developer/showing-things.html",
+    description: "The components an extension comes with, and when plain HTML is enough.",
+    newSystem: true
+  },
+  {
+    file: "developer-settings.html",
+    title: "Extension Settings - Degoog Docs",
+    navTitle: "Settings",
+    icon: "fa-sliders",
+    source: "src/pages/developer/settings.html",
+    description: "Declare a settings field once and read it with the right type.",
+    newSystem: true
+  },
+  {
+    file: "developer-own-styles.html",
+    title: "Your Own Styles - Degoog Docs",
+    navTitle: "Your own styles",
+    icon: "fa-paintbrush",
+    source: "src/pages/developer/own-styles.html",
+    description: "Add CSS to your extension with index.css and page.css.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",

@@ -1,0 +1,149 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Showing things</h1>
+  <p class="doc-page-desc">
+    Return JSX from <code>execute</code> and degoog puts it on the page. It
+    comes with components that already match the theme.
+  </p>
+</div>
+
+<h2 id="example">A dice roller</h2>
+<p>
+  Make <code>data/plugins/dice/index.jsx</code>, restart degoog and search
+  <code>!dice</code>.
+</p>
+<pre><code>import { Accordion, Badge, Card, Grid, List, Stat, extension } from "degoog";
+
+const _roll = () =&gt; 1 + Math.floor(Math.random() * 6);
+
+const Die = ({ roll, number }) =&gt; (
+  &lt;Stat label={`Die ${number}`} value={roll} icon="dice" /&gt;
+);
+
+export default extension({
+  name: "Dice",
+  description: "Rolls four dice.",
+  isClientExposed: false,
+  command: {
+    trigger: "dice",
+    execute: () =&gt; {
+      const rolls = [_roll(), _roll(), _roll(), _roll()];
+      const total = rolls.reduce((sum, roll) =&gt; sum + roll, 0);
+      return (
+        &lt;Card title="Your roll"&gt;
+          &lt;Grid columns={2}&gt;
+            {rolls.map((roll, i) =&gt; (
+              &lt;Die roll={roll} number={i + 1} /&gt;
+            ))}
+          &lt;/Grid&gt;
+          &lt;p&gt;
+            Total &lt;Badge&gt;{total}&lt;/Badge&gt;
+          &lt;/p&gt;
+          &lt;Accordion title="In the order they fell"&gt;
+            &lt;List items={rolls.map((roll) =&gt; `Rolled a ${roll}`)} /&gt;
+          &lt;/Accordion&gt;
+        &lt;/Card&gt;
+      );
+    },
+  },
+});</code></pre>
+
+<h2 id="components">The components</h2>
+<p>Import the ones you use from <code>"degoog"</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>What it shows</th>
+      <th>What you can pass</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Card</code></td>
+      <td>A panel around your content.</td>
+      <td><code>title</code></td>
+    </tr>
+    <tr>
+      <td><code>Grid</code></td>
+      <td>Things side by side.</td>
+      <td>
+        <code>columns</code> (2 unless you say otherwise), <code>scroll</code>,
+        <code>label</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>List</code></td>
+      <td>One row under the other. An empty list shows nothing.</td>
+      <td><code>items</code>, an array</td>
+    </tr>
+    <tr>
+      <td><code>Accordion</code></td>
+      <td>A row that opens when clicked, with or without JavaScript.</td>
+      <td><code>title</code>, <code>open</code></td>
+    </tr>
+    <tr>
+      <td><code>Stat</code></td>
+      <td>A labelled value. Shows <code>-</code> when there is no value.</td>
+      <td><code>label</code>, <code>value</code>, <code>icon</code></td>
+    </tr>
+    <tr>
+      <td><code>Icon</code></td>
+      <td>A Font Awesome icon.</td>
+      <td>
+        <code>name</code>, and a <code>label</code> for screen readers when the
+        icon says something on its own
+      </td>
+    </tr>
+    <tr>
+      <td><code>Badge</code></td>
+      <td>A small marker.</td>
+      <td><code>tooltip</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>All of them except <code>Icon</code> also take a <code>class</code>.</p>
+<ul>
+  <li>
+    An icon name like <code>droplet</code> means the solid icon. For another
+    style write both classes, such as <code>fa-brands fa-github</code>.
+  </li>
+  <li>
+    <code>columns</code> is the most a <code>Grid</code> will use. On a narrow
+    screen it shows fewer, so you don't need a rule for phones.
+  </li>
+  <li>
+    <code>scroll</code> turns a <code>Grid</code> into one row that scrolls
+    sideways. Give it a <code>label</code> so a screen reader can name it.
+  </li>
+</ul>
+
+<h2 id="your-own">Your own pieces</h2>
+<p>
+  <code>Die</code> above is a component of your own, a function that returns
+  JSX. It gets what you pass it, and the
+  <code>ctx</code> of the current request as a second argument.
+</p>
+
+<h2 id="html">Plain HTML is fine</h2>
+<p>
+  Use any tag you need, such as <code>p</code>, <code>h4</code>,
+  <code>small</code>, <code>table</code> or <code>a</code>. Write
+  <code>class</code>, not <code>className</code>. Headings, paragraphs,
+  <code>small</code> and <code>code</code> are already styled inside an
+  extension.
+</p>
+<p>
+  A string is always text, so <code>"&lt;b&gt;hi&lt;/b&gt;"</code> shows its
+  tags. <code>raw(html)</code>, also imported from <code>"degoog"</code>, puts a
+  string on the page as HTML. Use it only for HTML you wrote or have sanitised,
+  and never for what a visitor typed or another server sent.
+</p>
+
+<h2 id="heading">Change the heading</h2>
+<p>
+  The line above your card is the extension's name. Return an object to put
+  something else there.
+</p>
+<pre><code>return { title: "Lucky roll", html: &lt;Card&gt;...&lt;/Card&gt; };</code></pre>
+
+<p>Next, <a href="developer-settings.html">let people choose how many dice</a>.</p>

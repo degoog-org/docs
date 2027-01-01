@@ -1,0 +1,98 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Your own styles</h1>
+  <p class="doc-page-desc">
+    The components already follow the theme. Write CSS only for what is yours.
+  </p>
+</div>
+
+<h2 id="index-css">index.css</h2>
+<p>
+  Take the <a href="developer-settings.html">dice roller</a>. Give the total a
+  class in <code>index.jsx</code>.
+</p>
+<pre><code>Total &lt;Badge class="total"&gt;{total}&lt;/Badge&gt;</code></pre>
+<p>Then add <code>index.css</code> next to it and restart degoog.</p>
+<pre><code>.total {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+@container (min-width: 30rem) {
+  .total {
+    font-size: 1.75rem;
+  }
+}</code></pre>
+<ul>
+  <li>
+    It only reaches your extension. <code>.total</code> here leaves every other
+    <code>.total</code> on the page alone, so you don't need a prefix.
+  </li>
+  <li>
+    It loads before the theme. When you and the theme style the same thing the
+    same way, the theme wins.
+  </li>
+  <li>
+    <code>@container</code> asks how wide your extension is, not how wide the
+    window is. It stays right when your card sits in a narrow column.
+  </li>
+  <li>It applies on <code>/nojs</code> too.</li>
+</ul>
+
+<h2 id="variables">Use the theme's variables</h2>
+<p>
+  A colour you write by hand is wrong in either light or dark. These change with
+  the theme.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--text-primary</code>, <code>--text-secondary</code></td>
+      <td>Text, and quieter text.</td>
+    </tr>
+    <tr>
+      <td><code>--primary</code></td>
+      <td>The accent colour.</td>
+    </tr>
+    <tr>
+      <td><code>--bg-light</code>, <code>--border</code></td>
+      <td>A raised background, a line.</td>
+    </tr>
+    <tr>
+      <td><code>--success</code>, <code>--warning</code>, <code>--danger</code></td>
+      <td>States.</td>
+    </tr>
+    <tr>
+      <td><code>--degoog-gap</code>, <code>--degoog-radius</code></td>
+      <td>The space and the rounded corners the components use.</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  For right to left languages, write <code>margin-inline-start</code> where you
+  would write <code>margin-left</code>, and the same for padding and borders.
+</p>
+
+<h2 id="page-css">page.css</h2>
+<p>
+  <code>page.css</code> styles the whole page. Nothing limits it to your
+  extension and it loads after the theme, so use it when changing the page is
+  the point.
+</p>
+
+<h2 id="log">Warnings to look for</h2>
+<ul>
+  <li>
+    <code>uses class names core has too</code> means degoog's own rules for that
+    name also hit your element. Pick another name.
+  </li>
+  <li>
+    <code>index.css is left out</code> means there is a brace too many or too
+    few. The log gives the line.
+  </li>
+</ul>

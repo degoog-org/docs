@@ -1,0 +1,122 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Your first extension</h1>
+  <p class="doc-page-desc">
+    One command in one file. You search <code>!hello</code> and it answers.
+  </p>
+</div>
+
+<h2 id="folder">Make the folder</h2>
+<p>
+  Plugins live in <code>data/plugins/</code>, or in the folder
+  <code>DEGOOG_PLUGINS_DIR</code> points at. Each plugin is a folder of its own.
+  Make one called <code>hello</code> with a single file in it.
+</p>
+<pre><code>data/plugins/
+  hello/
+    index.jsx</code></pre>
+
+<h2 id="write">Write it</h2>
+<pre><code>import { Card, extension } from "degoog";
+
+export default extension({
+  name: "Hello",
+  description: "Says hello back.",
+  isClientExposed: false,
+  command: {
+    trigger: "hello",
+    execute: (args) => (
+      &lt;Card&gt;
+        &lt;p&gt;Hello, {args || "friend"}.&lt;/p&gt;
+      &lt;/Card&gt;
+    ),
+  },
+});</code></pre>
+
+<h2 id="run">Run it</h2>
+<p>
+  Restart degoog and search <code>!hello</code>. A card says "Hello, friend."
+  Search <code>!hello world</code> and it greets the world instead.
+</p>
+<p>
+  Degoog reads plugins when it starts, so restart it after every change to your
+  code.
+</p>
+
+<h2 id="what">What you wrote</h2>
+<ul>
+  <li>
+    There is nothing to install for <code>from "degoog"</code>, degoog hands
+    those over while it runs. That import is also how it knows this is a new
+    extension, so the file needs it.
+  </li>
+  <li>
+    <code>name</code> and <code>description</code> are what people read on the
+    settings page. The name is also the heading above your card.
+  </li>
+  <li>
+    <code>isClientExposed: false</code> tells them this extension never makes
+    their browser contact anybody else. Set it to <code>true</code> if yours
+    does, for example by showing an image from another site.
+  </li>
+  <li>
+    <code>trigger</code> is the word after the <code>!</code>.
+  </li>
+  <li>
+    <code>execute</code> runs on the server every time somebody uses the
+    command. <code>args</code> is whatever they typed after the trigger.
+  </li>
+  <li>
+    The tags are JSX. Degoog turns them into HTML on the server, and your file
+    never reaches the browser. <code>Card</code> is one of the ready made
+    <a href="developer-showing-things.html">components</a>.
+  </li>
+</ul>
+<p>
+  Anything you put between the tags is shown as text. Search
+  <code>!hello &lt;b&gt;you&lt;/b&gt;</code> and you get the tags back on
+  screen, not bold letters.
+</p>
+<p>
+  <strong>Keep what people type out of your logs.</strong> <code>args</code> is
+  somebody's search.
+</p>
+
+<h2 id="nothing">If nothing happens</h2>
+<p>Read the output of the degoog process. It usually says why.</p>
+<table>
+  <thead>
+    <tr>
+      <th>The log says</th>
+      <th>What to fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Could not read .../index.jsx</code></td>
+      <td>A typo. The lines under it point at the spot.</td>
+    </tr>
+    <tr>
+      <td><code>command needs a trigger</code></td>
+      <td>
+        Your command has no trigger. Other missing parts get a message like
+        this one, with their name in it.
+      </td>
+    </tr>
+    <tr>
+      <td><code>The file has to end with: export default extension({ ... })</code></td>
+      <td>Export what <code>extension()</code> returns.</td>
+    </tr>
+  </tbody>
+</table>
+<p>If the log says nothing at all, check these.</p>
+<ul>
+  <li>The folder is inside the plugins folder degoog is using.</li>
+  <li>The file is called <code>index.jsx</code> (<code>index.tsx</code> works too).</li>
+  <li>It imports from <code>"degoog"</code>.</li>
+  <li>
+    No other command has your trigger. The one degoog already has wins, and
+    yours is skipped without a message.
+  </li>
+</ul>
+
+<p>Next, <a href="developer-showing-things.html">show more than one line</a>.</p>
