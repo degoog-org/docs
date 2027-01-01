@@ -34,6 +34,26 @@
   &lt;Card title="No picture yet" image="" /&gt;
 &lt;/Grid&gt;</code></pre>
 
+<h2 id="pattern">When there's no photo</h2>
+<p>
+  Add <code>pattern</code> and a card without a photo shows random squares
+  instead of an empty box. They show when a photo fails to load too. Handy for
+  a feed, where some articles come without one.
+</p>
+<iframe class="doc-example" src="../examples/card-pattern.html" title="Cards with random squares where there is no photo"></iframe>
+<pre data-example="card-pattern"><code>&lt;Grid columns={2}&gt;
+  &lt;Card title="No photo" href="https://example.com/one" image="" pattern /&gt;
+  &lt;Card title="Another one" href="https://example.com/two" pattern /&gt;
+  &lt;Card title="Your own text" pattern="item-42" /&gt;
+  &lt;Card title="A photo covers them" image="https://example.com/cat.jpg" pattern /&gt;
+&lt;/Grid&gt;</code></pre>
+<p>
+  The squares are made from the card's <code>href</code> and <code>title</code>,
+  so a card keeps them after a reload. If the title can change, give
+  <code>pattern</code> a text that stays, such as
+  <code>pattern={item.id}</code>. On a phone the squares are lower than a photo.
+</p>
+
 <h2 id="options">Every option</h2>
 <table>
   <thead>
@@ -62,6 +82,10 @@
     <tr>
       <td><code>favicon</code></td>
       <td>The address of a small icon, shown in the picture's box when there's no <code>image</code>. It goes through degoog too.</td>
+    </tr>
+    <tr>
+      <td><code>pattern</code></td>
+      <td>Random squares when there's no photo, or when it fails to load. Made from <code>href</code> and <code>title</code>, or from the text you give it. With it the <code>favicon</code> isn't shown, and your own JSX as <code>image</code> stays as it is.</td>
     </tr>
     <tr>
       <td><code>above</code></td>

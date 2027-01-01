@@ -22,7 +22,26 @@ button:where([data-ext]) > i {
   font-size: 1.125rem;
 }
 
-:where([data-ext]) :where(h2, h3, h4, p, ul, ol, pre, .degoog-columns, .degoog-strip, .degoog-tabs, .degoog-field, .settings-filter, .degoog-checkbox-wrap, .degoog-toggle-wrap, .degoog-table, .degoog-notice, .degoog-facts, .degoog-loading, .degoog-progress-block, .degoog-card:not(.degoog-columns > *, .degoog-strip > div > *)) {
+:where([data-ext]) :where(h2,
+h3,
+h4,
+p,
+ul,
+ol,
+pre,
+.degoog-columns,
+.degoog-strip,
+.degoog-tabs,
+.degoog-field,
+.settings-filter,
+.degoog-checkbox-wrap,
+.degoog-toggle-wrap,
+.degoog-table,
+.degoog-notice,
+.degoog-facts,
+.degoog-loading,
+.degoog-progress-block,
+.degoog-card:not(.degoog-columns > *, .degoog-strip > div > *)) {
   margin-block: 0 var(--degoog-gap);
 }
 
@@ -102,6 +121,25 @@ button:where([data-ext]) > i {
   overflow: hidden;
 }
 
+.degoog-card-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.degoog-card-pattern > path {
+  stroke: oklch(from var(--bg-light) calc(0.49 + 0.4 * clamp(0, (l - 0.5) * 100, 1) + var(--light)) var(--chroma) calc(var(--dark-hue) + (var(--hue) - var(--dark-hue)) * clamp(0, (l - 0.5) * 100, 1)));
+  stroke-width: 1;
+  transform: translateY(0.5px);
+  shape-rendering: crispedges;
+}
+
+@media (max-width: 767px) {
+  .degoog-card-picture:has(> .degoog-card-pattern:only-child) {
+    aspect-ratio: 3;
+  }
+}
+
 .degoog-card-photo {
   position: absolute;
   inset: 0;
@@ -109,11 +147,23 @@ button:where([data-ext]) > i {
   height: 100%;
   object-fit: cover;
 }
+.degoog-card-pattern + .degoog-card-photo {
+  width: auto;
+  min-width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 100%;
+  max-height: 100%;
+}
 
 :where(.degoog-card:has(.degoog-card-link)) {
   position: relative;
 }
-:where(.degoog-card:has(.degoog-card-link)) :where(:is(a, button):not(.degoog-card-link), input, select, textarea, summary) {
+:where(.degoog-card:has(.degoog-card-link)) :where(:is(a, button):not(.degoog-card-link),
+input,
+select,
+textarea,
+summary) {
   position: relative;
   z-index: 1;
 }
@@ -121,7 +171,11 @@ button:where([data-ext]) > i {
 :where(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal) .degoog-card {
   --degoog-tint: var(--bg-light);
   --degoog-behind: var(--bg);
-  --degoog-quiet: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
+  --degoog-quiet: color-mix(
+    in srgb,
+    var(--text-secondary) 50%,
+    var(--text-primary)
+  );
   border-color: transparent;
   background: var(--bg);
   box-shadow: none;
@@ -177,7 +231,7 @@ button:where([data-ext]) > i {
   inset: 0;
 }
 .degoog-card .degoog-card-link:focus-visible {
-  outline: none;
+  outline: none !important;
 }
 .degoog-card .degoog-card-link:focus-visible::after {
   border-radius: inherit;
@@ -205,7 +259,9 @@ button:where([data-ext]) > i {
 
 .degoog-columns {
   --column-min: 8rem;
-  --column: calc((100% - (var(--columns) - 1) * var(--degoog-gap)) / var(--columns));
+  --column: calc(
+    (100% - (var(--columns) - 1) * var(--degoog-gap)) / var(--columns)
+  );
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(min(var(--column-min), 100%), var(--column)), 1fr));
   gap: var(--degoog-gap);
@@ -364,7 +420,7 @@ button:where([data-ext]) > i {
   margin-inline-end: 0.75rem;
   padding: 0.5rem 1rem;
   border: 0;
-  border-radius: var(--degoog-radius);
+  border-radius: inherit;
   font: inherit;
   color: var(--text-primary);
   background: var(--degoog-behind);
@@ -894,17 +950,32 @@ details.degoog-accordion[open] > summary .accordion-chevron {
   transform: rotate(180deg);
 }
 
-:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal, .degoog-list, .degoog-accordion) *) {
+:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel,
+.degoog-card,
+.degoog-popover,
+.ext-modal,
+.degoog-list,
+.degoog-accordion) *) {
   --degoog-below: var(--degoog-tint);
   --degoog-above: var(--degoog-behind);
   margin-block-end: var(--degoog-gap);
   border-radius: var(--degoog-radius);
   background: var(--degoog-tint);
 }
-:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal, .degoog-list, .degoog-accordion) *):last-child {
+:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel,
+.degoog-card,
+.degoog-popover,
+.ext-modal,
+.degoog-list,
+.degoog-accordion) *):last-child {
   margin-block-end: 0;
 }
-:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal, .degoog-list, .degoog-accordion) *) > .degoog-accordion-body {
+:where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel,
+.degoog-card,
+.degoog-popover,
+.ext-modal,
+.degoog-list,
+.degoog-accordion) *) > .degoog-accordion-body {
   --degoog-tint: var(--degoog-above);
   --degoog-behind: var(--degoog-below);
 }
@@ -938,6 +1009,11 @@ degoog-part[data-ext] {
     justify-content: flex-start;
     margin-block-start: 0;
     padding-block: 5rem 1.5rem;
+  }
+}
+@media (min-width: 768px) {
+  #main-home:has(> [data-ext] > :not(degoog-part:empty, noscript)) {
+    padding-block: 4rem;
   }
 }
 
@@ -976,11 +1052,19 @@ dialog.ext-modal::backdrop {
     margin-inline: 0;
   }
 }
+@media (max-width: 480px) {
+  .degoog-popover {
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+    justify-self: center;
+  }
+}
 
 .degoog-header-tools {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: max-content;
 }
 .degoog-header-tools > [data-ext],
 .degoog-header-tools > [data-ext] > degoog-part {
