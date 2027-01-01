@@ -26,6 +26,10 @@ button:where([data-ext]) > i {
   margin-block: 0 var(--degoog-gap);
 }
 
+:where([data-ext]) > :where(.degoog-input, .degoog-select-wrap, .degoog-range) {
+  margin-block: 0 var(--degoog-gap);
+}
+
 :where([data-ext]) :where(h2, h3, h4) {
   font-size: 1.125rem;
   font-weight: 600;
@@ -116,6 +120,7 @@ button:where([data-ext]) > i {
 
 :where(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal) .degoog-card {
   --degoog-tint: var(--bg-light);
+  --degoog-behind: var(--bg);
   --degoog-quiet: color-mix(in srgb, var(--text-secondary) 50%, var(--text-primary));
   border-color: transparent;
   background: var(--bg);
@@ -334,6 +339,9 @@ button:where([data-ext]) > i {
 :where([data-ext]) .degoog-input:not(textarea, .settings-num-input) {
   min-height: 2.25rem;
 }
+:where([data-ext]) .settings-select-wrap {
+  width: fit-content;
+}
 :where([data-ext]) .settings-filter,
 :where([data-ext]) .degoog-field > .degoog-select-wrap {
   width: 100%;
@@ -530,7 +538,13 @@ button:where([data-ext]) > i {
   color: var(--degoog-quiet);
 }
 .degoog-table tbody > tr:nth-child(odd) {
+  --degoog-below: var(--degoog-tint);
+  --degoog-above: var(--degoog-behind);
   background: var(--degoog-tint);
+}
+.degoog-table tbody > tr:nth-child(odd) > * {
+  --degoog-tint: var(--degoog-above);
+  --degoog-behind: var(--degoog-below);
 }
 .degoog-table .degoog-table-center {
   text-align: center;
@@ -541,8 +555,174 @@ button:where([data-ext]) > i {
   font-variant-numeric: tabular-nums;
 }
 
-.degoog-notice {
+.degoog-chart {
+  margin: 0 0 var(--degoog-gap);
+}
+.degoog-chart:last-child {
+  margin-block-end: 0;
+}
+.degoog-chart > figcaption {
+  margin-block-end: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--degoog-quiet);
+}
+.degoog-chart > .degoog-accordion {
+  margin-block-start: var(--degoog-gap);
+}
+
+.degoog-chart-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+  padding-block-start: 1.25rem;
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--degoog-quiet);
+}
+
+.degoog-chart-ends {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -0.5em;
+  text-align: end;
+  white-space: nowrap;
+}
+.degoog-chart-ends > :only-child {
+  margin-block: auto;
+}
+
+.degoog-chart-zero {
+  position: absolute;
+  right: 0;
+  bottom: calc((100% - 1em) * var(--zero));
+}
+
+.degoog-chart-area {
+  --degoog-line: color-mix(in srgb, var(--primary) 75%, var(--text-primary));
+  position: relative;
+  height: 8rem;
+}
+.degoog-chart-area > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--degoog-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.degoog-chart-area > svg > path {
+  vector-effect: non-scaling-stroke;
+}
+.degoog-chart-area > ol {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.degoog-chart-area li {
+  outline: none;
+  cursor: default;
+}
+.degoog-chart-area li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  forced-color-adjust: none;
+  background: var(--degoog-line);
+  pointer-events: none;
+}
+.degoog-chart-area li > span {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x) * 100%);
+  bottom: calc(max(var(--y), 100% * var(--zero) * var(--from-zero, 0)) + 0.625rem);
+  transform: translateX(calc(var(--x) * -100%));
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--tooltip-text, #fff);
+  background: var(--tooltip-bg, #1a1a1a);
+  opacity: 0;
+  pointer-events: none;
+}
+.degoog-chart-area li:is(:hover, :focus) > span {
+  opacity: 1;
+}
+.degoog-chart-area > ol:hover > li:focus:not(:hover) > span {
+  opacity: 0;
+}
+
+.degoog-chart--line li::before {
+  bottom: var(--y);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--degoog-behind);
+  transform: translate(-50%, 50%);
+  opacity: 0;
+}
+.degoog-chart--line li:is(:hover, :focus, [data-alone])::before {
+  opacity: 1;
+}
+
+.degoog-chart--bars li {
+  --from-zero: 1;
+}
+.degoog-chart--bars li::before {
+  bottom: calc(100% * var(--zero));
+  width: clamp(1px, 80% / var(--count), 1.5rem);
+  height: max(1px, var(--y) - 100% * var(--zero));
+  border-radius: 0.25rem 0.25rem 0 0;
+  transform: translateX(-50%);
+}
+.degoog-chart--bars li[data-below]::before {
+  bottom: var(--y);
+  height: max(1px, 100% * var(--zero) - var(--y));
+  border-radius: 0 0 0.25rem 0.25rem;
+}
+.degoog-chart--bars li:is(:hover, :focus)::before {
+  background: color-mix(in srgb, var(--primary) 50%, var(--text-primary));
+}
+
+.degoog-chart-labels {
+  position: relative;
+  grid-column: 2;
+  height: 1em;
+}
+.degoog-chart-labels > span {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.degoog-chart-labels--tight > :first-child {
+  left: 0;
+  transform: none;
+}
+.degoog-chart-labels--tight > [data-last] {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.degoog-notice {
+  --degoog-below: var(--degoog-tint);
+  --degoog-above: var(--degoog-behind);
+  display: flex;
+  align-items: baseline;
   gap: 0.75rem;
   padding: var(--degoog-gap);
   border-radius: var(--degoog-radius);
@@ -550,12 +730,16 @@ button:where([data-ext]) > i {
 }
 .degoog-notice > i {
   flex: none;
-  margin-block-start: 0.25em;
   color: var(--primary);
 }
 .degoog-notice > div {
+  --degoog-tint: var(--degoog-above);
+  --degoog-behind: var(--degoog-below);
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.degoog-notice--success > i {
+  color: var(--success);
 }
 .degoog-notice--warning > i {
   color: var(--warning);
@@ -711,6 +895,8 @@ details.degoog-accordion[open] > summary .accordion-chevron {
 }
 
 :where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal, .degoog-list, .degoog-accordion) *) {
+  --degoog-below: var(--degoog-tint);
+  --degoog-above: var(--degoog-behind);
   margin-block-end: var(--degoog-gap);
   border-radius: var(--degoog-radius);
   background: var(--degoog-tint);
@@ -719,8 +905,8 @@ details.degoog-accordion[open] > summary .accordion-chevron {
   margin-block-end: 0;
 }
 :where([data-ext]) .degoog-accordion:not(:is(.results-slot-panel, .degoog-card, .degoog-popover, .ext-modal, .degoog-list, .degoog-accordion) *) > .degoog-accordion-body {
-  --degoog-tint: var(--bg);
-  --degoog-behind: var(--bg-light);
+  --degoog-tint: var(--degoog-above);
+  --degoog-behind: var(--degoog-below);
 }
 
 degoog-part {

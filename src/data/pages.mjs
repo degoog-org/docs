@@ -454,6 +454,7 @@ export const componentPages = [
   component("Small pieces", "Notice", "fa-circle-info", "A line that stands out."),
   component("Small pieces", "Loading", "fa-spinner", "While your data is on its way."),
   component("Small pieces", "Progress", "fa-bars-progress", "How far something got."),
+  component("Small pieces", "Chart", "fa-chart-line", "Numbers as a line or as bars."),
   component("Small pieces", "Stat", "fa-gauge", "A value with its name."),
   component("Search", "Result", "fa-magnifying-glass", "One search result, looking like degoog's own.")
 ];
