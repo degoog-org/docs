@@ -134,6 +134,62 @@ export default ({ onSearch, t }) =&gt; {
   <code>.client</code> file, because every visitor can read it.
 </p>
 
+<h2 id="show">Put a component on the page</h2>
+<p>
+  <code>show(&lt;Toast /&gt;)</code> draws a component from browser code, without
+  anything on the server. This extension counts what is in the search box.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Counter",
+  searchButtons: [{ id: "count", label: "Count" }],
+});</code></pre>
+<p><code>page.client.jsx</code> shows the toast and takes it away again.</p>
+<pre><code>import Toast from "./toast.client.jsx";
+
+export default ({ onSearchButton, show }) =&gt; {
+  onSearchButton("count", ({ input }) =&gt; {
+    const toast = show(&lt;Toast /&gt;);
+    toast.state.text = `${input.value.length} characters`;
+    setTimeout(toast.remove, 2000);
+  });
+};</code></pre>
+<p><code>toast.client.jsx</code> is a component like any other.</p>
+<pre><code>import { Card } from "degoog";
+
+export default function Toast(_props, { state }) {
+  return &lt;Card class="toast"&gt;{state.text}&lt;/Card&gt;;
+}</code></pre>
+<p>And <code>index.css</code> puts it in the corner.</p>
+<pre><code>.toast {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+}</code></pre>
+<ul>
+  <li>
+    <code>show(what, element)</code> puts it at the end of that element. Without
+    one it goes at the end of the page. Plain JSX works too, such as
+    <code>show(&lt;p&gt;Saved&lt;/p&gt;)</code>.
+  </li>
+  <li>
+    You get <code>el</code>, <code>state</code> and <code>remove</code> back.
+    <code>state</code> is the component's own, so assigning to it draws again.
+  </li>
+  <li>
+    Move <code>el</code> to put it somewhere else, such as
+    <code>list.before(toast.el)</code>. <code>el</code> takes no part in the
+    layout, so measure the element inside it.
+  </li>
+  <li>
+    A component can call <code>ctx.show</code> too, and what it shows goes when
+    it goes.
+  </li>
+  <li>
+    If the component breaks while drawing, it is gone and the console says why.
+  </li>
+</ul>
+
 <h2 id="mistakes">When something is wrong</h2>
 <p>
   The page never shows an error. A file degoog can't build goes in the log: at

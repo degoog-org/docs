@@ -220,7 +220,11 @@ export default extension({
     everybody counts as signed in, except on a public instance, where nobody
     does.
   </li>
-  <li>A request sent from another website never counts.</li>
+  <li>
+    Another website can't use a visitor's sign in. Without a password there is
+    no sign in to hold it back, and over plain http a web page can then reach
+    your <code>auth: true</code> routes too.
+  </li>
   <li>
     If you cache something only signed in people may see, put that in the
     cache's key.

@@ -61,7 +61,10 @@ export default extension({
     <tr>
       <td><code>Card</code></td>
       <td>A panel around your content.</td>
-      <td><code>title</code>, <code>image</code>, <code>href</code></td>
+      <td>
+        <code>title</code>, <code>href</code>, <code>image</code>,
+        <code>favicon</code>, <code>above</code>
+      </td>
     </tr>
     <tr>
       <td><code>Result</code></td>
@@ -76,7 +79,7 @@ export default extension({
       <td>Things side by side.</td>
       <td>
         <code>columns</code> (2 unless you say otherwise), <code>scroll</code>,
-        <code>label</code>
+        <code>waiting</code>, <code>label</code>
       </td>
     </tr>
     <tr>
@@ -169,6 +172,72 @@ export default extension({
   <li>
     In server code, write the picture's own address and
     <a href="developer-images.html">degoog fetches it</a>.
+  </li>
+</ul>
+
+<h2 id="row">A row of cards</h2>
+<p>
+  This one sits on the home page and shows grey cards until its stories are
+  there. <code>index.jsx</code> has the slot and a route.
+</p>
+<pre><code>import { extension } from "degoog";
+import Feed from "./feed.client.jsx";
+
+const STORIES = [1, 2, 3, 4, 5, 6, 7, 8].map((id) =&gt; ({
+  id,
+  title: `Story ${id}`,
+  url: `https://example.com/${id}`,
+}));
+
+export default extension({
+  name: "Feed",
+  slot: { position: "home", execute: () =&gt; &lt;Feed /&gt; },
+  routes: [{ method: "get", path: "/stories", handler: () =&gt; Response.json(STORIES) }],
+});</code></pre>
+<p><code>feed.client.jsx</code> draws the row and fills it.</p>
+<pre><code>import { Card, Grid } from "degoog";
+
+export default function Feed(_props, { state }) {
+  return (
+    &lt;Grid scroll="desktop" waiting={6} label="Stories"&gt;
+      {state.stories?.map((story) =&gt; (
+        &lt;Card key={story.id} above="Example news" title={story.title} href={story.url} /&gt;
+      ))}
+    &lt;/Grid&gt;
+  );
+}
+
+export async function mount(_props, { state, api }) {
+  state.stories = await api("stories");
+}</code></pre>
+<ul>
+  <li>
+    <code>scroll="desktop"</code> is one row from 768 pixels up, and one card
+    below the other on a phone.
+  </li>
+  <li>
+    <code>waiting={6}</code> shows six grey cards while nothing is inside. Once
+    <code>state.stories</code> is there they go, and an empty list shows
+    nothing.
+  </li>
+  <li>
+    <code>above</code> is a small line over the title. <code>favicon</code> takes
+    the picture's place when there is no picture.
+  </li>
+  <li>
+    Cards in a scrolling row are 17.5rem wide. For another width give the
+    <code>Grid</code> a <code>class</code> and write
+    <code>.films &gt; div { grid-auto-columns: 7rem; }</code> in
+    <code>index.css</code>.
+  </li>
+  <li>
+    On the home page the mouse wheel moves the row sideways. Under a search the
+    page scrolls as usual.
+  </li>
+  <li>
+    In a <code>.client</code> file, <code>image</code> and <code>favicon</code>
+    need an address your server signed. See
+    <a href="developer-images.html#browser">when you sign it yourself</a>.
   </li>
 </ul>
 
