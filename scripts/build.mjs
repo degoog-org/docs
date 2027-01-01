@@ -9,14 +9,20 @@ import {
   developerOutline,
   developerPages,
   movedPages,
+  siteUrl,
   userPages
 } from "../src/data/pages.mjs";
+import { fragmentToMarkdown, linker, pageToMarkdown, quoted } from "./markdown.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = root;
 const obsoleteDist = join(root, "dist");
+const markdownFile = (file) => file.replace(/\.html$/, ".md");
 const generatedOutputs = [
   ...allPages.map((page) => page.file),
+  ...allPages.map((page) => markdownFile(page.file)),
+  "llms.txt",
+  "llms-full.txt",
   ...Object.keys(movedPages),
   "components",
   "deprecated",
@@ -232,6 +238,7 @@ async function renderPage(page, content) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escapeHtml(page.title)}</title>${await hashForwarder(page)}
+    <link rel="alternate" type="text/markdown" href="${markdownFile(page.file.split("/").pop())}" />
     <script>
       (function () {
         try {
@@ -293,6 +300,45 @@ ${content}
 `;
 }
 
+const pageFiles = new Set(allPages.map((page) => page.file));
+const readLlms = async (name) => (await readFile(join(root, "src", "llms", name), "utf8")).trim();
+const about = await readLlms("about.md");
+const oldSystem = await readLlms("old-system.md");
+
+function markdownOf(page, content) {
+  const link = linker({ siteUrl, file: page.file, source: page.source, pageFiles, movedPages });
+  const options = { source: page.source, link };
+  const note = deprecatedPages.includes(page)
+    ? quoted(oldSystem)
+    : page.newSystem && fragmentToMarkdown(pageBanner(page, rootFor(page.file)), options);
+  return pageToMarkdown(content, { ...options, note });
+}
+
+const llmsSections = [
+  { title: "User docs", pages: userPages },
+  { title: "Developer docs", pages: developerPages },
+  { title: "Components", pages: componentPages },
+  { title: "Old extension system, deprecated", pages: deprecatedPages }
+];
+
+function llmsIndex() {
+  const sections = llmsSections.map(({ title, pages }) => {
+    const links = pages.map(
+      (page) => `- [${page.navTitle}](${siteUrl}${markdownFile(page.file)}): ${page.description}`
+    );
+    return `## ${title}\n\n${links.join("\n")}`;
+  });
+  return `${[about, oldSystem, ...sections].join("\n\n")}\n`;
+}
+
+function llmsFull(markdown) {
+  const pages = llmsSections
+    .flatMap((section) => section.pages)
+    .filter((page) => !deprecatedPages.includes(page))
+    .map((page) => `Page: ${siteUrl}${page.file}\n\n${markdown.get(page).trim()}`);
+  return `${[about, oldSystem, ...pages].join("\n\n---\n\n")}\n`;
+}
+
 await rm(obsoleteDist, { recursive: true, force: true });
 
 for (const output of generatedOutputs) {
@@ -308,12 +354,15 @@ await cp(join(root, "assets", "fontawesome"), join(outDir, "fontawesome"), { rec
 await cp(join(root, "assets", "examples"), join(outDir, "examples"), { recursive: true });
 
 const searchEntries = [];
+const markdown = new Map();
 
 for (const page of allPages) {
   const content = await readSource(page);
   const output = join(outDir, page.file);
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, await renderPage(page, content), "utf8");
+  markdown.set(page, markdownOf(page, content));
+  await writeFile(join(outDir, markdownFile(page.file)), markdown.get(page), "utf8");
   searchEntries.push({
     file: page.file,
     title: page.navTitle,
@@ -322,6 +371,9 @@ for (const page of allPages) {
     text: plainText(content)
   });
 }
+
+await writeFile(join(outDir, "llms.txt"), llmsIndex(), "utf8");
+await writeFile(join(outDir, "llms-full.txt"), llmsFull(markdown), "utf8");
 
 for (const from of Object.keys(movedPages)) {
   if (allPages.some((page) => page.file === from)) continue;

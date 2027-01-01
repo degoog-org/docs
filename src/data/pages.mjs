@@ -1,3 +1,5 @@
+export const siteUrl = "https://degoog-org.github.io/docs/";
+
 export const userPages = [
   {
     file: "index.html",

@@ -1,5 +1,9 @@
 node_modules/
 /*.html
+/*.md
+!/README.md
+/llms.txt
+/llms-full.txt
 /style.css
 /docs.js
 /docs-ui.js
