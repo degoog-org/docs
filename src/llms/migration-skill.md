@@ -17,7 +17,9 @@ A folder in `plugins/` with an `index.js`, `index.ts`, `index.mjs` or `index.cjs
 - A theme is new when its `theme.json` has `"toolkit": 1`. Don't add that unless you are asked to. It switches every plugin to its new version under that theme. See [theming plugins](developer-theming-plugins.md).
 - Ask before you change anything you weren't asked to change.
 
-**Stop and ask** if a plugin exports more than one of these separately and has no `export const plugin`: `slot`, a command (`export default` with a `trigger`, or `export const command`), `interceptor`, `tab`. The old version has a settings card for each. The new one has a single card, so settings saved on the other cards are lost, and a panel somebody switched off can come back. For the same reason, don't give a plugin a part it didn't have.
+**Stop and ask** if a plugin exports an `interceptor` or a `tab` separately next to another part, and has no `export const plugin`. The old version has a settings card for each. The new one has a single card, so what was saved for the interceptor or the tab is lost.
+
+A command with a separate `export const slot` is fine. The new card picks up the panel's saved settings, and a panel somebody switched off stays off until they pick a search type in that card. Keep the panel where it was, because on the home page or in the header it shows again. If both old cards had a value for the same setting, the command's counts. A command that was switched off switches the whole new card off, panel included.
 
 ## 2. Write down what it does today
 
@@ -58,6 +60,8 @@ export * from "./deprecated/index.ts";
 Drop the first line if the old file has no default export, and the second if it has no named ones. Then raise the plugin's version in `package.json`, such as `1.4.1` to `1.5.0`. Don't move anything if the code has `needsAppRestart: true`, `defaultBinding`, `import.meta`, `__dirname` or a computed `import()`.
 
 Either way, `index.js`, `script.js`, `style.css` and `template.html` stay at the top if the plugin has them. An old degoog opens them by name.
+
+**The old version stays in the folder until a degoog release drops the old system**, which we plan for March 2027. Take it out sooner and anybody who never saved the new card loses their panel's settings, and a panel they switched off shows again.
 
 `migrate` also adds this comment to the old `index.js`, `script.js` and `style.css`:
 
