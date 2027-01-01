@@ -58,6 +58,31 @@ export default extension({
   </li>
 </ul>
 
+<h2 id="names">The name and the settings</h2>
+<p>
+  The extension's name, its description and its settings are translated from
+  the same files, without asking for them in your code. Give your extension a
+  setting.
+</p>
+<pre><code>settingsSchema: [
+  { key: "mood", label: "Mood", type: "text", description: "How it says hello." },
+],</code></pre>
+<p>Then add these three keys to <code>locales/fr.json</code>.</p>
+<pre><code>"name": "Salut",
+"description": "Vous rend votre bonjour.",
+"settings": { "mood": { "label": "Humeur", "description": "Comment il dit bonjour." } }</code></pre>
+<ul>
+  <li>
+    A setting is found by its <code>key</code>. Its <code>label</code>,
+    <code>description</code> and <code>placeholder</code> can be translated.
+  </li>
+  <li>
+    <code>name</code>, <code>description</code> and <code>settings</code> at the
+    top of the file are for this, so pick other keys for your own words.
+  </li>
+  <li>What a file doesn't have stays as you wrote it in the code.</li>
+</ul>
+
 <h2 id="which">Which file a visitor gets</h2>
 <p>
   The visitor's language is the one they chose in degoog's settings. If they
