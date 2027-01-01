@@ -83,6 +83,12 @@ pre,
   background: color-mix(in srgb, currentcolor 16%, var(--degoog-tint));
 }
 
+:where([data-ext]) :is(.degoog-icon-btn, .degoog-link-btn):focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 :where([data-ext]) .degoog-btn--danger {
   background: color-mix(in srgb, currentcolor 10%, transparent);
 }
@@ -214,6 +220,11 @@ summary) {
     opacity: 0.5;
   }
 }
+.degoog-card > .degoog-panel--slot-title,
+.degoog-card .degoog-card-link {
+  border-radius: inherit;
+}
+
 .degoog-card .degoog-card-link {
   padding: 0;
   border: 0;
