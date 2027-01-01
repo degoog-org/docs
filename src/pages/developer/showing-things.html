@@ -413,6 +413,22 @@ export default extension({
   </li>
 </ul>
 
+<h2 id="wide">Take the whole width</h2>
+<p>
+  <code>wide: true</code> on a <code>command</code> gives its answer the whole
+  width of the results page and hides the sidebar.
+</p>
+<pre><code>command: {
+  trigger: "status",
+  wide: true,
+  execute: () =&gt; &lt;Card title="Status"&gt;All good.&lt;/Card&gt;,
+},</code></pre>
+<p>
+  Use this and not <code>page.css</code>, which
+  <a href="developer-own-styles.html#page-css">can't find your extension by its
+  folder name</a>.
+</p>
+
 <h2 id="heading">Change the heading</h2>
 <p>
   The line above your card is the extension's name. Return an object to put
