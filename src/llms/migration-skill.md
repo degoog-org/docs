@@ -131,7 +131,10 @@ If you find a bug in the old version, copy what it does or ask. Don't fix it qui
 - A `name` or `description` in one part's block of `locales/` can rename the whole plugin. Check both in every language.
 - Don't add the `command-result` wrapper, degoog does. Forget a `return` and you get nothing, return `null` to show nothing on purpose.
 - The new version shows on `/nojs` unless you set `supportsNojs: false`. Set it if the old one didn't show there.
-- **Fetch the way the old one did.** `context.fetch` or `ctx.fetch` becomes `ctx.fetch` with no options added, through the owner's proxy as before. That includes a server at home, the owner has an Ignore proxy switch on your plugin for it. Plain `fetch` stays plain `fetch`, because `ctx.fetch` would add the owner's proxy and allow list to it.
+- **Fetch the way the old one did.** What `context?.fetch || fetch` really used depends on where it ran:
+  - In a slot, a tab, an interceptor or `init`, degoog gave it a `fetch` that goes through the owner's proxy. Use `ctx.fetch` with no options.
+  - In a command or a route, degoog gave it none, so it was plain `fetch` and went direct. For a server the owner runs, use `ctx.fetch` with `{ proxy: false }`. For a public site, use `ctx.fetch` with no options and tell the person it goes through their proxy now.
+  - Plain `fetch` on its own stays plain `fetch`. `ctx.fetch` follows the owner's list of allowed hosts, also with `{ proxy: false }`, so tell the person which hosts you moved to it.
 - Pictures your server draws go through degoog by themselves. In a `.client` file or in JSON, sign them with `ctx.signProxyUrl`. degoog doesn't fetch pictures from a home network unless the owner allows it, so keep a fallback.
 - `index.css` only reaches what your plugin draws. Elements your code adds to the page itself need `page.css`. A warning about class names core has too means pick another name.
 - A relative `url()` in `index.css` or `page.css` finds nothing. See [own styles](developer-own-styles.md).
