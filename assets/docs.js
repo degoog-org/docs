@@ -131,6 +131,7 @@
     }
 
     var qLower = q.toLowerCase();
+    var wanted = qLower.trim();
     var page = layoutData();
     var results = [];
 
@@ -145,12 +146,13 @@
         url: page.docRoot + entry.file,
         title: entry.title || entry.file,
         hits: hits,
+        isNamed: entry.title.trim().toLowerCase() === wanted,
         snippet: makeSnippet(entry.text, qLower, 45) || escapeHtml(entry.description || ""),
       });
     });
 
     results.sort(function (a, b) {
-      return b.hits - a.hits;
+      return b.isNamed - a.isNamed || b.hits - a.hits;
     });
 
     showCrossDocResults(results.slice(0, MAX_RESULTS), q);
