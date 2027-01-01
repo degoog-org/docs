@@ -213,6 +213,52 @@ export default function Sides(_props, { state }) {
   </li>
 </ul>
 
+<h2 id="popover">A box under a button</h2>
+<p>
+  <code>Popover</code> is a button with a box that opens under it. It needs no
+  browser code, so the server can print the whole thing.
+</p>
+<pre><code>import { Grid, Popover, extension } from "degoog";
+
+const LINKS = ["Mail", "Maps", "Music", "News", "Photos", "Wiki"];
+
+export default extension({
+  name: "Links",
+  slot: {
+    position: "header",
+    execute: () =&gt; (
+      &lt;Popover icon="grip" label="Links" class="links"&gt;
+        &lt;Grid columns={3} min="5rem"&gt;
+          {LINKS.map((name) =&gt; (
+            &lt;a href={`https://example.com/${name.toLowerCase()}`}&gt;{name}&lt;/a&gt;
+          ))}
+        &lt;/Grid&gt;
+      &lt;/Popover&gt;
+    ),
+  },
+});</code></pre>
+<ul>
+  <li>
+    Escape, a click outside and a second press close it. Opening another one
+    closes it too. It works on <code>/nojs</code>.
+  </li>
+  <li>
+    <code>icon</code> is an icon's name, or an <code>svg</code> of your own, and
+    <code>label</code> is then what a screen reader says. Without
+    <code>icon</code> the <code>label</code> is the button.
+  </li>
+  <li>
+    Two with the same label in one extension need an <code>id</code>, or both
+    buttons open the first box. A "More" in every card would show the first
+    card's text in all of them.
+  </li>
+  <li>
+    The box is 20rem wide. For another width write
+    <code>.links { width: 28rem; }</code> in <code>index.css</code>.
+  </li>
+  <li>An older browser opens it in the middle of the page.</li>
+</ul>
+
 <h2 id="mistakes">When it doesn't show</h2>
 <table>
   <thead>

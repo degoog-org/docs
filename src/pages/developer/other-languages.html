@@ -83,6 +83,37 @@ export default extension({
   <li>What a file doesn't have stays as you wrote it in the code.</li>
 </ul>
 
+<h2 id="choices">Groups and choices</h2>
+<p>
+  For group headings, choice names and the words of a
+  <a href="developer-settings.html#looked-up">looked up field</a>, write a key
+  with a dot in it where the words would go.
+</p>
+<pre><code>{
+  key: "tone",
+  label: "Tone",
+  type: "select",
+  options: ["warm", "dry"],
+  optionLabels: ["tones.warm", "tones.dry"],
+  fieldset: "groups.voice",
+},</code></pre>
+<p>Put the words in <code>locales/en.json</code>, and in the other files.</p>
+<pre><code>{
+  "tones": { "warm": "Warm", "dry": "Dry" },
+  "groups": { "voice": "Voice" }
+}</code></pre>
+<ul>
+  <li>
+    It works for <code>fieldset</code>, <code>optionLabels</code>, and the
+    <code>refreshLabel</code> and <code>emptyHint</code> of
+    <code>optionsFrom</code>.
+  </li>
+  <li>
+    Text without a dot is shown as written. A key no file has shows as the key,
+    so don't leave it out of <code>en.json</code>.
+  </li>
+</ul>
+
 <h2 id="which">Which file a visitor gets</h2>
 <p>
   The visitor's language is the one they chose in degoog's settings. If they
