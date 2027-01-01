@@ -23,6 +23,7 @@ const generatedOutputs = [
   ...allPages.map((page) => markdownFile(page.file)),
   "llms.txt",
   "llms-full.txt",
+  "migration-skill.md",
   ...Object.keys(movedPages),
   "components",
   "deprecated",
@@ -372,6 +373,7 @@ for (const page of allPages) {
   });
 }
 
+await cp(join(root, "src", "llms", "migration-skill.md"), join(outDir, "migration-skill.md"));
 await writeFile(join(outDir, "llms.txt"), llmsIndex(), "utf8");
 await writeFile(join(outDir, "llms-full.txt"), llmsFull(markdown), "utf8");
 
