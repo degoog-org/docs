@@ -355,6 +355,14 @@ export const developerPages = [
     icon: "fa-swatchbook",
     source: "src/pages/developer/styling.html",
     description: "CSS variables, reusable classes, layout helpers, and theme migration notes."
+  },
+  {
+    file: "developer-design.html",
+    title: "Design Guidelines - Degoog Docs",
+    navTitle: "Design guidelines",
+    icon: "fa-ruler-combined",
+    source: "src/pages/developer/design.html",
+    description: "The colours, sizes and spaces degoog is built from, and the logo."
   }
 ];
 
@@ -407,7 +415,8 @@ export const developerOutline = [
       "developer-aliases.html",
       "developer-translations.html"
     ]
-  }
+  },
+  "developer-design.html"
 ];
 
 export const deprecatedPages = [

@@ -41,8 +41,9 @@ ${jsx}
 };
 
 const examples = [];
-for (const file of (await readdir(pages)).filter((name) => name.endsWith(".html")).sort()) {
-  const source = await readFile(join(pages, file), "utf8");
+const sources = (await readdir(pages)).filter((name) => name.endsWith(".html")).sort().map((name) => join(pages, name));
+for (const file of [...sources, join(root, "src", "pages", "developer", "design.html")]) {
+  const source = await readFile(file, "utf8");
   const blocks = source.matchAll(
     /<pre data-example="([a-z-]+)"(?: data-height="([0-9.]+rem)")?><code>([\s\S]*?)<\/code><\/pre>/g
   );
