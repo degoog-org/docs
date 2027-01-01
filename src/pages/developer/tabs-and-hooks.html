@@ -171,14 +171,15 @@ export default extension({
       if (!state || state !== cookie(request, STATE)) return false;
       const query = new URLSearchParams({ code: came.get("code") ?? "" });
       const answer = await ctx.fetch(`${ctx.settings.server}/check?${query}`, { proxy: false });
-      return answer.ok;
+      return (await answer.json()).allowed === true;
     },
   },
 });</code></pre>
 <p>
   Your login server is the other half. It sends the browser on to
-  <code>back</code> with <code>code</code> and <code>state</code> added, and
-  answers <code>/check</code> with 200 for a code it has just given out.
+  <code>back</code> with <code>code</code> and <code>state</code> added. For a
+  code it has just given out, <code>/check</code> answers
+  <code>{ "allowed": true }</code>.
 </p>
 <ul>
   <li>
@@ -189,6 +190,11 @@ export default extension({
   <li>
     <code>check(request, ctx)</code> gets their way back, at
     <code>ctx.callbackUrl</code>. Only <code>true</code> lets them in.
+  </li>
+  <li>
+    Read what the login server says, don't return <code>answer.ok</code>. A
+    server that sends strangers to its login page answers 200 as well, and then
+    everybody gets in.
   </li>
   <li>
     <code>state</code> is yours to check, degoog doesn't. Without it, a login
