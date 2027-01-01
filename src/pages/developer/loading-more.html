@@ -231,6 +231,34 @@ export default extension({
   </li>
 </ul>
 
+<h2 id="api-docs">In the API docs</h2>
+<p>
+  Give a route a <code>doc</code> and degoog lists it at <code>/api/docs</code>,
+  and in the API playground if the owner turns that on. A route without one is
+  left out.
+</p>
+<pre><code>{
+  method: "get",
+  path: "/list",
+  doc: {
+    summary: "Lists the saved notes",
+    query: { type: "object", properties: { q: { type: "string", description: "Only notes with these words" } } },
+    response: "json",
+  },
+  handler: () =&gt; Response.json([]),
+}</code></pre>
+<ul>
+  <li>
+    It also takes <code>description</code>, <code>params</code>,
+    <code>body</code>, <code>responseSchema</code> and <code>destructive</code>.
+  </li>
+  <li>
+    A <code>summary</code> or <code>description</code> can be a key from
+    <code>locales/</code>, such as <code>api.list.summary</code>.
+  </li>
+  <li><code>/api/docs</code> leaves out routes with <code>auth: true</code>.</li>
+</ul>
+
 <h2 id="mistakes">When something is wrong</h2>
 <p>
   The page never shows an error. What fails in the browser is in the browser's

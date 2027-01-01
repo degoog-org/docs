@@ -94,6 +94,13 @@ export default extension({
 </table>
 <ul>
   <li>
+    <code>api</code> and <code>post</code> throw on anything but a 2xx answer,
+    and the status is only in the error's message. To act on one, such as a 401,
+    use <code>fetch(routeUrl("list"))</code> and read
+    <code>response.status</code>. That is also how you pass options such as
+    <code>keepalive</code>.
+  </li>
+  <li>
     <code>query</code> is what the visitor typed. Keep it out of
     <code>console.log</code>, here and on the server.
   </li>

@@ -23,7 +23,9 @@ A command with a separate `export const slot` is fine. The new card picks up the
 
 ## 2. Write down what it does today
 
-You can't compare against something you didn't record. Use a degoog 1.4.0 or newer that you start yourself, with `DEGOOG_DATA_DIR` set to an empty folder, `DEGOOG_PORT` to a free port and `DEGOOG_SETTINGS_PASSWORDS` to a password you pick. **Never point it at anybody's real `data` folder.** Run it from a copy of degoog that has no `data` folder of its own, because some old plugins ignore `DEGOOG_DATA_DIR` and write to `data/` wherever degoog starts. Install no real search engines, so nothing you test gets sent to one. Ask the person if you don't know how they run degoog.
+You can't compare against something you didn't record. Use a degoog 1.4.0 or newer that you start yourself, with `DEGOOG_DATA_DIR` set to an empty folder, `DEGOOG_PORT` to a free port and `DEGOOG_SETTINGS_PASSWORDS` to a password you pick. **Never point it at anybody's real `data` folder.** Install no real search engines, so nothing you test gets sent to one. Ask the person if you don't know how they run degoog.
+
+**Search the plugin for `process.cwd()` before you start it.** A path built from it ignores `DEGOOG_DATA_DIR` and lands in `data/` wherever degoog starts, so run degoog from a copy that has no `data` folder of its own.
 
 Copy the plugin into `plugins/` there, with anything it depends on, restart, and record:
 
@@ -35,6 +37,8 @@ Copy the plugin into `plugins/` there, with anything it depends on, restart, and
 - how it looks, light and dark
 
 Then save a value in **every** setting, switches included, none of them the default. The new version has to read those.
+
+An empty degoog puts a setup tour over the home page, and it catches every click. Start degoog with `DEGOOG_WIZARD=false` to skip it. To save settings from a script, `POST /api/settings/auth` with `{"password":"..."}` answers a `token`. Send that as the `x-settings-token` header to `POST /api/extensions/<id>/settings`. Every value is a string (`"true"`, `"5"`) or a list of strings. degoog drops other types and still answers ok. `GET /api/extensions` lists the ids.
 
 ## 3. Move the old code
 
@@ -63,7 +67,7 @@ Either way, `index.js`, `script.js`, `style.css` and `template.html` stay at the
 
 **The old version stays in the folder until a degoog release drops the old system**, which we plan for March 2027. Take it out sooner and anybody who never saved the new card loses their panel's settings, and a panel they switched off shows again.
 
-`migrate` also adds this comment to the old `index.js`, `script.js` and `style.css`:
+`migrate` also adds a comment like this to the old `index.js`, `script.js` and `style.css`:
 
 ```js
 /**
@@ -106,6 +110,8 @@ Use a component wherever one fits. It follows every theme, so most of your old C
 - Triggers, aliases and natural language phrases.
 - Setting keys and their types, and any `id`.
 - Every route's method, path, answer, status code and sign in check, also the routes your own code never calls. Somebody's script may.
+- Every route's rate limit. An old route counts against the owner's limit only with `rateLimit: true`, a new one counts unless it says `rateLimit: false`. **Give every route that didn't have `rateLimit: true` a `rateLimit: false`.** Nothing warns you.
+- A route's `doc`. A route without one drops out of [the API docs](developer-loading-more.md).
 - The words and every translation. Add keys, don't rename or remove any, the old version reads the same files.
 - What it does. A command that answers nothing on purpose still answers nothing.
 - People's data. A file the plugin writes keeps its place and shape.
@@ -126,9 +132,10 @@ If you find a bug in the old version, copy what it does or ask. Don't fix it qui
 - Pictures your server draws go through degoog by themselves. In a `.client` file or in JSON, sign them with `ctx.signProxyUrl`. degoog doesn't fetch pictures from a home network unless the owner allows it, so keep a fallback.
 - `index.css` only reaches what your plugin draws. Elements your code adds to the page itself need `page.css`. A warning about class names core has too means pick another name.
 - A `home` or `header` panel gets one second. Put slow work in a component's `mount`.
-- `init` runs once for each version, so a download or a timer in it happens twice. Both versions also have their own variables. Code that writes a file or counts something goes in one file that both import.
+- `init` runs once for each version, so a download or a timer in it happens twice. Both versions also have their own variables. Code that writes a file or counts something goes in one file that both import, such as `history.ts` next to `index.jsx`. Changing the old code so it imports that file is fine, even in `deprecated/`.
 - Nothing new imports from `deprecated/`, it gets deleted one day. If the new one needs a file that moved there, copy it out.
 - When an old version sits next to it, anybody can download a `.js` file that `index.jsx` imports. Call server files `.ts`.
+- `onSearch` also runs when a results page opens from a link or a bookmark. An old `submit` listener doesn't. If the old script saves or counts searches, keep its own listeners.
 - A `.client` file only imports other `.client` files, and every visitor can read it.
 - The browser has no `ctx.settings`. Hand a component the values it needs, or let `page.client.jsx` ask a route of yours for them. Never send all of them, and never a key.
 - The server draws `.client` files too. A library that needs `window` is loaded with `await import()` inside `mount`, into a `<div static />`.
@@ -139,10 +146,10 @@ If you find a bug in the old version, copy what it does or ask. Don't fix it qui
 
 Restart degoog after adding files, then go through your notes again.
 
+- **Compare routes at `/api/plugin/~<folder>/path`.** Without the `~` the old code answers, so you compare it with itself and it passes. A route you forgot to copy also answers at `~`, with the old code, so count them in `index.jsx`.
 - **Which version answered?** The new one's HTML has `data-ext="<folder>"`, the old one's doesn't.
 - A command: `curl "http://127.0.0.1:<port>/api/command?q=!trigger+words"`
 - A panel: `curl -X POST -H "content-type: application/json" -d '{"query":"words"}' http://127.0.0.1:<port>/api/slots`. One with `waitForResults` needs a browser and results, from a made up engine.
-- Routes: the new ones are at `/api/plugin/~<folder>/path`. The address without `~` still runs the old code.
 - The old version on the same degoog: make `themes/oldlook-theme/theme.json` with `{ "name": "Old look" }`, restart, and pick it under Settings, Themes. It has to answer exactly what you wrote down.
 - In a browser: the built in look and the old theme, light and dark, a phone's width, a second language, and `/nojs` if the owner turns it on.
 - With 0.12.0, `degoog-cli doctor plugins/<name>`.

@@ -149,7 +149,13 @@ export default extension({
   <li>
     Routes go into <code>routes</code> in <code>extension</code>, with
     <code>(request, ctx)</code> handlers. Build their addresses with
-    <code>ctx.routeUrl</code>, the old address still runs the old code.
+    <code>ctx.routeUrl</code>, the old address still runs the old code. The new
+    one has <code>~</code> before the folder, so compare there.
+  </li>
+  <li>
+    A new route counts against the owner's rate limit unless it says
+    <code>rateLimit: false</code>, an old one only with
+    <code>rateLimit: true</code>.
   </li>
   <li>
     <code>index.css</code> starts as your old <code>style.css</code>. It only
@@ -210,6 +216,10 @@ export default extension({
   </li>
   <li>Anyone on an older degoog has to update it to keep using your plugin.</li>
   <li>People on an older theme get your new version.</li>
+  <li>
+    The route address without <code>~</code> runs your new route, so a script
+    somebody wrote against it keeps working.
+  </li>
   <li>
     Don't import from <code>deprecated/</code> in your new code, so that
     deleting it can't break anything.

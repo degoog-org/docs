@@ -440,5 +440,11 @@ export default extension({
   something else there.
 </p>
 <pre><code>return { title: "Lucky roll", html: &lt;Card&gt;...&lt;/Card&gt; };</code></pre>
+<p>
+  A command with more than one page of answers returns <code>totalPages</code>
+  in the same object. degoog shows the page numbers, and <code>ctx.page</code>
+  is the one the visitor asked for.
+</p>
+<pre><code>return { html: &lt;Card&gt;Page {ctx.page}&lt;/Card&gt;, totalPages: 3 };</code></pre>
 
 <p>Next, <a href="developer-settings.html">let people choose how many dice</a>.</p>
