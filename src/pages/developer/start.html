@@ -1,0 +1,75 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Extension development</h1>
+  <p class="doc-page-desc">
+    A plugin is an <code>index.jsx</code> with one <code>ctx</code> and ready
+    made components. Needs degoog 1.4.0 or newer.
+  </p>
+</div>
+
+<div class="doc-cli-banner">
+  <i class="fa-solid fa-terminal"></i>
+  <p>
+    <strong>degoog-cli is now available.</strong>
+    Scaffold plugin boilerplate directly from your terminal - no copy-pasting,
+    no guessing the folder structure. Install with
+    <code
+      >curl -fsSL
+      https://raw.githubusercontent.com/degoog-org/cli/main/install.sh |
+      sh</code
+    >
+    or grab it from
+    <a href="https://github.com/degoog-org/cli" target="_blank" rel="noopener"
+      >github.com/degoog-org/cli</a
+    >.
+  </p>
+</div>
+
+<div class="block-note">
+  <p>
+    <strong>Moving old plugins to the new system?</strong> There's a skill for
+    that, <a href="migration-skill.md">migration-skill.md</a>. If you use an AI
+    agent, have it read that file and follow it.
+  </p>
+</div>
+
+<h2>Start here, in this order</h2>
+<ol>
+  <li><strong><a href="developer-first-extension.html">Your first extension</a>.</strong> One command, one file, something on the screen. You need no other page to get there.</li>
+  <li><strong><a href="developer-showing-things.html">Showing things</a>.</strong> The components, their variants, and when plain HTML is enough.</li>
+  <li><strong><a href="developer-settings.html">Settings</a>.</strong> Declare a field once, read it from <code>ctx.settings</code>, keep keys secret.</li>
+  <li><strong><a href="developer-own-styles.html">Your own styles</a>.</strong> <code>index.css</code> for your extension, <code>page.css</code> for the whole page, and the theme's variables.</li>
+</ol>
+
+<h2>Making a theme?</h2>
+<p>
+  A theme can restyle every component and any plugin built with them, one CSS
+  file each. See
+  <a href="developer-theming-plugins.html">Styling plugins from a theme</a>.
+</p>
+
+<h2>When you need it, in any order</h2>
+<ul>
+  <li><strong><a href="developer-panels.html">Panels around the results</a>.</strong> Where a panel can sit and when it shows.</li>
+  <li><strong><a href="developer-loading-more.html">Loading more</a>.</strong> Routes, and a button that fetches from one.</li>
+  <li><strong><a href="developer-browser-code.html">Code in the browser</a>.</strong> <code>page.client.jsx</code>, for changing the page and for acting on a search before degoog runs it.</li>
+  <li><strong><a href="developer-images.html">Images and privacy</a>.</strong> Show a remote image without giving away the visitor's IP.</li>
+  <li><strong><a href="developer-other-languages.html">Translations</a>.</strong> <code>locales/</code> and <code>ctx.t</code>.</li>
+  <li><strong><a href="developer-tabs-and-hooks.html">Tabs and other hooks</a>.</strong> A search tab, a change to a search before it runs, search bar buttons and a login for Settings.</li>
+  <li><strong><a href="developer-without-javascript.html">Without JavaScript</a>.</strong> What your extension shows on <code>/nojs</code>.</li>
+</ul>
+
+<h2>Ship it</h2>
+<ul>
+  <li><strong><a href="developer-publishing.html">Check and publish</a>.</strong> <code>degoog-cli doctor</code>, your store entry and its minimum degoog version.</li>
+  <li><strong><a href="developer-moving.html">Moving an old plugin</a>.</strong> <code>degoog-cli migrate</code>, the <code>deprecated/</code> folder, who gets which version, and what you can delete come March 2027.</li>
+</ul>
+
+<h2>Look it up</h2>
+<ul>
+  <li><strong><a href="developer-ctx.html">ctx</a>.</strong> Everything your code is given, and where.</li>
+</ul>
+
+<p>
+  Engines, autocomplete, transports, favicon providers and shortcuts keep the
+  shape they have. Their pages in the sidebar still apply.
+</p>

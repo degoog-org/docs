@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="card-pictures-example"><div class="degoog-columns" style="--columns: 2"><div class="degoog-panel degoog-card degoog-card--short"><div class="degoog-card-picture"><img class="degoog-card-photo" src="../images/example-cat.svg" alt="" loading="lazy" onerror="this.style.opacity = 0" onload="this.style.opacity = 1"></div><h3 class="degoog-panel--slot-title">A picture</h3></div><div class="degoog-panel degoog-card degoog-card--short"><div class="degoog-card-picture"><img class="degoog-card-favicon" src="../images/degoog-logo.png" alt="" loading="lazy" onerror="this.style.opacity = 0" onload="this.style.opacity = 1"></div><h3 class="degoog-panel--slot-title">A favicon</h3></div><div class="degoog-panel degoog-card degoog-card--short"><div class="degoog-card-picture"><i class="fa-solid fa-cat fa-3x"></i></div><h3 class="degoog-panel--slot-title">Your own JSX</h3></div><div class="degoog-panel degoog-card degoog-card--short"><div class="degoog-card-picture"></div><h3 class="degoog-panel--slot-title">No picture yet</h3></div></div></div></div>
+
+</body>
+</html>

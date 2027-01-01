@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="design-dont-borders-example"><div class="degoog-panel degoog-card" style="border: 0.125rem solid var(--text-secondary)"><h3 class="degoog-panel--slot-title">Servers</h3><div style="display: grid; grid-template-columns: 1fr 1fr; text-align: center"><b style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">Name</b><b style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">Answers in</b><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">London</span><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">24 ms</span><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">Milan</span><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">31 ms</span><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">Oslo</span><span style="border: 0.125rem solid var(--text-secondary); padding: 0.5rem">40 ms</span></div></div></div></div>
+
+</body>
+</html>

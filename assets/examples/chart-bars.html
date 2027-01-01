@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-favicon-shape="circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="../fontawesome/css/all.min.css">
+<link rel="stylesheet" href="core/toolkit.css">
+<base target="_blank">
+<style>
+#results-list > .command-result.command-result {
+  box-sizing: border-box;
+  max-width: calc(40.75rem + 3rem);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+#results-list > .command-result.command-result > :first-child { margin-top: 0; }
+#results-list > .command-result.command-result > :last-child:not([popover]) { margin-bottom: 0; }
+#results-list.small > .command-result.command-result > p { width: fit-content; margin-inline: auto; }
+#results-list > .command-result.command-result:has([data-tooltip]) { padding: 2.5rem; }
+#results-list > .command-result.command-result:has(> .result-item) { padding-block: 0.5rem; }
+</style>
+</head>
+<body class="has-results">
+<div id="results-list"><div class="command-result" data-ext="chart-bars-example"><figure class="degoog-chart degoog-chart--bars" aria-label="Searches"><figcaption aria-hidden="true">Searches</figcaption><div class="degoog-chart-plot" dir="ltr" style="--count: 7; --zero: 0"><div class="degoog-chart-ends" aria-hidden="true"><span>68</span><span>0</span></div><div class="degoog-chart-area"><ol><li tabindex="0" style="--x: 0.07142857142857142; --y: 50%"><span><b>34</b> Mon</span></li><li tabindex="-1" style="--x: 0.21428571428571427; --y: 76.47%"><span><b>52</b> Tue</span></li><li tabindex="-1" style="--x: 0.35714285714285715; --y: 60.29%"><span><b>41</b> Wed</span></li><li tabindex="-1" style="--x: 0.5; --y: 100%"><span><b>68</b> Thu</span></li><li tabindex="-1" style="--x: 0.6428571428571429; --y: 69.12%"><span><b>47</b> Fri</span></li><li tabindex="-1" style="--x: 0.7857142857142857; --y: 33.82%"><span><b>23</b> Sat</span></li><li tabindex="-1" style="--x: 0.9285714285714286; --y: 42.65%"><span><b>29</b> Sun</span></li></ol></div><div class="degoog-chart-labels" aria-hidden="true"><span style="--x: 0.07142857142857142">Mon</span><span style="--x: 0.21428571428571427">Tue</span><span style="--x: 0.35714285714285715">Wed</span><span style="--x: 0.5">Thu</span><span style="--x: 0.6428571428571429">Fri</span><span style="--x: 0.7857142857142857">Sat</span><span style="--x: 0.9285714285714286" data-last>Sun</span></div></div><noscript><details class="degoog-accordion"><summary class="degoog-accordion-toggle"><span><i class="fa-solid fa-table" aria-hidden="true"></i> Searches</span><svg class="accordion-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="degoog-accordion-body"><div class="degoog-table degoog-scrollbar" role="region" aria-label="Searches" tabindex="0"><table><thead><tr><th></th><th class="degoog-table-end">Searches</th></tr></thead><tbody><tr><td>Mon</td><td class="degoog-table-end">34</td></tr><tr><td>Tue</td><td class="degoog-table-end">52</td></tr><tr><td>Wed</td><td class="degoog-table-end">41</td></tr><tr><td>Thu</td><td class="degoog-table-end">68</td></tr><tr><td>Fri</td><td class="degoog-table-end">47</td></tr><tr><td>Sat</td><td class="degoog-table-end">23</td></tr><tr><td>Sun</td><td class="degoog-table-end">29</td></tr></tbody></table></div></div></details></noscript></figure></div></div>
+<script src="core/chart.js"></script>
+</body>
+</html>

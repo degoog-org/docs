@@ -1,0 +1,53 @@
+<div class="doc-page-header">
+  <h1>List</h1>
+  <p class="doc-page-desc">
+    One row under the other.
+  </p>
+</div>
+
+<pre><code>import { List } from "degoog";</code></pre>
+
+<h2 id="text">Text</h2>
+<iframe class="doc-example" src="../examples/list-text.html" title="A list of three days"></iframe>
+<pre data-example="list-text"><code>&lt;List items={["Monday", "Tuesday", "Wednesday"]} /&gt;</code></pre>
+
+<h2 id="rows">Your own rows</h2>
+<p>
+  A row is text or any JSX.
+</p>
+<iframe class="doc-example" src="../examples/list-rows.html" title="A list with a bold row and a badge"></iframe>
+<pre data-example="list-rows"><code>&lt;List
+  items={[
+    "Thursday",
+    &lt;strong&gt;Friday&lt;/strong&gt;,
+    &lt;&gt;Saturday &lt;Badge&gt;closed&lt;/Badge&gt;&lt;/&gt;,
+  ]}
+/&gt;</code></pre>
+
+<h2 id="empty">Nothing in it</h2>
+<iframe class="doc-example" src="../examples/list-empty.html" title="A line saying there are no books"></iframe>
+<pre data-example="list-empty"><code>&lt;List items={[]} empty="No books yet." /&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>items</code></td>
+      <td>An array, one entry per row.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code></td>
+      <td>What to say when <code>items</code> is empty. Without it, nothing is drawn.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

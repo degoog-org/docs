@@ -1,0 +1,71 @@
+<div class="doc-page-header">
+  <h1>Select</h1>
+  <p class="doc-page-desc">
+    A dropdown.
+  </p>
+</div>
+
+<pre><code>import { Select } from "degoog";</code></pre>
+
+<h2 id="basic">Pick one</h2>
+<iframe class="doc-example" src="../examples/select-basic.html" title="A dropdown for the temperature unit"></iframe>
+<pre data-example="select-basic"><code>&lt;Select name="unit" label="Unit" value="f"&gt;
+  &lt;option value="c"&gt;Celsius&lt;/option&gt;
+  &lt;option value="f"&gt;Fahrenheit&lt;/option&gt;
+&lt;/Select&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>The name of the field. Without it the dropdown is only as wide as its text.</td>
+    </tr>
+    <tr>
+      <td><code>hint</code></td>
+      <td>A smaller line that helps.</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>A line saying what's wrong.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>The picked option.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>Your <code>option</code> tags.</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td>It can't be changed.</td>
+    </tr>
+    <tr>
+      <td><code>onChange</code></td>
+      <td>Runs when it changes, in a <code>.client</code> file.</td>
+    </tr>
+    <tr>
+      <td><code>wrapClass</code></td>
+      <td>Your own class on the box around it.</td>
+    </tr>
+    <tr>
+      <td><code>id</code></td>
+      <td>The field's id.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr data-attributes>
+      <td><code>name</code> and any other attribute</td>
+      <td>Put on the field as written. A plain form sends what has a <code>name</code>.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,64 @@
+<div class="doc-page-header">
+  <h1>Dialog</h1>
+  <p class="doc-page-desc">
+    A window over the page, in a <code>.client</code> file.
+  </p>
+</div>
+
+<pre><code>import { Dialog } from "degoog";</code></pre>
+
+<h2 id="open">Open</h2>
+<p>
+  This goes in a <code>.client</code> file. Returned from <code>execute</code> it
+  stays closed. Keep <code>open</code> in state and change it in
+  <code>onClose</code>. <a href="../developer-panels.html#header">Here's a whole one</a>.
+</p>
+<iframe class="doc-example" src="../examples/dialog-open.html" title="An open window with a button at the bottom"></iframe>
+<pre data-example="dialog-open" data-height="22rem"><code>&lt;Dialog
+  open
+  title="Delete the list?"
+  onClose={() =&gt; {}}
+  footer={&lt;Button variant="danger"&gt;Delete&lt;/Button&gt;}
+&gt;
+  &lt;p&gt;You can't undo this.&lt;/p&gt;
+&lt;/Dialog&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>title</code></td>
+      <td>The heading. You have to give one.</td>
+    </tr>
+    <tr>
+      <td><code>onClose</code></td>
+      <td>Runs when the window closes. You have to give one.</td>
+    </tr>
+    <tr>
+      <td><code>open</code></td>
+      <td>Shows the window.</td>
+    </tr>
+    <tr>
+      <td><code>footer</code></td>
+      <td>A row at the bottom, for buttons.</td>
+    </tr>
+    <tr>
+      <td><code>wide</code></td>
+      <td>A wider window.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What's in the window.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

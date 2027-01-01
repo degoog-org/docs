@@ -1,0 +1,78 @@
+<div class="doc-page-header">
+  <h1>Chart</h1>
+  <p class="doc-page-desc">
+    Numbers as a line or as bars.
+  </p>
+</div>
+
+<pre><code>import { Chart } from "degoog";</code></pre>
+
+<h2 id="line">A line</h2>
+<p>
+  Point at a chart to read a value. On a keyboard, the left and right arrows step through it. With
+  JavaScript off, the numbers are there as a table.
+</p>
+<iframe class="doc-example" src="../examples/chart-line.html" title="The temperature over a week as a line"></iframe>
+<pre data-example="chart-line"><code>&lt;Chart
+  label="Temperature this week"
+  points={[
+    ["Mon", 11], ["Tue", 14], ["Wed", 13], ["Thu", 17],
+    ["Fri", 15], ["Sat", 19], ["Sun", 18],
+  ]}
+  format={(value) =&gt; `${value}°`}
+/&gt;</code></pre>
+
+<h2 id="bars">Bars</h2>
+<p>
+  Bars start from zero, and a number below it hangs underneath.
+</p>
+<iframe class="doc-example" src="../examples/chart-bars.html" title="The searches of a week as bars"></iframe>
+<pre data-example="chart-bars"><code>&lt;Chart
+  type="bars"
+  label="Searches"
+  points={[
+    ["Mon", 34], ["Tue", 52], ["Wed", 41], ["Thu", 68],
+    ["Fri", 47], ["Sat", 23], ["Sun", 29],
+  ]}
+  empty="No searches yet"
+/&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>points</code></td>
+      <td>The numbers, each with its name, such as <code>["Mon", 11]</code>. A value of <code>null</code> leaves a gap.</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td><code>line</code> (the usual one) or <code>bars</code>.</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>The title above the chart. Screen readers use it as the chart's name.</td>
+    </tr>
+    <tr>
+      <td><code>format</code></td>
+      <td>How a number is written. It gets the number and gives back the text.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code></td>
+      <td>What to show when there are no numbers. Without it nothing is drawn.</td>
+    </tr>
+    <tr>
+      <td><code>aria-label</code></td>
+      <td>Another name for screen readers. Set it when there's no <code>label</code>.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

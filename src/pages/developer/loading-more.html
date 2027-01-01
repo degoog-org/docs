@@ -1,0 +1,302 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Loading more</h1>
+  <p class="doc-page-desc">
+    A button that fetches from your own route and shows what came back, without
+    leaving the page.
+  </p>
+</div>
+
+<h2 id="example">A button</h2>
+<p>
+  Make a folder called <code>numbers</code> in your plugins folder. Its
+  <code>index.jsx</code> has a command and a route that answers with the next
+  three numbers.
+</p>
+<pre><code>import { extension } from "degoog";
+import Numbers from "./numbers.client.jsx";
+
+export default extension({
+  name: "Numbers",
+  command: {
+    trigger: "numbers",
+    execute: () =&gt; &lt;Numbers /&gt;,
+  },
+  routes: [
+    {
+      method: "get",
+      path: "/next",
+      handler: (_request, { query }) =&gt; {
+        const from = Number(query.from) || 0;
+        return Response.json({ items: [from + 1, from + 2, from + 3] });
+      },
+    },
+  ],
+});</code></pre>
+<p>
+  The button lives in <code>numbers.client.jsx</code>, next to it. A file ending
+  in <code>.client.jsx</code> is a component that also runs in the browser.
+</p>
+<pre><code>import { Button, List } from "degoog";
+
+export default function Numbers(_props, { state, api }) {
+  const items = state.items ?? [];
+  const more = async () =&gt; {
+    const next = await api("next", { from: items.length });
+    state.items = [...items, ...next.items];
+  };
+  return (
+    &lt;&gt;
+      &lt;List items={items.map((item) =&gt; &lt;span&gt;{item}&lt;/span&gt;)} /&gt;
+      &lt;Button onClick={more}&gt;Show more&lt;/Button&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<p>Search <code>!numbers</code> and press the button.</p>
+<ul>
+  <li>
+    <code>export default</code> draws. Put something new in <code>state</code>
+    and it draws again.
+  </li>
+  <li>
+    Assign, don't change. <code>state.items.push(4)</code> throws
+    <code>object is not extensible</code>.
+  </li>
+  <li>
+    <code>api(path, query)</code> reads JSON from one of your routes.
+    <code>post(path, body)</code> sends to one.
+  </li>
+  <li>
+    degoog draws the component on the server first, so <code>export default</code>
+    can't be <code>async</code>, and <code>api</code> only works in
+    <code>onClick</code> and <code>mount</code>.
+  </li>
+</ul>
+
+<h2 id="mount">Something to show at once</h2>
+<p>
+  Add <code>mount</code> to the same file. It runs in the browser once the
+  component is on the page, so the first three are there without a press.
+</p>
+<pre><code>export async function mount(_props, { state, api }) {
+  state.items = (await api("next")).items;
+}</code></pre>
+<p>
+  If <code>mount</code> starts a timer or a worker, return a function that stops
+  it. It runs when the component leaves the page.
+</p>
+
+<h2 id="passing">Passing things in</h2>
+<p>
+  The browser has no <code>ctx.settings</code>, so hand the component what it
+  needs. Say you declared a text setting called <code>label</code>, as in
+  <a href="developer-settings.html">Settings</a>. Pass it in
+  <code>index.jsx</code>, then take it in the component and use it.
+</p>
+<pre><code>execute: (_args, ctx) =&gt; &lt;Numbers label={ctx.settings.label} /&gt;,</code></pre>
+<pre><code>export default function Numbers({ label }, { state, api }) {</code></pre>
+<pre><code>&lt;Button onClick={more}&gt;{label}&lt;/Button&gt;</code></pre>
+<p>
+  <strong>What you pass ends up in the page, where everybody can read
+  it.</strong> Pass the one or two values it needs, never all your settings. It
+  has to be plain data, so no functions. degoog refuses a secret or a password.
+  The command then fails, and the log says
+  <code>numbers.client.js: the setting "token" is secret, so it can't go to the
+  browser</code>.
+</p>
+
+<h2 id="bigger">Bigger components</h2>
+<p>
+  One <code>.client.jsx</code> file is one box, with its own <code>state</code>
+  and its own <code>mount</code>. Use its <code>export default</code> twice and
+  each one counts for itself. Other components written in the same file share
+  the box they are in. A box inside another brings two wrapper elements with it,
+  so keep an <code>&lt;li&gt;</code> or a table row in the file of its list.
+</p>
+<p>
+  A library that draws a chart or a map needs two things. Load it in
+  <code>mount</code> with <code>await import()</code>, because the server draws
+  your component too and has no <code>window</code>. Give it a
+  <code>&lt;div static /&gt;</code> to draw in, or the next change of
+  <code>state</code> wipes what it drew. Here <code>chart.client.js</code>
+  stands in for the library.
+</p>
+<pre><code>const width = window.innerWidth;
+
+export const draw = (box) =&gt; box.append(`${width} pixels wide`);</code></pre>
+<p>And the component that uses it.</p>
+<pre><code>import { Button } from "degoog";
+
+export default function Chart(_props, { state }) {
+  const presses = state.presses ?? 0;
+  return (
+    &lt;&gt;
+      &lt;div static /&gt;
+      &lt;Button onClick={() =&gt; (state.presses = presses + 1)}&gt;Pressed {presses}&lt;/Button&gt;
+    &lt;/&gt;
+  );
+}
+
+export async function mount(_props, { el }) {
+  const { draw } = await import("./chart.client.js");
+  draw(el.querySelector("div"));
+}</code></pre>
+
+<h2 id="nojs">Without JavaScript</h2>
+<p>
+  A button that fetches can't work there. Put a <code>&lt;noscript&gt;</code>
+  next to the component to say so.
+</p>
+<pre><code>execute: () =&gt; (
+  &lt;&gt;
+    &lt;Numbers /&gt;
+    &lt;noscript&gt;
+      &lt;p&gt;The numbers need JavaScript.&lt;/p&gt;
+    &lt;/noscript&gt;
+  &lt;/&gt;
+),</code></pre>
+<p>
+  On <code>/nojs</code>, and on the home page with scripts off, people get that
+  line instead of the component.
+</p>
+
+<h2 id="routes">What a route does</h2>
+<p>
+  A route is an address your extension answers. Give it a <code>method</code>,
+  which is <code>get</code>, <code>post</code>, <code>put</code>,
+  <code>delete</code> or <code>patch</code>, a <code>path</code> and a
+  <code>handler(request, ctx)</code>. <code>request</code> is a standard
+  <code>Request</code>, and <code>ctx.query</code> holds what came after the
+  <code>?</code>. Return a component for a piece of HTML, or a
+  <code>Response</code>, such as <code>Response.json(...)</code>.
+</p>
+<ul>
+  <li>
+    Get its address from <code>ctx.routeUrl(path)</code>, or call it with
+    <code>api(path)</code>. The path is matched as written, so pass values after
+    the <code>?</code>.
+  </li>
+  <li>
+    Anybody who can reach the instance can call it, and so can a web page open
+    in their browser. Check what you're sent, and put <code>auth: true</code> on
+    a route that changes something.
+  </li>
+  <li>
+    When the owner has rate limiting on, calls count against it, and your
+    extension has a count of its own. Set <code>rateLimit: false</code> on a
+    route that a page calls many times, such as one for pictures.
+  </li>
+  <li>While your extension is disabled, it answers 403.</li>
+</ul>
+
+<h2 id="signed-in">Only for people signed in</h2>
+<p>
+  degoog has no user accounts. It has the Settings login, and
+  <code>ctx.authenticated</code> is <code>true</code> for somebody who would be
+  let into Settings. <code>auth: true</code> on a route turns everybody else
+  away with a 401 before your handler runs.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Notes",
+  command: {
+    trigger: "notes",
+    execute: (_args, ctx) =&gt; &lt;p&gt;{ctx.authenticated ? "Your notes." : "Sign in to Settings to see them."}&lt;/p&gt;,
+  },
+  routes: [
+    { method: "post", path: "/save", auth: true, handler: () =&gt; Response.json({ saved: true }) },
+  ],
+});</code></pre>
+<ul>
+  <li>
+    Hiding a button is not enough. The route behind it needs
+    <code>auth: true</code>, or its own look at
+    <code>ctx.authenticated</code>.
+  </li>
+  <li>A login added by an extension counts.</li>
+  <li>
+    An owner can run without a password, with
+    <code>DEGOOG_DANGEROUSLY_NO_PASSWORD</code>. With no login extension either,
+    everybody counts as signed in, except on a public instance, where nobody
+    does.
+  </li>
+  <li>
+    Another website can't use a visitor's sign in. Without a password there is
+    no sign in to hold it back, and over plain http a web page can then reach
+    your <code>auth: true</code> routes too.
+  </li>
+  <li>
+    If you cache something only signed in people may see, put that in the
+    cache's key.
+  </li>
+</ul>
+
+<h2 id="api-docs">In the API docs</h2>
+<p>
+  Give a route a <code>doc</code> and degoog lists it at <code>/api/docs</code>,
+  and in the API playground if the owner turns that on. A route without one is
+  left out.
+</p>
+<pre><code>{
+  method: "get",
+  path: "/list",
+  doc: {
+    summary: "Lists the saved notes",
+    query: { type: "object", properties: { q: { type: "string", description: "Only notes with these words" } } },
+    response: "json",
+  },
+  handler: () =&gt; Response.json([]),
+}</code></pre>
+<ul>
+  <li>
+    It also takes <code>description</code>, <code>params</code>,
+    <code>body</code>, <code>responseSchema</code> and <code>destructive</code>.
+  </li>
+  <li>
+    A <code>summary</code> or <code>description</code> can be a key from
+    <code>locales/</code>, such as <code>api.list.summary</code>.
+  </li>
+  <li><code>/api/docs</code> leaves out routes with <code>auth: true</code>.</li>
+</ul>
+
+<h2 id="mistakes">When something is wrong</h2>
+<p>
+  The page never shows an error. What fails in the browser is in the browser's
+  console, not in degoog's log.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>What happened</th>
+      <th>What you see</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>mount</code> fails before it put anything in <code>state</code></td>
+      <td>
+        The component disappears. The console says
+        <code>numbers: a component stopped</code>, with the error.
+      </td>
+    </tr>
+    <tr>
+      <td>A route fails when the button is pressed</td>
+      <td>
+        Nothing changes. The console says
+        <code>numbers: the route next answered 500</code>. Catch it and put
+        something in <code>state</code> if the visitor should know.
+      </td>
+    </tr>
+    <tr>
+      <td>A typo in the file</td>
+      <td>
+        degoog's log says <code>Failed to load .../index.jsx</code>. While
+        watching, the last working version keeps running.
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  A route gets whatever the browser sent. If that includes something the visitor
+  typed, keep it out of your logs.
+</p>

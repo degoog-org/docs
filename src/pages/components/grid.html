@@ -1,0 +1,90 @@
+<div class="doc-page-header">
+  <h1>Grid</h1>
+  <p class="doc-page-desc">
+    Things side by side.
+  </p>
+</div>
+
+<pre><code>import { Grid } from "degoog";</code></pre>
+
+<h2 id="columns">Columns</h2>
+<p>
+  <code>columns</code> is the most it will use. On a narrow screen it shows fewer, so you don't need a rule for phones.
+</p>
+<iframe class="doc-example" src="../examples/grid-columns.html" title="Six values in three columns"></iframe>
+<pre data-example="grid-columns"><code>&lt;Grid columns={3}&gt;
+  &lt;Stat label="Monday" value="12°" /&gt;
+  &lt;Stat label="Tuesday" value="14°" /&gt;
+  &lt;Stat label="Wednesday" value="11°" /&gt;
+  &lt;Stat label="Thursday" value="9°" /&gt;
+  &lt;Stat label="Friday" value="13°" /&gt;
+  &lt;Stat label="Saturday" value="15°" /&gt;
+&lt;/Grid&gt;</code></pre>
+
+<h2 id="scroll">One row that scrolls</h2>
+<p>
+  Use <code>scroll="desktop"</code> to get the row from 768 pixels up, and one card below the other on a phone.
+</p>
+<iframe class="doc-example" src="../examples/grid-scroll.html" title="A row of cards that scrolls sideways"></iframe>
+<pre data-example="grid-scroll"><code>&lt;Grid scroll label="Films"&gt;
+  &lt;Card title="Alien" above="1979" /&gt;
+  &lt;Card title="Heat" above="1995" /&gt;
+  &lt;Card title="Arrival" above="2016" /&gt;
+  &lt;Card title="Paterson" above="2016" /&gt;
+  &lt;Card title="Dune" above="2021" /&gt;
+&lt;/Grid&gt;</code></pre>
+
+<h2 id="waiting">While you wait</h2>
+<p>
+  These show while there's nothing between the tags, in a <code>.client</code> file that is still loading.
+</p>
+<iframe class="doc-example" src="../examples/grid-waiting.html" title="Three grey cards"></iframe>
+<pre data-example="grid-waiting"><code>&lt;Grid columns={3} waiting={3} /&gt;</code></pre>
+
+<h2 id="empty">Nothing in it</h2>
+<iframe class="doc-example" src="../examples/grid-empty.html" title="A line saying no films were found"></iframe>
+<pre data-example="grid-empty"><code>&lt;Grid empty="No films found." /&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>columns</code></td>
+      <td>The most columns it uses. 2 unless you say otherwise.</td>
+    </tr>
+    <tr>
+      <td><code>min</code></td>
+      <td>The narrowest a column gets. <code>8rem</code> unless you say otherwise.</td>
+    </tr>
+    <tr>
+      <td><code>scroll</code></td>
+      <td>One row that scrolls sideways, or <code>"desktop"</code>.</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>Names a scrolling row for screen readers.</td>
+    </tr>
+    <tr>
+      <td><code>waiting</code></td>
+      <td>How many grey cards to show while it's empty.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>The things to put side by side.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code></td>
+      <td>What to say when there's nothing between the tags. While <code>waiting</code> cards show, it stays out of the way.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

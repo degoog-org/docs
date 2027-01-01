@@ -1,0 +1,471 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Showing things</h1>
+  <p class="doc-page-desc">
+    Return JSX from <code>execute</code> and degoog puts it on the page. It
+    comes with components that already match the theme.
+  </p>
+</div>
+
+<h2 id="example">A dice roller</h2>
+<p>
+  Make <code>data/plugins/dice/index.jsx</code> and search <code>!dice</code>.
+  If degoog isn't watching for saves, restart it first.
+</p>
+<pre><code>import { Accordion, Badge, Card, Grid, List, Stat, extension } from "degoog";
+
+const _roll = () =&gt; 1 + Math.floor(Math.random() * 6);
+
+const Die = ({ roll, number }) =&gt; (
+  &lt;Stat label={`Die ${number}`} value={roll} icon="dice" /&gt;
+);
+
+export default extension({
+  name: "Dice",
+  description: "Rolls four dice.",
+  isClientExposed: false,
+  command: {
+    trigger: "dice",
+    execute: () =&gt; {
+      const rolls = [_roll(), _roll(), _roll(), _roll()];
+      const total = rolls.reduce((sum, roll) =&gt; sum + roll, 0);
+      return (
+        &lt;Card title="Your roll"&gt;
+          &lt;Grid columns={2}&gt;
+            {rolls.map((roll, i) =&gt; (
+              &lt;Die roll={roll} number={i + 1} /&gt;
+            ))}
+          &lt;/Grid&gt;
+          &lt;p&gt;
+            Total &lt;Badge&gt;{total}&lt;/Badge&gt;
+          &lt;/p&gt;
+          &lt;Accordion title="In the order they fell"&gt;
+            &lt;List items={rolls.map((roll) =&gt; `Rolled a ${roll}`)} /&gt;
+          &lt;/Accordion&gt;
+        &lt;/Card&gt;
+      );
+    },
+  },
+});</code></pre>
+
+<h2 id="components">The components</h2>
+<p>Import the ones you use from <code>"degoog"</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>What it shows</th>
+      <th>What you can pass</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Card</code></td>
+      <td>A panel around your content.</td>
+      <td>
+        <code>title</code>, <code>href</code>, <code>image</code>,
+        <code>favicon</code>, <code>above</code>, and
+        <code>onClick</code> in a <code>.client</code> file
+      </td>
+    </tr>
+    <tr>
+      <td><code>Result</code></td>
+      <td>One search result, looking like degoog's own.</td>
+      <td>
+        <code>title</code> and <code>url</code>, then <code>snippet</code>,
+        <code>image</code>, <code>favicon</code>, <code>address</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>Grid</code></td>
+      <td>Things side by side.</td>
+      <td>
+        <code>columns</code> (2 unless you say otherwise), <code>scroll</code>,
+        <code>waiting</code>, <code>label</code>, and <code>min</code>, the
+        narrowest a column gets (8rem unless you say otherwise)
+      </td>
+    </tr>
+    <tr>
+      <td><code>List</code></td>
+      <td>
+        One row under the other. A row is text or any JSX, so one of them can
+        look different:
+        <code>&lt;List items={["Thursday", &lt;strong class="today"&gt;Friday&lt;/strong&gt;]} /&gt;</code>
+        An empty list shows nothing.
+      </td>
+      <td><code>items</code>, an array</td>
+    </tr>
+    <tr>
+      <td><code>Accordion</code></td>
+      <td>A row that opens when clicked, with or without JavaScript.</td>
+      <td><code>title</code>, <code>open</code></td>
+    </tr>
+    <tr>
+      <td><code>Stat</code></td>
+      <td>
+        A labelled value. Shows <code>-</code> when there is no value. What you
+        put between the tags goes under the value, in smaller text.
+        <code>&lt;Stat label="10% tip" value="£46.75"&gt;£15.58 each&lt;/Stat&gt;</code>
+      </td>
+      <td><code>label</code>, <code>value</code>, <code>icon</code></td>
+    </tr>
+    <tr>
+      <td><code>Button</code></td>
+      <td>A button, with <code>onClick</code> in a <code>.client</code> file.</td>
+      <td>
+        <code>variant</code>: <code>primary</code>, <code>secondary</code> (the
+        usual one), <code>danger</code> or <code>icon</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>Dialog</code></td>
+      <td>
+        <a href="developer-panels.html#header">A window over the page</a>, in a
+        <code>.client</code> file.
+      </td>
+      <td>
+        <code>open</code>, <code>title</code>, <code>onClose</code>,
+        <code>wide</code>, <code>footer</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>Popover</code></td>
+      <td><a href="developer-panels.html#popover">A box under a button</a>.</td>
+      <td><code>label</code>, <code>icon</code></td>
+    </tr>
+    <tr>
+      <td><code>Tabs</code></td>
+      <td><a href="#tabs">A row of tabs, or of links</a>.</td>
+      <td><code>label</code>, <code>tabs</code>, <code>value</code></td>
+    </tr>
+    <tr>
+      <td><code>Icon</code></td>
+      <td>A Font Awesome icon.</td>
+      <td>
+        <code>name</code>, and a <code>label</code> for screen readers when the
+        icon says something on its own
+      </td>
+    </tr>
+    <tr>
+      <td><code>Badge</code></td>
+      <td>A small marker.</td>
+      <td><code>tooltip</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  All of them except <code>Icon</code>, <code>Result</code> and
+  <code>Tabs</code> also take a <code>class</code>. The
+  <a href="components/index.html">component library</a> shows each one, with its
+  code and every option.
+</p>
+<ul>
+  <li>
+    An icon name like <code>droplet</code> means the solid icon. For another
+    style write both classes, such as <code>fa-brands fa-github</code>. The
+    names are Font Awesome's free icons, which you can
+    <a href="https://fontawesome.com/search?ic=free" class="external" target="_blank" rel="noopener">search on their site</a>.
+  </li>
+  <li>
+    <code>columns</code> is the most a <code>Grid</code> will use. On a narrow
+    screen it shows fewer, so you don't need a rule for phones.
+  </li>
+  <li>
+    <code>scroll</code> turns a <code>Grid</code> into one row that scrolls
+    sideways. Give it a <code>label</code> so a screen reader can name it.
+  </li>
+</ul>
+
+<p>
+  A <code>class</code> on a <code>Stat</code> goes on the box around all of it.
+  A colour set there reaches the value, while the label and the icon stay
+  quiet.
+</p>
+<p>
+  To see your extension in light and in dark, open Settings, then General, and
+  change Theme preference.
+</p>
+
+<h2 id="links">Pictures and links</h2>
+<p>Import <code>Card</code> and <code>Result</code>, then return them.</p>
+<pre><code>execute: (_args, ctx) =&gt; (
+  &lt;&gt;
+    &lt;Card title="The cat" href="https://example.com/cat" image="https://example.com/cat.jpg"&gt;
+      &lt;small&gt;{ctx.ago("2020-03-05")}&lt;/small&gt;
+    &lt;/Card&gt;
+    &lt;Result title="The same cat" url="https://example.com/cat" snippet="It sits." /&gt;
+  &lt;/&gt;
+),</code></pre>
+<ul>
+  <li>
+    <code>href</code> makes the whole <code>Card</code> the link, and
+    <code>onClick</code> makes the whole card pressable. Both need a
+    <code>title</code>.
+  </li>
+  <li>
+    With <code>image</code>, the picture's box stays when the picture is missing
+    or broken, so cards in a row line up. Leave <code>image</code> out for no
+    box.
+  </li>
+  <li>
+    In server code, write the picture's own address and
+    <a href="developer-images.html">degoog fetches it</a>.
+  </li>
+</ul>
+
+<h2 id="row">A row of cards</h2>
+<p>
+  This one sits on the home page and shows grey cards until its stories are
+  there. <code>index.jsx</code> has the slot and a route.
+</p>
+<pre><code>import { extension } from "degoog";
+import Feed from "./feed.client.jsx";
+
+const STORIES = [1, 2, 3, 4, 5, 6, 7, 8].map((id) =&gt; ({
+  id,
+  title: `Story ${id}`,
+  url: `https://example.com/${id}`,
+}));
+
+export default extension({
+  name: "Feed",
+  slot: { position: "home", execute: () =&gt; &lt;Feed /&gt; },
+  routes: [{ method: "get", path: "/stories", handler: () =&gt; Response.json(STORIES) }],
+});</code></pre>
+<p><code>feed.client.jsx</code> draws the row and fills it.</p>
+<pre><code>import { Card, Grid } from "degoog";
+
+export default function Feed(_props, { state }) {
+  return (
+    &lt;Grid scroll="desktop" waiting={6} label="Stories"&gt;
+      {state.stories?.map((story) =&gt; (
+        &lt;Card key={story.id} above="Example news" title={story.title} href={story.url} /&gt;
+      ))}
+    &lt;/Grid&gt;
+  );
+}
+
+export async function mount(_props, { state, api }) {
+  state.stories = await api("stories");
+}</code></pre>
+<ul>
+  <li>
+    <code>scroll="desktop"</code> is one row from 768 pixels up, and one card
+    below the other on a phone.
+  </li>
+  <li>
+    <code>waiting={6}</code> shows six grey cards while nothing is inside. Once
+    <code>state.stories</code> is there they go, and an empty list shows
+    nothing.
+  </li>
+  <li>
+    <code>above</code> is a small line over the title. <code>favicon</code> takes
+    the picture's place when there is no picture.
+  </li>
+  <li>
+    Cards in a scrolling row are 17.5rem wide. For another width give the
+    <code>Grid</code> a <code>class</code> and write
+    <code>.films &gt; div { grid-auto-columns: 7rem; }</code> in
+    <code>index.css</code>.
+  </li>
+  <li>
+    On the home page the mouse wheel moves the row sideways. Under a search the
+    page scrolls as usual.
+  </li>
+  <li>
+    In a <code>.client</code> file, <code>image</code> and <code>favicon</code>
+    need an address your server signed. See
+    <a href="developer-images.html#browser">when you sign it yourself</a>.
+  </li>
+</ul>
+
+<h2 id="tabs">Tabs</h2>
+<p>
+  Give every tab its <code>content</code> and degoog does the switching. This
+  is the whole extension.
+</p>
+<pre><code>import { Card, Tabs, extension } from "degoog";
+
+const FILMS = [
+  { title: "Alien", year: 1979 },
+  { title: "Heat", year: 1995 },
+];
+
+export default extension({
+  name: "Films",
+  command: {
+    trigger: "films",
+    execute: () =&gt; (
+      &lt;Tabs
+        label="Matches"
+        tabs={FILMS.map((film) =&gt; ({
+          label: film.title,
+          content: &lt;Card title={film.title}&gt;{film.year}&lt;/Card&gt;,
+        }))}
+      /&gt;
+    ),
+  },
+});</code></pre>
+<p>With <code>href</code> instead, the tabs are links.</p>
+<pre><code>import { Tabs, extension } from "degoog";
+
+const PERIODS = ["day", "week", "month"];
+
+export default extension({
+  name: "Period",
+  command: {
+    trigger: "period",
+    execute: (args) =&gt; {
+      const active = PERIODS.includes(args) ? args : "day";
+      return (
+        &lt;&gt;
+          &lt;Tabs
+            label="Period"
+            value={active}
+            tabs={PERIODS.map((each) =&gt; ({
+              value: each,
+              label: each,
+              href: `?q=!period+${each}`,
+            }))}
+          /&gt;
+          &lt;p&gt;Showing the last {active}.&lt;/p&gt;
+        &lt;/&gt;
+      );
+    },
+  },
+});</code></pre>
+<ul>
+  <li>
+    <code>value</code> says which tab is open. Without it, tabs with
+    <code>content</code> open on the first.
+  </li>
+  <li>
+    A tab can also have an <code>icon</code> and a <code>count</code>.
+    <code>label</code> on <code>Tabs</code> names the row for screen readers.
+  </li>
+  <li>
+    Arrow keys move between tabs with <code>content</code>. A row too long for
+    the space scrolls sideways.
+  </li>
+  <li>Tabs with <code>content</code> don't switch on the Settings page.</li>
+  <li>
+    In a <code>.client</code> component the open tab stays open when it draws
+    again. If the tabs or <code>value</code> change, it starts over.
+  </li>
+  <li>
+    On <code>/nojs</code> the contents show one below the other, each under its
+    label.
+  </li>
+</ul>
+
+<h2 id="your-own">Your own pieces</h2>
+<p>
+  <code>Die</code> above is a component of your own, a function that returns
+  JSX. It gets what you pass it. It also gets a second argument,
+  <a href="developer-ctx.html"><code>ctx</code></a>, which is what degoog knows about the current search. The
+  next page reads your saved settings from it.
+</p>
+
+<h2 id="html">Plain HTML is fine</h2>
+<p>
+  Use any tag you need, such as <code>p</code>, <code>h4</code>,
+  <code>small</code>, <code>table</code> or <code>a</code>. Write
+  <code>class</code>, not <code>className</code>. Headings, paragraphs,
+  <code>small</code> and <code>code</code> are already styled inside an
+  extension.
+</p>
+<p>
+  A string is always text, so <code>"&lt;b&gt;hi&lt;/b&gt;"</code> shows its
+  tags. <code>raw(html)</code>, also imported from <code>"degoog"</code>, puts a
+  string on the page as HTML. Use it only for HTML you wrote or have sanitised,
+  and never for what a visitor typed or another server sent.
+</p>
+
+<h2 id="addresses">Addresses degoog leaves out</h2>
+<p>
+  Write <code>&lt;a href={item.url}&gt;</code> with an address from a feed or an
+  API. If it would run code or open a file, the <code>href</code> is left out
+  and the rest stays.
+</p>
+<ul>
+  <li>
+    Left out: <code>javascript:</code>, <code>vbscript:</code>,
+    <code>file:</code>, <code>about:</code>, <code>view-source:</code>,
+    <code>filesystem:</code>, <code>data:</code> and <code>blob:</code>. A link
+    with <code>download</code> keeps the last two.
+  </li>
+  <li>Links to apps, such as <code>obsidian://</code>, stay.</li>
+  <li>
+    A form's <code>action</code> and <code>formaction</code> are checked the
+    same way. So is the address of an <code>iframe</code>, <code>embed</code>
+    or <code>object</code>, where <code>data:</code> and <code>blob:</code> are
+    fine.
+  </li>
+  <li>
+    The <code>href</code> of <code>Card</code>, <code>Result</code> and
+    <code>Tabs</code> is stricter. It takes <code>http:</code>,
+    <code>https:</code>, <code>ftp:</code>, <code>magnet:</code>,
+    <code>mailto:</code>, <code>tel:</code> and addresses on your degoog.
+    Anything else leaves the link empty.
+  </li>
+  <li>
+    The log, or the browser's console for a <code>.client</code> component, says
+    <code>the href of a &lt;a&gt; is left out, because it runs code or opens a
+    file</code>.
+  </li>
+  <li>
+    <code>raw()</code> is not checked, and neither is an address your
+    <code>page.client.jsx</code> sets on an element itself.
+  </li>
+</ul>
+
+<h2 id="wide">Take the whole width</h2>
+<p>
+  <code>wide: true</code> on a <code>command</code> gives its answer the whole
+  width of the results page and hides the sidebar.
+</p>
+<pre><code>command: {
+  trigger: "status",
+  wide: true,
+  execute: () =&gt; &lt;Card title="Status"&gt;All good.&lt;/Card&gt;,
+},</code></pre>
+<p>
+  Use this and not <code>page.css</code>, which
+  <a href="developer-own-styles.html#page-css">can't find your extension by its
+  folder name</a>.
+</p>
+
+<h2 id="heading">Change the heading</h2>
+<p>
+  The line above your card is the extension's name. Return an object to put
+  something else there.
+</p>
+<pre><code>return { title: "Lucky roll", html: &lt;Card&gt;...&lt;/Card&gt; };</code></pre>
+<p>
+  A command with more than one page of answers returns <code>totalPages</code>
+  in the same object. degoog shows the page numbers, and <code>ctx.page</code>
+  is the one the visitor asked for.
+</p>
+<pre><code>return { html: &lt;Card&gt;Page {ctx.page}&lt;/Card&gt;, totalPages: 3 };</code></pre>
+
+<h2 id="results">Answer with search results</h2>
+<p>
+  A command can return <code>results</code> in place of <code>html</code>, and
+  degoog draws them like search results.
+</p>
+<pre><code>return {
+  title: "Monsters",
+  results: [{ title: "Owlbear", url: "https://example.com/owlbear", snippet: "Large monstrosity." }],
+};</code></pre>
+<ul>
+  <li>
+    Each one needs a <code>title</code> and an <code>http</code> or
+    <code>https</code> <code>url</code>. degoog drops the ones without.
+  </li>
+  <li>
+    <code>snippet</code>, <code>source</code> and <code>thumbnail</code> are
+    optional.
+  </li>
+  <li><code>totalPages</code> works with them too.</li>
+</ul>
+
+<p>Next, <a href="developer-settings.html">let people choose how many dice</a>.</p>

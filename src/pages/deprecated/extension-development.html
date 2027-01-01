@@ -1,5 +1,5 @@
 <div class="doc-page-header">
-  <h1><a href="developer.html">Degoog</a> Extension development</h1>
+  <h1><a href="../developer.html">Degoog</a> Extension development</h1>
   <p class="doc-page-desc">
     Create custom bang commands, slots, search result tabs, search bar actions,
     routes, and middleware.
@@ -51,15 +51,15 @@
 <ul>
   <li>
     <strong>template.html</strong> holds the HTML fragment for your plugin's
-    output. Put <code>{{placeholders}}</code> in it and replace them inside
-    <code>execute()</code>. Degoog injects the fragment into the search results.
-    It is not a full page.
+    output. Degoog reads it and hands it to you as <code>ctx.template</code>.
+    Put <code>{{placeholders}}</code> in it, replace them inside
+    <code>execute()</code>, and return the result. It is not a full page.
   </li>
   <li>
     <strong>style.css</strong> loads automatically while your plugin is active.
     Scope your class names to your plugin so they don't clash with other
     styles. The
-    <a href="developer-styling.html">Styling</a> page lists the available CSS
+    <a href="../developer-styling.html">Styling</a> page lists the available CSS
     variables.
   </li>
   <li>
@@ -67,6 +67,11 @@
     loads automatically.
   </li>
 </ul>
+<p>
+  Degoog only loads <code>style.css</code> and <code>script.js</code> for a
+  plugin with a command, a slot, a tab, an interceptor or middleware. A folder
+  with nothing but search bar actions or routes gets neither.
+</p>
 <p>
   You can add other files and read them while the app runs using
   <code>ctx.readFile("filename")</code> inside your
@@ -275,6 +280,13 @@ export default {
   <code>select</code> field needs an <code>options</code> array of string
   choices, or an <code>optionsFrom</code> block if your extension fetches the
   choices itself.
+</p>
+<p>
+  Degoog also hides the values of <code>secret</code> and <code>password</code>
+  fields in the log line it writes when an engine or an image describer fails.
+  A key in a plain <code>text</code> field goes back to the browser and can end
+  up in that line, so mark it <code>secret: true</code>. Inside a
+  <code>list</code> row <code>secret</code> does nothing.
 </p>
 <p>
   The <code>hex</code> type shows a colour picker next to a text input and
@@ -607,9 +619,10 @@ async getFieldOptions(key, values) {
   </li>
 </ul>
 <p>
-  The optional <strong>settingsId</strong> sets the key your settings are
-  stored under. It defaults to <code>&lt;id&gt;-slot</code>. You can also
-  include <code>settingsSchema</code>, <code>configure(settings)</code>, and
+  Degoog picks the key your settings are stored under. It is your folder name
+  plus <code>-slot</code>, or the <code>id</code> of your <code>plugin</code>
+  object if you export one. A <code>settingsId</code> you write on the slot is
+  overwritten. You can also include <code>settingsSchema</code>, <code>configure(settings)</code>, and
   <code>init(ctx)</code>. When several slots match the same query, they all
   show.
 </p>
@@ -621,10 +634,12 @@ async getFieldOptions(key, values) {
 </p>
 <p>
   Set the optional <strong>waitForResults</strong> flag to true to receive
-  <code>context.results</code> in your <code>execute()</code> function. Slots
-  run after the search finishes, so the results always exist by then, but
-  Degoog only passes them to your plugin when this flag is on. It defaults to
-  false, so plugins that don't need results stay independent of them.
+  <code>context.results</code> in your <code>execute()</code> function. A slot
+  without the flag runs as soon as the search starts, so it has no results to
+  read. A slot with it runs once the results are in. It defaults to false. At a
+  glance slots are the exception: they are asked when the search starts and
+  again with the results. The second call has <code>context.results</code> with
+  or without the flag, and with the flag the first call is skipped.
 </p>
 <p>
   The optional <strong>slotPositions</strong> array lists several positions,
@@ -798,8 +813,9 @@ homeCards() {
 </p>
 <p>
   The optional properties are <strong>icon</strong>,
-  <strong>settingsId</strong>, <strong>settingsSchema</strong>,
-  <strong>configure(settings)</strong>, and <strong>init(ctx)</strong>. To
+  <strong>settingsSchema</strong>, <strong>configure(settings)</strong>, and
+  <strong>init(ctx)</strong>. A tab's settings are always stored under your
+  folder name plus <code>-tab</code>. To
   share the tab on the Store, set your type to
   <code>search-result-tab</code> in your <code>package.json</code>. If your tab
   relies on a specific engine, add a dependencies array of URLs, the way the
@@ -973,7 +989,7 @@ window.addEventListener("degoog-results-ready", async () => {
   searches with an image, degoog asks the first enabled command that has an
   <code>imageQuery</code> method, then runs the answer through the normal text
   engines of that tab, next to the engines that take the image itself (see
-  <a href="engines.html">Image input</a>). Words typed next to the image arrive
+  <a href="../developer-engines.html">Image input</a>). Words typed next to the image arrive
   as <code>context.text</code>.
 </p>
 <pre><code>export default {
@@ -998,9 +1014,11 @@ window.addEventListener("degoog-results-ready", async () => {
     out without disabling the whole plugin.
   </li>
   <li>
-    Throw an <code>Error</code> with a translated message when it fails. Degoog
-    shows the message when the search has no other results, and the engines
-    that take the image still run.
+    Throw a plain <code>Error</code> with a translated message when it fails,
+    without a <code>cause</code> or <code>code</code> on it. Degoog shows that
+    message when the search has no other results, and the engines that take the
+    image still run. Any other error gets a generic message, and the details go
+    to the server log.
   </li>
   <li>
     Degoog asks once per image and words. The browser keeps the answer and sends
@@ -1120,12 +1138,61 @@ export const interceptor = {
 };</code></pre>
 <p>
   When <code>plugin</code> is present, both hooks use <code>plugin.id</code> as
-  their <code>settingsId</code>. The settings form shows manifest fields first,
+  their <code>settingsId</code>. Commands share it too. Tabs and middleware
+  keep a settings key of their own. The settings form shows manifest fields first,
   then slot fields, then interceptor fields. Saving calls
   <code>configure()</code> on each hook separately with the same settings
   object. All hooks live in the same file, so module-level state such as caches
   and config variables is shared between them. Plugins that don't export
   <code>plugin</code> still show as individual cards.
+</p>
+
+<h3 id="manifest-engines">Pairing an engine with a plugin</h3>
+<p>
+  An engine can join the same manifest even though it lives in its own folder
+  under <code>data/engines/</code> rather than beside the plugin. Export a
+  <code>plugin</code> object from the engine whose <code>id</code> matches the
+  plugin's, listing the fields the two share:
+</p>
+<pre><code>// data/engines/my-engine/index.js
+export const plugin = {
+  id: "my-plugin",        // the same id the paired plugin declares
+  name: "My Plugin",
+  settingsSchema: [
+    { key: "url", label: "Service URL", type: "url" },
+    { key: "apiKey", label: "API Key", type: "password", secret: true },
+  ],
+};
+
+export default {
+  name: "My Engine",
+  settingsSchema: [
+    { key: "resultLimit", label: "Result limit", type: "number" },
+  ],
+  configure(settings) { /* url, apiKey and resultLimit, merged */ },
+  async executeSearch(query, page, timeFilter, context) { return []; },
+};</code></pre>
+<p>
+  The user then fills the URL and key once, on the plugin's card, and both
+  halves of the integration read them.
+</p>
+<p>
+  Engines split their settings rather than moving them wholesale, which is the
+  one place this differs from slots and interceptors. The manifest fields live
+  in the shared bucket. Everything else, the engine's own schema plus the
+  reserved keys <code>disabled</code>, <code>score</code>,
+  <code>outgoingTransport</code> and <code>searchTypeOverride</code>, stays in
+  the engine's own bucket under its canonical ID. Disabling the plugin does not
+  disable the engine, and the engine keeps its own score and transport. The
+  engine's card stays in the Engines tab and shows its own fields; the shared
+  ones are left to the plugin's card so nothing is asked for twice.
+</p>
+<p>
+  A <code>required</code> field declared in the manifest gates the engine the
+  same way one declared on the engine does, so an engine waiting on a token from
+  the plugin will not run until it has one. Uninstalling the engine leaves the
+  shared bucket alone. Uninstalling the plugin removes it, and an engine still
+  installed loses those values, so ship the pair together.
 </p>
 
 <h2>Request middleware</h2>
@@ -1288,7 +1355,7 @@ export default {
 <p>
   In your <strong>style.css</strong>, use variables like
   <code>var(--text-primary)</code> so the plugin matches the rest of the page.
-  The <a href="developer-styling.html">Styling</a> page has the details.
+  The <a href="../developer-styling.html">Styling</a> page has the details.
 </p>
 
 <h2 id="declaring-client-exposure">Declaring client exposure</h2>

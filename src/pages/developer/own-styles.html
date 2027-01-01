@@ -1,0 +1,131 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Your own styles</h1>
+  <p class="doc-page-desc">
+    The components already follow the theme. Write CSS only for what is yours.
+  </p>
+</div>
+
+<h2 id="index-css">index.css</h2>
+<p>
+  Take the <a href="developer-settings.html">dice roller</a>. Give the total a
+  class in <code>index.jsx</code>.
+</p>
+<pre><code>Total &lt;Badge class="total"&gt;{total}&lt;/Badge&gt;</code></pre>
+<p>Then add <code>index.css</code> next to it.</p>
+<pre><code>.total {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}</code></pre>
+<ul>
+  <li>
+    It only reaches your extension. <code>.total</code> here leaves every other
+    <code>.total</code> on the page alone, so you don't need a prefix.
+  </li>
+  <li>
+    A class you made up, such as <code>.total</code>, is yours. No theme has a
+    rule for it, so what you write is what shows.
+  </li>
+  <li>
+    The theme loads after your file. If you restyle something it styles too,
+    such as every <code>a</code>, and you both use the same selector, you see
+    the theme's version.
+  </li>
+  <li>It applies on <code>/nojs</code> too.</li>
+</ul>
+
+<h2 id="variables">Use the theme's variables</h2>
+<p>
+  A colour you write by hand is wrong in either light or dark. These change with
+  the theme.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>--text-primary</code>, <code>--text-secondary</code></td>
+      <td>Text, and quieter text.</td>
+    </tr>
+    <tr>
+      <td><code>--primary</code></td>
+      <td>The accent colour.</td>
+    </tr>
+    <tr>
+      <td><code>--bg</code>, <code>--bg-light</code></td>
+      <td>The two backgrounds, the page's and a card's.</td>
+    </tr>
+    <tr>
+      <td><code>--success</code>, <code>--warning</code>, <code>--danger</code></td>
+      <td>Good news, a warning and an error.</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  For right to left languages, write <code>margin-inline-start</code> where you
+  would write <code>margin-left</code>, and the same for padding and borders.
+</p>
+
+<h3 id="room">Bigger when there is room</h3>
+<p>Add this to <code>index.css</code>.</p>
+<pre><code>@container (min-width: 30rem) {
+  .total {
+    font-size: 1.75rem;
+  }
+}</code></pre>
+<p>
+  <code>@container</code> asks how wide your extension is, not how wide the
+  window is. It stays right when your card sits in a narrow column.
+</p>
+
+<h2 id="page-css">page.css</h2>
+<p>
+  <code>page.css</code> styles the whole page. Nothing limits it to your
+  extension and it loads after the theme, so use it when changing the page is
+  the point.
+</p>
+<p>
+  Don't select <code>[data-ext="my-plugin"]</code> there. A plugin from the
+  store is installed in a folder with a longer name, such as
+  <code>degoog-org-official-extensions-4play-status</code>, so it doesn't match.
+  Give your element a class of your own and select that.
+</p>
+
+<h2 id="pictures">Pictures in CSS</h2>
+<p>
+  A relative <code>url()</code> in <code>index.css</code> or
+  <code>page.css</code> finds nothing, because degoog serves them from another
+  address than your folder. Let <a href="developer-browser-code.html">browser
+  code</a> hand the address to your CSS. This is
+  <code>page.client.jsx</code>.
+</p>
+<pre><code>export default ({ file }) =&gt; {
+  document.documentElement.style.setProperty("--petal", `url("${file("petal.png")}")`);
+};</code></pre>
+<pre><code>.petal {
+  background-image: var(--petal);
+}</code></pre>
+
+<h2 id="links">Links in a panel</h2>
+<p>
+  degoog colours the links in a panel, and its rule beats a plain class on your
+  link. Select <code>a.my-class[href]</code>, or colour an element inside the
+  link.
+</p>
+
+<h2 id="log">Warnings to look for</h2>
+<ul>
+  <li>
+    <code>uses class names core has too</code> means degoog's own rules for that
+    name also hit your element. Pick another name.
+  </li>
+  <li>
+    <code>index.css is left out</code>, or
+    <code>index.css has a mistake in it</code>, means there is a brace too many
+    or too few. The log gives a line. For a brace that was never closed it's
+    the line where that block opens, so look for the end of the block.
+  </li>
+</ul>

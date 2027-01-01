@@ -1,0 +1,303 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Panels around the results</h1>
+  <p class="doc-page-desc">
+    A <code>slot</code> puts a panel on the results page when a search calls for
+    it. Nobody has to type a <code>!</code> command.
+  </p>
+</div>
+
+<h2 id="example">A coin</h2>
+<p>
+  Make a folder called <code>coin</code> in your plugins folder, with this
+  <code>index.jsx</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Coin",
+  slot: {
+    position: "above-results",
+    trigger: (query) =&gt; query === "coin",
+    execute: () =&gt; &lt;p&gt;{Math.random() &lt; 0.5 ? "Heads" : "Tails"}&lt;/p&gt;,
+  },
+});</code></pre>
+<p>Search <code>coin</code> and it lands above the results.</p>
+<ul>
+  <li>
+    <code>trigger</code> says whether this search gets a panel. It is given what
+    was searched and nothing else, so there is no <code>ctx</code> in it. It runs
+    on every search, so keep it quick, and keep the search out of your logs. To
+    go by a setting, check it in <code>execute</code> and return
+    <code>null</code>.
+  </li>
+  <li>
+    <code>execute</code> runs only after <code>trigger</code> said yes. Return a
+    component, or <code>{ title, html }</code> to give the panel a heading, or
+    <code>null</code> to show nothing after all.
+  </li>
+</ul>
+
+<h2 id="position">Where it can sit</h2>
+<table>
+  <thead>
+    <tr>
+      <th><code>position</code></th>
+      <th>Where that is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>header</code></td>
+      <td><a href="#header">Next to the cog</a>, before you search and after.</td>
+    </tr>
+    <tr>
+      <td><code>full-width-above-results</code></td>
+      <td>Across the whole page, above everything. It has no heading.</td>
+    </tr>
+    <tr>
+      <td><code>at-a-glance</code></td>
+      <td>First in the results column.</td>
+    </tr>
+    <tr>
+      <td><code>above-results</code></td>
+      <td>Above the first result.</td>
+    </tr>
+    <tr>
+      <td><code>below-results</code></td>
+      <td>Under the last result.</td>
+    </tr>
+    <tr>
+      <td><code>above-sidebar</code></td>
+      <td>Top of the sidebar.</td>
+    </tr>
+    <tr>
+      <td><code>knowledge-panel</code></td>
+      <td>
+        In the sidebar, with a heading that folds it. It starts folded on a
+        phone. Without a title the heading says "Info".
+      </td>
+    </tr>
+    <tr>
+      <td><code>below-sidebar</code></td>
+      <td>Bottom of the sidebar.</td>
+    </tr>
+    <tr>
+      <td><code>home</code></td>
+      <td>The home page, under the search box.</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  A phone has no room for a sidebar, so the sidebar ones move above the results.
+  To let the owner of an instance move your panel, list the places it can go in
+  <code>slotPositions</code>. They get a <em>Position</em> field in your
+  extension's settings.
+</p>
+<pre><code>slot: {
+  position: "above-results",
+  slotPositions: ["above-results", "above-sidebar"],</code></pre>
+
+<h2 id="when">When it shows</h2>
+<p>
+  A panel shows on the Web tab. Name other tabs in <code>searchTypes</code>, such
+  as <code>["web", "news"]</code>. The owner can change this under <em>Search
+  types</em> in the settings.
+</p>
+<p>
+  To use the results, set <code>waitForResults</code>. degoog then runs the slot
+  after they arrive, with the list in <code>ctx.results</code>. Without it,
+  <code>ctx.results</code> is <code>undefined</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Count",
+  slot: {
+    position: "above-sidebar",
+    waitForResults: true,
+    trigger: () =&gt; true,
+    execute: (_query, ctx) =&gt; {
+      const secure = ctx.results.filter(({ url }) =&gt; url.startsWith("https://")).length;
+      if (!secure) return null;
+      return { title: "Count", html: &lt;p&gt;{secure} of these use https.&lt;/p&gt; };
+    },
+  },
+});</code></pre>
+
+<h2 id="home">On the home page</h2>
+<p>
+  Nothing has been searched there, so a <code>home</code> slot needs no
+  <code>trigger</code>. It is as wide as the search box, and
+  <code>wide: true</code> on the slot gives it the whole window, edge to edge.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Hi",
+  slot: {
+    position: "home",
+    execute: () =&gt; &lt;p&gt;Nice to see you.&lt;/p&gt;,
+  },
+});</code></pre>
+<p>
+  The home page waits up to a second for <code>execute</code> and then goes
+  without it, with <code>hi-slot is not on the home page</code> in the log. Put
+  slow work in a component's <a href="developer-loading-more.html#mount"><code>mount</code></a>.
+</p>
+
+<p>
+  When a <code>home</code> slot has something to show, degoog keeps room for it
+  from the first paint, so the search box doesn't jump. A theme can see that in
+  <code>data-home-cards</code> on <code>&lt;html&gt;</code>.
+</p>
+
+<h2 id="header">A button in the header</h2>
+<p>
+  A <code>header</code> slot sits next to the cog. This one opens a
+  <code>Dialog</code> with two cards you can press.
+</p>
+<pre><code>import { extension } from "degoog";
+import Sides from "./sides.client.jsx";
+
+export default extension({
+  name: "Sides",
+  slot: { position: "header", execute: () =&gt; &lt;Sides /&gt; },
+});</code></pre>
+<p><code>sides.client.jsx</code> has the button and the dialog.</p>
+<pre><code>import { Button, Card, Dialog, Grid, Icon } from "degoog";
+
+const SIDES = ["Heads", "Tails"];
+
+export default function Sides(_props, { state }) {
+  const close = () =&gt; (state.open = false);
+  const pick = (side) =&gt; {
+    state.side = side;
+    close();
+  };
+  return (
+    &lt;&gt;
+      &lt;Button variant="icon" aria-label="Pick a side" onClick={() =&gt; (state.open = true)}&gt;
+        &lt;Icon name="coins" /&gt;
+      &lt;/Button&gt;
+      &lt;Dialog open={state.open} title="Pick a side" onClose={close}&gt;
+        &lt;Grid&gt;
+          {SIDES.map((side) =&gt; (
+            &lt;Card
+              key={side}
+              title={side}
+              above={state.side === side &amp;&amp; "Yours"}
+              onClick={() =&gt; pick(side)}
+            /&gt;
+          ))}
+        &lt;/Grid&gt;
+      &lt;/Dialog&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<ul>
+  <li>
+    <code>onClose</code> has to set <code>open</code> to <code>false</code>. If
+    it doesn't, the dialog still closes, and your button can't open it again
+    because <code>open</code> never changed.
+  </li>
+  <li>
+    Escape, the cross and a click outside close it. <code>Dialog</code> also
+    takes <code>wide</code>, <code>footer</code> and <code>class</code>.
+  </li>
+  <li>
+    A <code>header</code> slot needs no <code>trigger</code>. Like
+    <code>home</code>, it gets a second, then the log says
+    <code>sides-slot is not in the header</code>.
+  </li>
+  <li>
+    A <code>header</code> slot shows on <code>/nojs</code> too. This button
+    doesn't, because <code>.client</code> components are left out there.
+  </li>
+</ul>
+
+<h2 id="popover">A box under a button</h2>
+<p>
+  <code>Popover</code> is a button with a box that opens under it. It needs no
+  browser code, so the server can print the whole thing.
+</p>
+<pre><code>import { Grid, Popover, extension } from "degoog";
+
+const LINKS = ["Mail", "Maps", "Music", "News", "Photos", "Wiki"];
+
+export default extension({
+  name: "Links",
+  slot: {
+    position: "header",
+    execute: () =&gt; (
+      &lt;Popover icon="grip" label="Links" class="links"&gt;
+        &lt;Grid columns={3} min="5rem"&gt;
+          {LINKS.map((name) =&gt; (
+            &lt;a href={`https://example.com/${name.toLowerCase()}`}&gt;{name}&lt;/a&gt;
+          ))}
+        &lt;/Grid&gt;
+      &lt;/Popover&gt;
+    ),
+  },
+});</code></pre>
+<ul>
+  <li>
+    Escape, a click outside and a second press close it. Opening another one
+    closes it too. It works on <code>/nojs</code>.
+  </li>
+  <li>
+    <code>icon</code> is an icon's name, or an <code>svg</code> of your own, and
+    <code>label</code> is then what a screen reader says. Without
+    <code>icon</code> the <code>label</code> is the button.
+  </li>
+  <li>
+    The box is 20rem wide. For another width write
+    <code>.links { width: 28rem; }</code> in <code>index.css</code>.
+  </li>
+  <li>An older browser opens it in the middle of the page.</li>
+</ul>
+
+<h2 id="mistakes">When it doesn't show</h2>
+<table>
+  <thead>
+    <tr>
+      <th>What happened</th>
+      <th>What you see in the log</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>execute</code> throws</td>
+      <td>
+        <code>coin: the slot failed with a ReferenceError at index.jsx:8, so there
+        is no panel.</code> Run degoog with <code>LOG_LEVEL=debug</code> for the
+        error itself.
+      </td>
+    </tr>
+    <tr>
+      <td><code>trigger</code> throws</td>
+      <td>
+        The same line, starting <code>coin: the slot's trigger failed</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>A misspelt <code>position</code>, or no <code>trigger</code></td>
+      <td>
+        <code>Failed to load .../index.jsx</code>, and the line under it says
+        which, with the positions you can use.
+      </td>
+    </tr>
+    <tr>
+      <td><code>execute</code> returns nothing</td>
+      <td>
+        <code>coin: the slot gave back nothing. Is there a return missing?</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Nothing at all in the log, and no throw</td>
+      <td>
+        Check <code>trigger</code> matches what you searched, and that the tab
+        you're on is in <code>searchTypes</code>.
+      </td>
+    </tr>
+  </tbody>
+</table>

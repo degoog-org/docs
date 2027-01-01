@@ -611,6 +611,19 @@ html[data-theme="light"] mark {
   text-transform: uppercase;
 }
 
+.degoog-docs-nav-item i.doc-nav-chevron {
+  margin-left: auto;
+  font-size: var(--degoog-docs-font-11);
+}
+
+.doc-nav-group-open > .doc-nav-parent .degoog-docs-nav-item-name {
+  font-weight: 600;
+}
+
+.doc-nav-children .degoog-docs-nav-item {
+  padding-left: calc(var(--degoog-docs-space-14) + var(--degoog-docs-space-28));
+}
+
 .doc-screenshot-image-wrapper {
   margin: var(--degoog-docs-space-20) 0;
 }
@@ -783,4 +796,71 @@ html:not([data-theme="dark"]) .degoog-docs-main .doc-shot-dark {
   top: 0.15em;
   font-size: 0.85em;
   color: var(--degoog-docs-text-muted);
+}
+
+.doc-example {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 16rem;
+  border: var(--degoog-docs-border-w) solid var(--degoog-docs-border);
+  border-bottom: 0;
+}
+
+.degoog-docs-main .doc-chip,
+.degoog-docs-main .doc-corner,
+.degoog-docs-main .doc-bar {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.degoog-docs-main .doc-chip {
+  width: 2rem;
+  height: 1.25rem;
+  margin-right: var(--degoog-docs-space-6);
+  border: var(--degoog-docs-border-w) solid var(--degoog-docs-border);
+}
+
+.degoog-docs-main .doc-corner {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #4285f4;
+}
+
+.degoog-docs-main .doc-corner-wide {
+  width: 6rem;
+}
+
+.degoog-docs-main .doc-bar {
+  height: 1rem;
+  background: #4285f4;
+}
+
+.degoog-docs-main .doc-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+  max-width: 56rem;
+  margin-bottom: 1.5rem;
+}
+
+.degoog-docs-main .doc-pair p {
+  margin-bottom: 0.5rem;
+}
+
+.degoog-docs-main .doc-pair .doc-example {
+  border-bottom: var(--degoog-docs-border-w) solid var(--degoog-docs-border);
+}
+
+.degoog-docs-main .doc-pair pre {
+  display: none;
+}
+
+.degoog-docs-main .doc-pair-do i {
+  color: #34a853;
+}
+
+.degoog-docs-main .doc-pair-dont i {
+  color: #ea4335;
 }

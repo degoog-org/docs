@@ -1,0 +1,96 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Without JavaScript</h1>
+  <p class="doc-page-desc">
+    degoog has a search page at <code>/nojs</code> for people who browse without
+    scripts. Your commands and panels show there too.
+  </p>
+</div>
+
+<h2 id="example">The same extension, on both pages</h2>
+<p>
+  The owner turns the page on with <em>Enable the no-JS page</em> in the
+  settings. <code>ctx.nojs</code> is <code>true</code> there, for when you want
+  to show something different.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Throw",
+  command: {
+    trigger: "throw",
+    execute: (_args, ctx) =&gt; (
+      &lt;&gt;
+        &lt;p&gt;You threw a {Math.ceil(Math.random() * 6)}.&lt;/p&gt;
+        {ctx.nojs &amp;&amp; &lt;a href={ctx.routeUrl("odds")}&gt;What are the odds?&lt;/a&gt;}
+      &lt;/&gt;
+    ),
+  },
+  routes: [{ method: "get", path: "/odds", handler: () =&gt; &lt;p&gt;One in six.&lt;/p&gt; }],
+});</code></pre>
+<p>Search <code>!throw</code> on <code>/nojs</code>.</p>
+
+<h2 id="what">What works there</h2>
+<table>
+  <thead>
+    <tr>
+      <th>What you wrote</th>
+      <th>On <code>/nojs</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A command, or a slot, <code>home</code> ones too</td>
+      <td>Shows.</td>
+    </tr>
+    <tr>
+      <td>A <code>&lt;script&gt;</code> tag or an <code>onclick</code> of your own</td>
+      <td>Taken out. The page runs no scripts.</td>
+    </tr>
+    <tr>
+      <td><code>index.css</code> and <code>page.css</code></td>
+      <td>Apply.</td>
+    </tr>
+    <tr>
+      <td><code>&lt;Accordion&gt;</code></td>
+      <td>Opens and closes.</td>
+    </tr>
+    <tr>
+      <td>A link to one of your routes</td>
+      <td>
+        Works. The route's page is only what you returned, with no degoog around
+        it.
+      </td>
+    </tr>
+    <tr>
+      <td>A <code>.client.jsx</code> component</td>
+      <td>
+        Left out. Say why with
+        <a href="developer-loading-more.html#nojs"><code>&lt;noscript&gt;</code></a>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>page.client.jsx</code></td>
+      <td>
+        Doesn't run, so a search it would have sent elsewhere runs as usual.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="off">Leaving something out</h2>
+<p>
+  If it makes no sense without scripts, set <code>supportsNojs</code> to
+  <code>false</code> on the <code>command</code> or the <code>slot</code>.
+</p>
+<pre><code>command: {
+  trigger: "throw",
+  supportsNojs: false,</code></pre>
+<p>
+  The panel isn't shown. The command answers that the extension was not set up
+  to work there.
+</p>
+<p>
+  The normal results page needs JavaScript. Somebody with scripts off sees
+  neither your command nor your panel there, so <code>/nojs</code> is where they
+  search.
+</p>

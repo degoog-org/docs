@@ -1,0 +1,71 @@
+<div class="doc-page-header">
+  <h1>Result</h1>
+  <p class="doc-page-desc">
+    One search result, looking like degoog's own.
+  </p>
+</div>
+
+<pre><code>import { Result } from "degoog";</code></pre>
+
+<h2 id="basic">Title, address and text</h2>
+<iframe class="doc-example" src="../examples/result-basic.html" title="A plain search result"></iframe>
+<pre data-example="result-basic"><code>&lt;Result
+  title="The cat sat on the mat"
+  url="https://example.com/cat"
+  snippet="A short story about a cat, a mat and an afternoon."
+/&gt;</code></pre>
+
+<h2 id="pictures">With pictures</h2>
+<p>
+  Write the picture's own address and <a href="../developer-images.html">degoog fetches it</a>.
+</p>
+<iframe class="doc-example" src="../examples/result-pictures.html" title="A search result with a picture, a favicon and a line under it"></iframe>
+<pre data-example="result-pictures"><code>&lt;Result
+  title="The same cat"
+  url="https://example.com/cat"
+  image="https://example.com/cat.jpg"
+  favicon="https://example.com/favicon.ico"
+  address="example.com, my shelf"
+&gt;
+  &lt;span&gt;From your library&lt;/span&gt;
+&lt;/Result&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>title</code></td>
+      <td>The blue line you press.</td>
+    </tr>
+    <tr>
+      <td><code>url</code></td>
+      <td>Where it goes.</td>
+    </tr>
+    <tr>
+      <td><code>snippet</code></td>
+      <td>The text under the title.</td>
+    </tr>
+    <tr>
+      <td><code>image</code></td>
+      <td>The address of a picture.</td>
+    </tr>
+    <tr>
+      <td><code>favicon</code></td>
+      <td>The address of the site's small icon.</td>
+    </tr>
+    <tr>
+      <td><code>address</code></td>
+      <td>Shown instead of the short form of <code>url</code>.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>The small line at the bottom, where degoog names the engines.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,42 @@
+<div class="doc-page-header">
+  <h1>Notice</h1>
+  <p class="doc-page-desc">
+    A line that stands out, for news, something that worked, a warning or an error.
+  </p>
+</div>
+
+<pre><code>import { Notice } from "degoog";</code></pre>
+
+<h2 id="kinds">Four kinds</h2>
+<p>
+  A screen reader reads an <code>error</code> out as soon as it shows up.
+</p>
+<iframe class="doc-example" src="../examples/notice-kinds.html" title="An info, a success, a warning and an error"></iframe>
+<pre data-example="notice-kinds"><code>&lt;Notice&gt;These numbers are an hour old.&lt;/Notice&gt;
+&lt;Notice variant="success"&gt;Your changes are saved.&lt;/Notice&gt;
+&lt;Notice variant="warning"&gt;Only half the engines answered.&lt;/Notice&gt;
+&lt;Notice variant="error"&gt;The server didn't answer.&lt;/Notice&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>variant</code></td>
+      <td><code>info</code> (the usual one), <code>success</code>, <code>warning</code> or <code>error</code>.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What it says.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

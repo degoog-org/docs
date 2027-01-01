@@ -1,0 +1,60 @@
+<div class="doc-page-header">
+  <h1>Tabs</h1>
+  <p class="doc-page-desc">
+    A row of tabs, or of links.
+  </p>
+</div>
+
+<pre><code>import { Tabs } from "degoog";</code></pre>
+
+<h2 id="content">Tabs</h2>
+<p>
+  Give every tab its <code>content</code> and degoog does the switching. On <code>/nojs</code> the contents show one below the other, each under its label.
+</p>
+<iframe class="doc-example" src="../examples/tabs-content.html" title="Two tabs, the first one open"></iframe>
+<pre data-example="tabs-content"><code>&lt;Tabs
+  label="Forecast"
+  tabs={[
+    { label: "Today", icon: "sun", content: &lt;p&gt;Sunny all day.&lt;/p&gt; },
+    { label: "This week", count: 7, content: &lt;p&gt;Rain on Friday.&lt;/p&gt; },
+  ]}
+/&gt;</code></pre>
+
+<h2 id="links">Links</h2>
+<p>
+  Give the tabs an <code>href</code> and they're links.
+</p>
+<iframe class="doc-example" src="../examples/tabs-links.html" title="Three links, the middle one marked"></iframe>
+<pre data-example="tabs-links"><code>&lt;Tabs
+  label="Period"
+  value="week"
+  tabs={[
+    { label: "Day", value: "day", href: "https://example.com/day" },
+    { label: "Week", value: "week", href: "https://example.com/week" },
+    { label: "Month", value: "month", href: "https://example.com/month" },
+  ]}
+/&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>Names the row for screen readers.</td>
+    </tr>
+    <tr>
+      <td><code>tabs</code></td>
+      <td>An array of tabs. Each has a <code>label</code>, and may have <code>value</code>, <code>icon</code>, <code>count</code>, <code>content</code> or <code>href</code>.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>The tab that's open. Without it, tabs with <code>content</code> open on the first.</td>
+    </tr>
+  </tbody>
+</table>
