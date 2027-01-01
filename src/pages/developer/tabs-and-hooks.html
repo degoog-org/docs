@@ -1,0 +1,83 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Tabs and interceptors</h1>
+  <p class="doc-page-desc">
+    A search tab of your own, and a way to change a search before it runs.
+  </p>
+</div>
+
+<h2 id="tab">A search tab</h2>
+<p>
+  Give <code>extension</code> a <code>tab</code> and it sits next to Web and
+  Images, under your extension's name.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Dice",
+  tab: {
+    executeSearch: async (query, ctx) =&gt; ({
+      results: [1, 2, 3, 4, 5, 6].map((face) =&gt; ({
+        title: `Face ${face}`,
+        url: `https://example.com/${face}`,
+        snippet: `You asked about ${query}.`,
+        source: "Dice",
+      })),
+    }),
+  },
+});</code></pre>
+<p>Search for anything, then open the Dice tab.</p>
+<ul>
+  <li>
+    Each result needs a <code>title</code>, <code>url</code>,
+    <code>snippet</code> and <code>source</code>.
+  </li>
+  <li>
+    A <code>thumbnail</code> is optional. degoog sends it through
+    <a href="developer-images.html">its image proxy</a> for you.
+  </li>
+  <li>
+    <code>ctx.page</code> is the page being asked for. Return
+    <code>totalPages</code> beside <code>results</code> when there are more.
+  </li>
+  <li>
+    Got engines with a type of their own, such as <code>cards</code>? Write
+    <code>engineType: "cards"</code> in place of <code>executeSearch</code> and
+    the tab shows what they find.
+  </li>
+</ul>
+
+<h2 id="interceptor">Changing a search</h2>
+<p>
+  An <code>interceptor</code> gets what was typed before any engine does. It
+  returns the query to search. This one takes <code>news cats</code> straight to
+  the News tab, searching <code>cats</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "News shortcut",
+  interceptor: {
+    intercept: async (query) =&gt;
+      query.startsWith("news ")
+        ? { query: query.slice(5), overrides: { searchType: "news" } }
+        : { query },
+  },
+});</code></pre>
+<ul>
+  <li>
+    Return <code>{ query }</code> every time, also when you change nothing.
+  </li>
+  <li>
+    <code>overrides</code> is optional. It takes <code>searchType</code>,
+    <code>lang</code> and <code>timeFilter</code>.
+  </li>
+  <li>Every search waits for it, so keep it quick.</li>
+  <li>
+    It sees everything people search. Don't log it, and don't send it anywhere
+    they haven't been told about.
+  </li>
+  <li>
+    If it throws, the search goes on unchanged. Run degoog with
+    <code>LOG_LEVEL=debug</code> to see why.
+  </li>
+</ul>

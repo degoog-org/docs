@@ -222,6 +222,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-tabs-and-hooks.html",
+    title: "Tabs and Interceptors - Degoog Docs",
+    navTitle: "Tabs and interceptors",
+    icon: "fa-layer-group",
+    source: "src/pages/developer/tabs-and-hooks.html",
+    description: "A search tab of your own, and a change to a search before it runs.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",
