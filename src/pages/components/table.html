@@ -1,0 +1,62 @@
+<div class="doc-page-header">
+  <h1>Table</h1>
+  <p class="doc-page-desc">
+    Rows and columns.
+  </p>
+</div>
+
+<pre><code>import { Table } from "degoog";</code></pre>
+
+<h2 id="basic">Columns and rows</h2>
+<p>
+  A table too wide for the screen scrolls by itself.
+</p>
+<iframe class="doc-example" src="../examples/table-basic.html" title="A table of three engines"></iframe>
+<pre data-example="table-basic"><code>&lt;Table
+  label="Engines"
+  columns={["Engine", { label: "Time", align: "end" }]}
+  rows={[
+    ["Brave", "120 ms"],
+    ["Mojeek", "310 ms"],
+    ["Wiby", "95 ms"],
+  ]}
+/&gt;</code></pre>
+
+<h2 id="cells">Anything in a cell</h2>
+<iframe class="doc-example" src="../examples/table-cells.html" title="A table with badges in its cells"></iframe>
+<pre data-example="table-cells"><code>&lt;Table
+  label="Servers"
+  columns={["Server", { label: "State", align: "center" }]}
+  rows={[
+    [&lt;strong&gt;Home&lt;/strong&gt;, &lt;Badge&gt;up&lt;/Badge&gt;],
+    [&lt;strong&gt;Backup&lt;/strong&gt;, &lt;Badge&gt;down&lt;/Badge&gt;],
+  ]}
+/&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>columns</code></td>
+      <td>An array, one per column. Each is its heading, or an object with <code>label</code>, <code>align</code> (<code>start</code>, <code>center</code> or <code>end</code>) and <code>class</code>.</td>
+    </tr>
+    <tr>
+      <td><code>rows</code></td>
+      <td>An array of rows, each an array of cells. A cell is text or any JSX.</td>
+    </tr>
+    <tr>
+      <td><code>label</code></td>
+      <td>Names the table for screen readers.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

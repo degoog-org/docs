@@ -1,0 +1,95 @@
+<div class="doc-page-header">
+  <h1>Input</h1>
+  <p class="doc-page-desc">
+    A field for one line.
+  </p>
+</div>
+
+<pre><code>import { Input } from "degoog";</code></pre>
+
+<h2 id="label">With a name and a hint</h2>
+<iframe class="doc-example" src="../examples/input-label.html" title="A city field"></iframe>
+<pre data-example="input-label"><code>&lt;Input name="city" label="City" hint="Where the weather is for" placeholder="Porto" /&gt;</code></pre>
+
+<h2 id="icon">With an icon</h2>
+<p>
+  Without a <code>label</code>, give it an <code>aria-label</code>.
+</p>
+<iframe class="doc-example" src="../examples/input-icon.html" title="A search field with a magnifying glass"></iframe>
+<pre data-example="input-icon"><code>&lt;Input aria-label="Search books" icon="magnifying-glass" placeholder="Search books" /&gt;</code></pre>
+
+<h2 id="number">A number with a unit</h2>
+<iframe class="doc-example" src="../examples/input-number.html" title="A percentage field"></iframe>
+<pre data-example="input-number"><code>&lt;Input type="number" name="tip" label="Tip" unit="%" value={15} min={0} max={50} /&gt;</code></pre>
+
+<h2 id="error">Something wrong</h2>
+<iframe class="doc-example" src="../examples/input-error.html" title="A field with an error under it"></iframe>
+<pre data-example="input-error"><code>&lt;Input name="where" label="City" value="Prto" error="No such city." /&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>The name of the field.</td>
+    </tr>
+    <tr>
+      <td><code>hint</code></td>
+      <td>A smaller line that helps.</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>A line saying what's wrong.</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>Any HTML input type, such as <code>number</code>, <code>password</code> or <code>url</code>.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>What's in it.</td>
+    </tr>
+    <tr>
+      <td><code>placeholder</code></td>
+      <td>Grey text while it's empty.</td>
+    </tr>
+    <tr>
+      <td><code>icon</code></td>
+      <td>An icon inside, at the start.</td>
+    </tr>
+    <tr>
+      <td><code>unit</code></td>
+      <td>A short word after a number, such as <code>%</code>.</td>
+    </tr>
+    <tr>
+      <td><code>min</code>, <code>max</code>, <code>step</code></td>
+      <td>For numbers. <code>step</code> is 1 unless you say otherwise.</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td>It can't be typed in.</td>
+    </tr>
+    <tr>
+      <td><code>onInput</code>, <code>onChange</code>, <code>onKeyDown</code></td>
+      <td>Run as somebody types or changes it, in a <code>.client</code> file.</td>
+    </tr>
+    <tr>
+      <td><code>id</code></td>
+      <td>The field's id.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr data-attributes>
+      <td><code>name</code> and any other attribute</td>
+      <td>Put on the field as written. A plain form sends what has a <code>name</code>.</td>
+    </tr>
+  </tbody>
+</table>

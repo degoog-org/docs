@@ -29,6 +29,21 @@
   &lt;Button disabled&gt;Not yet&lt;/Button&gt;
 &lt;/p&gt;</code></pre>
 
+<h2 id="copy">Copy a text</h2>
+<p>
+  Press it and the words turn into a tick. It needs no <code>.client</code> file. On <code>/nojs</code> the button is left out, because it couldn't copy there.
+</p>
+<iframe class="doc-example" src="../examples/button-copy.html" title="A button that copies a colour"></iframe>
+<pre data-example="button-copy"><code>&lt;p&gt;
+  &lt;Button copy="#5873ab"&gt;Copy the colour&lt;/Button&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="busy">Busy</h2>
+<iframe class="doc-example" src="../examples/button-busy.html" title="A button with a spinner"></iframe>
+<pre data-example="button-busy"><code>&lt;p&gt;
+  &lt;Button busy&gt;Save&lt;/Button&gt;
+&lt;/p&gt;</code></pre>
+
 <h2 id="options">Every option</h2>
 <table>
   <thead>
@@ -53,6 +68,14 @@
     <tr>
       <td><code>type</code></td>
       <td><code>button</code> unless you say <code>submit</code> or <code>reset</code>.</td>
+    </tr>
+    <tr>
+      <td><code>copy</code></td>
+      <td>A text to copy when it's pressed.</td>
+    </tr>
+    <tr>
+      <td><code>busy</code></td>
+      <td>Shows a spinner, and it can't be pressed. Not for links.</td>
     </tr>
     <tr>
       <td><code>disabled</code></td>

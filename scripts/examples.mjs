@@ -60,11 +60,13 @@ for (const { name, code } of examples) {
 const coreModule = (path) => JSON.stringify(join(resolve(core), "src", path));
 const coreScripts = {
   tabs: `import { initSwitchTabs } from ${coreModule("client/utils/dom/switch-tabs")};\ninitSwitchTabs();\n`,
-  dialog: `import ${coreModule("client/toolkit/dialog")};\nwindow.scopedT = () => () => "Close";\n`
+  dialog: `import ${coreModule("client/toolkit/dialog")};\nwindow.scopedT = () => () => "Close";\n`,
+  copy: `import "./copied";\nimport { initCopyButtons } from ${coreModule("client/utils/dom/copy-buttons")};\ninitCopyButtons();\n`
 };
 const REACHES_OUT = /\bfetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|document\.cookie|\bimport\(/;
 
 const bundle = async (name, entry) => {
+  await writeFile(join(work, "copied.ts"), 'window.scopedT = () => () => "Copied";\n');
   const from = join(work, `${name}.ts`);
   const to = join(work, `${name}.js`);
   await writeFile(from, entry);
@@ -80,7 +82,8 @@ const scriptsFor = (html) =>
     /role="tab"/.test(html) && "tabs",
     /<degoog-dialog/.test(html) && "dialog",
     /<degoog-dialog/.test(html) && "reopen",
-    /popovertarget=/.test(html) && "popover"
+    /popovertarget=/.test(html) && "popover",
+    /data-degoog-copy=/.test(html) && "copy"
   ].filter(Boolean);
 
 const server = spawn("bun", ["run", "src/server/index.ts"], {
