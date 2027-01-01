@@ -63,7 +63,8 @@ export default extension({
       <td>A panel around your content.</td>
       <td>
         <code>title</code>, <code>href</code>, <code>image</code>,
-        <code>favicon</code>, <code>above</code>
+        <code>favicon</code>, <code>above</code>, and
+        <code>onClick</code> in a <code>.client</code> file
       </td>
     </tr>
     <tr>
@@ -105,6 +106,25 @@ export default extension({
         <code>&lt;Stat label="10% tip" value="£46.75"&gt;£15.58 each&lt;/Stat&gt;</code>
       </td>
       <td><code>label</code>, <code>value</code>, <code>icon</code></td>
+    </tr>
+    <tr>
+      <td><code>Button</code></td>
+      <td>A button, with <code>onClick</code> in a <code>.client</code> file.</td>
+      <td>
+        <code>variant</code>: <code>primary</code>, <code>secondary</code> (the
+        usual one), <code>danger</code> or <code>icon</code>
+      </td>
+    </tr>
+    <tr>
+      <td><code>Dialog</code></td>
+      <td>
+        <a href="developer-panels.html#header">A window over the page</a>, in a
+        <code>.client</code> file.
+      </td>
+      <td>
+        <code>open</code>, <code>title</code>, <code>onClose</code>,
+        <code>wide</code>, <code>footer</code>
+      </td>
     </tr>
     <tr>
       <td><code>Icon</code></td>
@@ -161,7 +181,8 @@ export default extension({
 ),</code></pre>
 <ul>
   <li>
-    <code>href</code> makes the whole <code>Card</code> the link. It needs a
+    <code>href</code> makes the whole <code>Card</code> the link, and
+    <code>onClick</code> makes the whole card pressable. Both need a
     <code>title</code>.
   </li>
   <li>

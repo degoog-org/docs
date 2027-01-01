@@ -45,6 +45,10 @@ export default extension({
   </thead>
   <tbody>
     <tr>
+      <td><code>header</code></td>
+      <td><a href="#header">Next to the cog</a>, before you search and after.</td>
+    </tr>
+    <tr>
       <td><code>full-width-above-results</code></td>
       <td>Across the whole page, above everything. It has no heading.</td>
     </tr>
@@ -144,6 +148,70 @@ export default extension({
   from the first paint, so the search box doesn't jump. A theme can see that in
   <code>data-home-cards</code> on <code>&lt;html&gt;</code>.
 </p>
+
+<h2 id="header">A button in the header</h2>
+<p>
+  A <code>header</code> slot sits next to the cog. This one opens a
+  <code>Dialog</code> with two cards you can press.
+</p>
+<pre><code>import { extension } from "degoog";
+import Sides from "./sides.client.jsx";
+
+export default extension({
+  name: "Sides",
+  slot: { position: "header", execute: () =&gt; &lt;Sides /&gt; },
+});</code></pre>
+<p><code>sides.client.jsx</code> has the button and the dialog.</p>
+<pre><code>import { Button, Card, Dialog, Grid, Icon } from "degoog";
+
+const SIDES = ["Heads", "Tails"];
+
+export default function Sides(_props, { state }) {
+  const close = () =&gt; (state.open = false);
+  const pick = (side) =&gt; {
+    state.side = side;
+    close();
+  };
+  return (
+    &lt;&gt;
+      &lt;Button variant="icon" aria-label="Pick a side" onClick={() =&gt; (state.open = true)}&gt;
+        &lt;Icon name="coins" /&gt;
+      &lt;/Button&gt;
+      &lt;Dialog open={state.open} title="Pick a side" onClose={close}&gt;
+        &lt;Grid&gt;
+          {SIDES.map((side) =&gt; (
+            &lt;Card
+              key={side}
+              title={side}
+              above={state.side === side &amp;&amp; "Yours"}
+              onClick={() =&gt; pick(side)}
+            /&gt;
+          ))}
+        &lt;/Grid&gt;
+      &lt;/Dialog&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<ul>
+  <li>
+    <code>onClose</code> has to set <code>open</code> to <code>false</code>. If
+    it doesn't, the dialog still closes, and your button can't open it again
+    because <code>open</code> never changed.
+  </li>
+  <li>
+    Escape, the cross and a click outside close it. <code>Dialog</code> also
+    takes <code>wide</code>, <code>footer</code> and <code>class</code>.
+  </li>
+  <li>
+    A <code>header</code> slot needs no <code>trigger</code>. Like
+    <code>home</code>, it gets a second, then the log says
+    <code>sides-slot is not in the header</code>.
+  </li>
+  <li>
+    A <code>header</code> slot shows on <code>/nojs</code> too. This button
+    doesn't, because <code>.client</code> components are left out there.
+  </li>
+</ul>
 
 <h2 id="mistakes">When it doesn't show</h2>
 <table>

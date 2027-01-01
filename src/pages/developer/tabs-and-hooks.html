@@ -189,7 +189,9 @@ export default extension({
   </li>
   <li>
     <code>check(request, ctx)</code> gets their way back, at
-    <code>ctx.callbackUrl</code>. Only <code>true</code> lets them in.
+    <code>ctx.callbackUrl</code>. Only <code>true</code> lets them in. Anybody
+    else gets degoog's wizard page, with "The login didn't let you in." and a
+    link to try again.
   </li>
   <li>
     Read what the login server says, don't return <code>answer.ok</code>. A
