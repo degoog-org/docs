@@ -1,0 +1,86 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Images and privacy</h1>
+  <p class="doc-page-desc">
+    A picture loaded from another site tells that site who is looking. Send it
+    through degoog instead.
+  </p>
+</div>
+
+<h2 id="remote">A picture from somewhere else</h2>
+<p>
+  Don't put another site's address straight into <code>src</code>. The visitor's
+  browser would fetch it and hand that site their IP. Give it to
+  <code>ctx.signProxyUrl</code> first.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Picture",
+  isClientExposed: false,
+  command: {
+    trigger: "picture",
+    execute: (_args, ctx) =&gt; (
+      &lt;img src={ctx.signProxyUrl("https://example.com/cat.jpg")} alt="A cat" width="300" /&gt;
+    ),
+  },
+});</code></pre>
+<p>
+  Put a real picture's address there and search <code>!picture</code>. The page
+  now asks your degoog for the picture, and degoog fetches it, so the other site
+  sees your server and never the visitor. The address is signed, so nobody can
+  use your degoog to fetch something you didn't hand it.
+</p>
+<p>
+  <code>isClientExposed: false</code> tells the owner your extension never makes
+  a browser contact anybody else. Send every remote picture this way and that
+  stays true.
+</p>
+
+<h2 id="favicons">Site icons and your own files</h2>
+<pre><code>const icon = ctx.signFaviconUrl("https://example.com/article");
+const logo = ctx.file("logo.svg");</code></pre>
+<ul>
+  <li>
+    <code>signFaviconUrl</code> takes the address of a page and gives the icon of
+    its site. It gives an empty string when the instance has no favicon source,
+    so check before you draw the <code>&lt;img&gt;</code>.
+  </li>
+  <li>
+    A picture that ships with your extension needs none of this. Put it in your
+    folder and use <code>ctx.file</code>.
+  </li>
+</ul>
+
+<h2 id="browser">In a component or a route</h2>
+<p>
+  The browser can't sign anything. Sign on the server, then pass the result to
+  your component or send it from your route.
+</p>
+<pre><code>handler: (_request, ctx) =&gt;
+  Response.json({ picture: ctx.signProxyUrl("https://example.com/cat.jpg") }),</code></pre>
+
+<h2 id="own-server">Pictures on the owner's own server</h2>
+<p>
+  Say your extension reads from a server the owner runs, such as their feed
+  reader. Its pictures need care for two reasons.
+</p>
+<ul>
+  <li>
+    The signed address carries the original one,
+    <code>/api/proxy/image?url=http%3A%2F%2F192.168.1.20%2F...</code>. Anybody who
+    sees the page can read where that server is. A favicon's address carries the
+    host name too.
+  </li>
+  <li>
+    degoog doesn't fetch pictures from a local network unless the owner turns on
+    <em>Allow local network images</em> in the server settings. Until then the
+    picture is broken and the log says
+    <code>blocked image proxy to local/reserved host</code>.
+  </li>
+</ul>
+<p>
+  The <code>freshrss</code> extension leaves those pictures out. This checks
+  whether a picture lives on the configured server.
+</p>
+<pre><code>const isOnMyServer = URL.parse(image)?.host === URL.parse(ctx.settings.instanceUrl)?.host;
+const picture = isOnMyServer ? "" : ctx.signProxyUrl(image);</code></pre>

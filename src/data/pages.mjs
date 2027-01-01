@@ -204,6 +204,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-images.html",
+    title: "Images and Privacy - Degoog Docs",
+    navTitle: "Images and privacy",
+    icon: "fa-image",
+    source: "src/pages/developer/images.html",
+    description: "Show remote pictures without giving away the visitor's IP.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",
