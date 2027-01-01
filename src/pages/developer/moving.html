@@ -33,8 +33,13 @@
     a comment that says they are deprecated.
   </li>
   <li>
-    It doesn't write <code>index.jsx</code>, and it leaves
-    <code>locales/</code> and <code>package.json</code> alone.
+    It starts <code>index.draft.jsx</code>, and <code>index.draft.css</code> if
+    you have a <code>style.css</code>. degoog ignores both.
+  </li>
+  <li>
+    It raises the plugin's version in <code>package.json</code>, such as
+    <code>1.4.1</code> to <code>1.5.0</code>. It leaves <code>locales/</code>
+    alone.
   </li>
   <li>
     When it can't move a plugin without changing what it does, it says why and
@@ -64,8 +69,45 @@ export default {
 };</code></pre>
 <p>
   Its <code>locales/en.json</code> has
-  <code>{ "shout-command": { "said": "You said:" } }</code>. The new
-  <code>index.jsx</code> goes next to the old files.
+  <code>{ "shout-command": { "said": "You said:" } }</code>. This is the
+  <code>index.draft.jsx</code> you get for it.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Shout",
+  description: "Shouts it back.",
+  command: {
+    trigger: "shout",
+    supportsNojs: false,
+    execute: (args, ctx) =&gt; {},
+  },
+});</code></pre>
+<ul>
+  <li>
+    The name, description, trigger, settings and the constants they use are
+    filled in. <code>execute</code> is empty.
+  </li>
+  <li>
+    Your functions are yours to bring over. A slot's <code>trigger</code> is the
+    one it copies.
+  </li>
+  <li>
+    <code>supportsNojs: false</code> is added when your old one didn't show on
+    <code>/nojs</code>, to keep it that way. Delete the line if yours works
+    <a href="developer-without-javascript.html">without scripts</a>.
+  </li>
+  <li>
+    If the draft uses something that is now in <code>deprecated/</code>,
+    <code>migrate</code> names it. Copy it into your new code.
+  </li>
+</ul>
+<p>
+  Finish the draft, then take <code>draft</code> out of both names, which gives
+  you <code>index.jsx</code> and <code>index.css</code> next to the old files.
+  Running <code>migrate</code> again never overwrites a draft. Here is
+  <code>index.jsx</code>, finished. The <code>supportsNojs</code> line is gone,
+  because a line of text needs no script.
 </p>
 <pre><code>import { extension } from "degoog";
 
@@ -101,8 +143,10 @@ export default extension({
     <code>ctx.routeUrl</code>, the old address still runs the old code.
   </li>
   <li>
-    Styles go into <code>index.css</code>. Components space and weigh text their
-    own way, so compare the two side by side.
+    <code>index.css</code> starts as your old <code>style.css</code>. It only
+    reaches what your extension shows, so rules for the rest of the page go in
+    <a href="developer-own-styles.html"><code>page.css</code></a>. Components
+    space and weigh text their own way, so compare old and new side by side.
   </li>
   <li>
     <code>script.js</code> becomes <code>page.client.jsx</code> or a component.
@@ -112,7 +156,7 @@ export default extension({
   </li>
 </ul>
 <p>
-  Then raise <code>version</code> in <code>package.json</code>, run
+  Then run
   <a href="developer-publishing.html#doctor"><code>degoog-cli doctor</code></a>
   and compare with what you wrote down.
 </p>
