@@ -131,4 +131,56 @@ export default extension({
   or in a log.
 </p>
 
+<h2 id="looked-up">Choices you look up</h2>
+<p>
+  When the choices aren't known in advance, give the field
+  <code>optionsFrom</code> and write <code>getFieldOptions</code>. This one
+  asks degoog which results tabs there are.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Start tab",
+  settingsSchema: [
+    {
+      key: "tab",
+      label: "Results tab",
+      type: "select",
+      default: "web",
+      optionsFrom: { auto: true, refreshLabel: "Load tabs" },
+    },
+  ],
+  getFieldOptions: async (key, values, signal, ctx) =&gt; {
+    const tabs = await ctx.searchTypes();
+    return { options: tabs.map((tab) =&gt; ({ value: tab, label: tab })) };
+  },
+  command: {
+    trigger: "starttab",
+    execute: (_args, { settings }) =&gt; &lt;p&gt;You picked {settings.tab}.&lt;/p&gt;,
+  },
+});</code></pre>
+<ul>
+  <li>
+    <code>key</code> says which field is asking. <code>values</code> is what the
+    form holds right now, saved or not.
+  </li>
+  <li>
+    Pass <code>signal</code> to <code>ctx.fetch</code> if you ask another
+    server. Degoog gives up after 15 seconds.
+  </li>
+  <li>
+    <code>ctx.settings</code> is what is saved, and <code>ctx.t</code> speaks
+    the language of whoever has Settings open.
+  </li>
+  <li>
+    Besides <code>options</code> you can return <code>notice</code>, a line shown
+    under the field, and <code>value</code>, which picks that choice.
+  </li>
+  <li>
+    <code>auto: true</code> loads the choices when the window opens. With
+    <code>dependsOn: ["server"]</code> it does that only if <code>server</code>
+    is already filled in. Somebody who fills it in later presses the button.
+  </li>
+</ul>
+
 <p>Next, <a href="developer-own-styles.html">give the total some colour</a>.</p>
