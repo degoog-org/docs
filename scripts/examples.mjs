@@ -61,6 +61,7 @@ const coreModule = (path) => JSON.stringify(join(resolve(core), "src", path));
 const coreScripts = {
   tabs: `import { initSwitchTabs } from ${coreModule("client/utils/dom/switch-tabs")};\ninitSwitchTabs();\n`,
   dialog: `import ${coreModule("client/toolkit/dialog")};\nwindow.scopedT = () => () => "Close";\n`,
+  fields: `import { initPluginFields } from ${coreModule("client/utils/dom/plugin-fields")};\ninitPluginFields();\n`,
   copy: `import "./copied";\nimport { initCopyButtons } from ${coreModule("client/utils/dom/copy-buttons")};\ninitCopyButtons();\n`
 };
 const REACHES_OUT = /\bfetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|document\.cookie|\bimport\(/;
@@ -83,7 +84,8 @@ const scriptsFor = (html) =>
     /<degoog-dialog/.test(html) && "dialog",
     /<degoog-dialog/.test(html) && "reopen",
     /popovertarget=/.test(html) && "popover",
-    /data-degoog-copy=/.test(html) && "copy"
+    /data-degoog-copy=/.test(html) && "copy",
+    /data-degoog-(range|clear)\b/.test(html) && "fields"
   ].filter(Boolean);
 
 const server = spawn("bun", ["run", "src/server/index.ts"], {

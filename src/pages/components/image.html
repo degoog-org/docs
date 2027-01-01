@@ -26,6 +26,17 @@
   &lt;Image alt="Nothing yet" width={240} height={180} fallback="No picture" /&gt;
 &lt;/p&gt;</code></pre>
 
+<h2 id="round">Round</h2>
+<p>
+  For faces and logos. Without a picture you get the first letter of <code>alt</code>, or a person when there's no <code>alt</code>.
+</p>
+<iframe class="doc-example" src="../examples/image-round.html" title="Three round pictures, two without an image"></iframe>
+<pre data-example="image-round"><code>&lt;p&gt;
+  &lt;Image round src="https://example.com/cat.jpg" alt="Miso" width={64} /&gt;{" "}
+  &lt;Image round alt="Ada Lovelace" width={64} /&gt;{" "}
+  &lt;Image round width={64} /&gt;
+&lt;/p&gt;</code></pre>
+
 <h2 id="options">Every option</h2>
 <table>
   <thead>
@@ -46,6 +57,10 @@
     <tr>
       <td><code>width</code>, <code>height</code></td>
       <td>In pixels. With both, the box keeps that shape.</td>
+    </tr>
+    <tr>
+      <td><code>round</code></td>
+      <td>Cuts it to a circle. <code>width</code> is enough.</td>
     </tr>
     <tr>
       <td><code>fallback</code></td>

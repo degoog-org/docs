@@ -6,10 +6,19 @@
   </p>
 </div>
 
+<p>
+  <code>page.client.jsx</code> runs on the home page, the results and the "page
+  not found" page, and it can change anything on them. Settings,
+  <code>/nojs</code> and pages served by plugin routes don't load it.
+</p>
+
 <h2 id="example">Five lines</h2>
 <p>
-  Make a folder called <code>bangbang</code> in your plugins folder. Its
-  <code>index.jsx</code> has a route that shows what it was asked for.
+  This one gives every search that starts with <code>!!</code> a page of its
+  own. Put both files in a folder in your plugins folder, named whatever you
+  like, such as <code>bang-bang</code>. <code>index.jsx</code> has a route that
+  shows what it was asked for. Any plugin can serve a page this way, by adding
+  <code>routes</code> next to its command or slot.
 </p>
 <pre><code>import { extension } from "degoog";
 
@@ -189,6 +198,28 @@ export default function Toast(_props, { state }) {
     If the component breaks while drawing, it is gone and the console says why.
   </li>
 </ul>
+
+<h2 id="change">Change anything on the page</h2>
+<p>
+  It's ordinary browser code, so <code>document</code> is yours. Results show up
+  after the page does, so watch for them. This one writes under every result.
+</p>
+<pre><code>export default () =&gt; {
+  const mark = () =&gt;
+    document.querySelectorAll(".degoog-result:not([data-seen])").forEach((result) =&gt; {
+      result.dataset.seen = "";
+      result.append("Seen by my plugin");
+    });
+  mark();
+  new MutationObserver(mark).observe(document.body, { childList: true, subtree: true });
+};</code></pre>
+<p>
+  It needs an <code>index.jsx</code> next to it, and naming the plugin is
+  enough.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({ name: "Marker" });</code></pre>
 
 <h2 id="mistakes">When something is wrong</h2>
 <p>

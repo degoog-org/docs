@@ -41,6 +41,10 @@
 <iframe class="doc-example" src="../examples/grid-waiting.html" title="Three grey cards"></iframe>
 <pre data-example="grid-waiting"><code>&lt;Grid columns={3} waiting={3} /&gt;</code></pre>
 
+<h2 id="empty">Nothing in it</h2>
+<iframe class="doc-example" src="../examples/grid-empty.html" title="A line saying no films were found"></iframe>
+<pre data-example="grid-empty"><code>&lt;Grid empty="No films found." /&gt;</code></pre>
+
 <h2 id="options">Every option</h2>
 <table>
   <thead>
@@ -73,6 +77,10 @@
     <tr>
       <td>between the tags</td>
       <td>The things to put side by side.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code></td>
+      <td>What to say when there's nothing between the tags. While <code>waiting</code> cards show, it stays out of the way.</td>
     </tr>
     <tr>
       <td><code>class</code></td>

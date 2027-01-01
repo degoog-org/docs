@@ -33,6 +33,13 @@
   ]}
 /&gt;</code></pre>
 
+<h2 id="empty">No rows</h2>
+<p>
+  The headings stay.
+</p>
+<iframe class="doc-example" src="../examples/table-empty.html" title="A table of books with headings and no rows"></iframe>
+<pre data-example="table-empty"><code>&lt;Table label="Books" columns={["Book", "Author"]} empty="No books yet." /&gt;</code></pre>
+
 <h2 id="options">Every option</h2>
 <table>
   <thead>
@@ -53,6 +60,10 @@
     <tr>
       <td><code>label</code></td>
       <td>Names the table for screen readers.</td>
+    </tr>
+    <tr>
+      <td><code>empty</code></td>
+      <td>What to say when there are no rows.</td>
     </tr>
     <tr>
       <td><code>class</code></td>

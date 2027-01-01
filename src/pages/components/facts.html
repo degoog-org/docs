@@ -1,0 +1,42 @@
+<div class="doc-page-header">
+  <h1>Facts</h1>
+  <p class="doc-page-desc">
+    Names and their values, in two columns.
+  </p>
+</div>
+
+<pre><code>import { Facts } from "degoog";</code></pre>
+
+<h2 id="basic">A few facts</h2>
+<p>
+  A fact with no value is left out, so "Owner" doesn't show. With nothing left to show, nothing is drawn.
+</p>
+<iframe class="doc-example" src="../examples/facts-basic.html" title="Three facts about a cat"></iframe>
+<pre data-example="facts-basic"><code>&lt;Facts
+  items={[
+    ["Name", "Miso"],
+    ["Age", 3],
+    ["Likes", "Boxes"],
+    ["Owner", ""],
+  ]}
+/&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>items</code></td>
+      <td>An array of pairs, the name first and then its value. A third string becomes the value's id.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>

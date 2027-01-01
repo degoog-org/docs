@@ -348,6 +348,58 @@ export const developerPages = [
   }
 ];
 
+export const developerOutline = [
+  "developer.html",
+  {
+    title: "The basics",
+    icon: "fa-seedling",
+    files: [
+      "developer-first-extension.html",
+      "developer-showing-things.html",
+      "developer-settings.html",
+      "developer-own-styles.html"
+    ]
+  },
+  "components/index.html",
+  {
+    title: "When you need it",
+    icon: "fa-screwdriver-wrench",
+    files: [
+      "developer-panels.html",
+      "developer-loading-more.html",
+      "developer-browser-code.html",
+      "developer-images.html",
+      "developer-other-languages.html",
+      "developer-tabs-and-hooks.html",
+      "developer-without-javascript.html"
+    ]
+  },
+  {
+    title: "Publishing",
+    icon: "fa-box-open",
+    files: ["developer-publishing.html", "developer-moving.html", "developer-plugins-themes-store.html"]
+  },
+  "developer-ctx.html",
+  {
+    title: "Themes",
+    icon: "fa-palette",
+    files: ["developer-themes.html", "developer-nojs-themes.html", "developer-styling.html"]
+  },
+  {
+    title: "Engines and more",
+    icon: "fa-bolt",
+    files: [
+      "developer-engines.html",
+      "developer-transports.html",
+      "developer-autocomplete.html",
+      "developer-favicon.html",
+      "developer-shortcuts.html",
+      "developer-aliases.html",
+      "developer-translations.html"
+    ]
+  }
+];
+
 export const deprecatedPages = [
   {
     file: "deprecated/developer.html",
@@ -385,6 +437,7 @@ export const componentPages = [
   component("Layout", "Grid", "fa-table-cells-large", "Things side by side."),
   component("Layout", "List", "fa-list", "One row under the other."),
   component("Layout", "Table", "fa-table", "Rows and columns."),
+  component("Layout", "Facts", "fa-table-list", "Names and their values."),
   component("Layout", "Accordion", "fa-chevron-down", "A row that opens when pressed."),
   component("Forms", "Input", "fa-i-cursor", "A field for one line."),
   component("Forms", "Textarea", "fa-align-left", "A field for longer text."),
@@ -399,9 +452,18 @@ export const componentPages = [
   component("Small pieces", "Icon", "fa-icons", "A Font Awesome icon."),
   component("Small pieces", "Image", "fa-image", "A picture with a size."),
   component("Small pieces", "Notice", "fa-circle-info", "A line that stands out."),
+  component("Small pieces", "Loading", "fa-spinner", "While your data is on its way."),
+  component("Small pieces", "Progress", "fa-bars-progress", "How far something got."),
   component("Small pieces", "Stat", "fa-gauge", "A value with its name."),
   component("Search", "Result", "fa-magnifying-glass", "One search result, looking like degoog's own.")
 ];
+
+export const componentGroupIcons = {
+  Layout: "fa-table-cells-large",
+  Forms: "fa-pen-to-square",
+  "Tabs and windows": "fa-window-restore",
+  "Small pieces": "fa-puzzle-piece"
+};
 
 export const movedPages = {
   ...Object.fromEntries(deprecatedPages.map((page) => [page.was, page.file])),

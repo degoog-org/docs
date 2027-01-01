@@ -1,0 +1,45 @@
+<div class="doc-page-header">
+  <h1>Progress</h1>
+  <p class="doc-page-desc">
+    A bar that shows how far something got.
+  </p>
+</div>
+
+<pre><code>import { Progress } from "degoog";</code></pre>
+
+<h2 id="basic">How far along</h2>
+<iframe class="doc-example" src="../examples/progress-basic.html" title="Two bars, one a quarter full"></iframe>
+<pre data-example="progress-basic"><code>&lt;Progress label="Importing" value={2} max={8}&gt;2 of 8&lt;/Progress&gt;
+&lt;Progress label="Battery" value={70}&gt;70%&lt;/Progress&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>What the bar is about, shown under it. Screen readers use it as the bar's name.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>How far it got.</td>
+    </tr>
+    <tr>
+      <td><code>max</code></td>
+      <td>What a full bar means. 100 unless you say otherwise.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>A few words at the other end of the label's line.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+  </tbody>
+</table>
