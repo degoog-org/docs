@@ -223,11 +223,11 @@ export const developerPages = [
   },
   {
     file: "developer-tabs-and-hooks.html",
-    title: "Tabs and Interceptors - Degoog Docs",
-    navTitle: "Tabs and interceptors",
+    title: "Tabs and Other Hooks - Degoog Docs",
+    navTitle: "Tabs and other hooks",
     icon: "fa-layer-group",
     source: "src/pages/developer/tabs-and-hooks.html",
-    description: "A search tab of your own, and a change to a search before it runs.",
+    description: "Search tabs, interceptors, search bar buttons and a login for Settings.",
     newSystem: true
   },
   {

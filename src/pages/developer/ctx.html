@@ -8,9 +8,10 @@
 <h2 id="everywhere">Everywhere on the server</h2>
 <p>
   <code>command</code>, <code>slot</code>, <code>tab</code>,
-  <code>interceptor</code>, <code>routes</code> and <code>init</code> all get
-  these. A component written in <code>index.jsx</code> gets the
-  <code>ctx</code> of whatever draws it, as its second argument.
+  <code>interceptor</code>, <code>routes</code>, <code>init</code>,
+  <code>searchButtons</code> and <code>settingsLogin</code> all get these. A
+  component written in <code>index.jsx</code> gets the <code>ctx</code> of
+  whatever draws it, as its second argument.
 </p>
 <table>
   <thead>
@@ -117,7 +118,7 @@
     <tr>
       <td><code>locale</code></td>
       <td>The visitor's language, such as <code>fr-FR</code>.</td>
-      <td>command, slot, tab, route</td>
+      <td>command, slot, tab, route, searchButtons</td>
     </tr>
     <tr>
       <td><code>authenticated</code></td>
@@ -173,6 +174,14 @@
       <td>The language picked for the search.</td>
       <td>interceptor</td>
     </tr>
+    <tr>
+      <td><code>callbackUrl</code></td>
+      <td>
+        Where <a href="developer-tabs-and-hooks.html#login">your login</a> has to
+        send people back.
+      </td>
+      <td>settingsLogin</td>
+    </tr>
   </tbody>
 </table>
 
@@ -198,8 +207,7 @@
     <tr>
       <td><code>t</code>, <code>ago</code>, <code>file</code>, <code>routeUrl</code></td>
       <td>
-        As on the server. Here <code>t</code> wants the key written the way your
-        language file has it.
+        As on the server.
       </td>
       <td>both</td>
     </tr>
@@ -208,6 +216,15 @@
       <td>
         Runs when a search starts. See
         <a href="developer-browser-code.html">code in the browser</a>.
+      </td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>onSearchButton(id, listener)</code></td>
+      <td>
+        Runs when one of your
+        <a href="developer-tabs-and-hooks.html#buttons">search bar buttons</a> is
+        pressed.
       </td>
       <td>both</td>
     </tr>
@@ -232,6 +249,7 @@
 <p>
   The server draws a component once before the browser does. There it has
   <code>t</code>, <code>ago</code>, <code>file</code>, <code>routeUrl</code> and
-  an empty <code>state</code>. <code>api</code>, <code>post</code> and
-  <code>onSearch</code> throw, so call them in <code>mount</code> or in a click.
+  an empty <code>state</code>. <code>api</code>, <code>post</code>,
+  <code>onSearch</code> and <code>onSearchButton</code> throw, so call them in
+  <code>mount</code> or in a click.
 </p>

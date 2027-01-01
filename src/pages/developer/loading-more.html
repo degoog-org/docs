@@ -176,7 +176,9 @@ export async function mount(_props, { el }) {
     the <code>?</code>.
   </li>
   <li>
-    Anybody who can reach the instance can call it, so check what you're sent.
+    Anybody who can reach the instance can call it, and so can a web page open
+    in their browser. Check what you're sent, and put <code>auth: true</code> on
+    a route that changes something.
   </li>
   <li>
     When the owner has rate limiting on, calls count against it, and your

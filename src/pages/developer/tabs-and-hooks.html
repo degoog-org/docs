@@ -1,7 +1,8 @@
 <div class="doc-page-header">
-  <h1><a href="developer.html">Degoog</a> Tabs and interceptors</h1>
+  <h1><a href="developer.html">Degoog</a> Tabs and other hooks</h1>
   <p class="doc-page-desc">
-    A search tab of your own, and a way to change a search before it runs.
+    A search tab of your own, a way to change a search before it runs, buttons
+    in the search bar and a login for Settings.
   </p>
 </div>
 
@@ -77,7 +78,135 @@ export default extension({
     they haven't been told about.
   </li>
   <li>
-    If it throws, the search goes on unchanged. Run degoog with
-    <code>LOG_LEVEL=debug</code> to see why.
+    If it throws, the search goes on unchanged and the log names your extension
+    and the line. <code>LOG_LEVEL=debug</code> shows the whole error.
+  </li>
+</ul>
+
+<h2 id="buttons">Buttons in the search bar</h2>
+<p>
+  <code>searchButtons</code> puts buttons in the search bar, on the home page and
+  on the results. Here is <code>index.jsx</code> with one of each kind.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Handy",
+  searchButtons: [
+    { id: "help", icon: "circle-question", bang: "help" },
+    { id: "map", icon: "map", url: "https://www.openstreetmap.org" },
+    { id: "caps", label: "Caps" },
+  ],
+});</code></pre>
+<p>
+  The last one has no <code>bang</code> or <code>url</code>, so
+  <code>page.client.jsx</code> says what it does.
+</p>
+<pre><code>export default ({ onSearchButton }) =&gt; {
+  onSearchButton("caps", ({ input }) =&gt; {
+    input.value = input.value.toUpperCase();
+  });
+};</code></pre>
+<ul>
+  <li>
+    <code>bang</code> runs a command, <code>url</code> goes to an address. Give a
+    button one of them or neither.
+  </li>
+  <li>
+    The listener gets <code>input</code>, the search box, and
+    <code>button</code>, the button that was pressed.
+  </li>
+  <li>
+    <code>icon</code> is a Font Awesome name, or a file in your folder such as
+    <code>mic.svg</code>.
+  </li>
+  <li>
+    The label is <code>searchButtons.&lt;id&gt;.label</code> from
+    <code>locales/</code>, then <code>label</code>, then your extension's name.
+    A button with an icon shows it as its tooltip.
+  </li>
+  <li>
+    For buttons that depend on a setting, write a function.
+    <code>(ctx) =&gt; [ctx.settings.map &amp;&amp; { id: "map", ... }]</code>.
+    A <code>false</code> in the list is left out.
+  </li>
+  <li>
+    <code>index.css</code> reaches your buttons. A pressed one is
+    <code>button[aria-pressed="true"]</code>, once you set that attribute.
+  </li>
+</ul>
+
+<h2 id="login">A login for Settings</h2>
+<p>
+  <code>settingsLogin</code> lets your extension decide who gets into Settings,
+  with a login page you already have. The owner switches it on with <em>Use it
+  to log in to Settings</em> in your extension's settings.
+</p>
+<pre><code>import { extension } from "degoog";
+
+const STATE = "door_state";
+
+const cookie = (request, name) =&gt;
+  request.headers.get("cookie")?.match(new RegExp(`${name}=([^;]+)`))?.[1];
+
+export default extension({
+  name: "Door",
+  settingsSchema: [{ key: "server", label: "Login server", type: "url" }],
+  settingsLogin: {
+    url: (_request, ctx) =&gt; {
+      const state = crypto.randomUUID();
+      const secure = ctx.callbackUrl.startsWith("https:") ? "; Secure" : "";
+      const query = new URLSearchParams({ back: ctx.callbackUrl, state });
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `${ctx.settings.server}/login?${query}`,
+          "Set-Cookie": `${STATE}=${state}; Path=/; Max-Age=600; HttpOnly; SameSite=Lax${secure}`,
+        },
+      });
+    },
+    check: async (request, ctx) =&gt; {
+      const came = new URL(request.url).searchParams;
+      const state = came.get("state");
+      if (!state || state !== cookie(request, STATE)) return false;
+      const query = new URLSearchParams({ code: came.get("code") ?? "" });
+      const answer = await ctx.fetch(`${ctx.settings.server}/check?${query}`, { proxy: false });
+      return answer.ok;
+    },
+  },
+});</code></pre>
+<p>
+  Your login server is the other half. It sends the browser on to
+  <code>back</code> with <code>code</code> and <code>state</code> added, and
+  answers <code>/check</code> with 200 for a code it has just given out.
+</p>
+<ul>
+  <li>
+    <code>url(request, ctx)</code> says where to send somebody. Give back an
+    address that starts with <code>https://</code> or <code>/</code>, or a
+    <code>Response</code> of your own.
+  </li>
+  <li>
+    <code>check(request, ctx)</code> gets their way back, at
+    <code>ctx.callbackUrl</code>. Only <code>true</code> lets them in.
+  </li>
+  <li>
+    <code>state</code> is yours to check, degoog doesn't. Without it, a login
+    that somebody else started is accepted too. The cookie has to be
+    <code>SameSite=Lax</code>, or the browser leaves it behind on the way back.
+  </li>
+  <li>
+    <code>{ proxy: false }</code> goes straight to a server on the owner's
+    network. Leave it out for one out on the internet.
+  </li>
+  <li>
+    While it is on, Settings asks your login and no password. Disabling your
+    extension doesn't change that, only the switch does. If your login breaks,
+    the owner deletes your folder, restarts degoog and uses the password.
+  </li>
+  <li>
+    Behind an https proxy, <code>ctx.callbackUrl</code> is right only with
+    <code>DEGOOG_BASE_URL</code> set to the full address, or
+    <code>DEGOOG_DISTRUST_PROXY=false</code>.
   </li>
 </ul>
