@@ -130,7 +130,12 @@ export default extension({
     <tr>
       <td><code>Popover</code></td>
       <td><a href="developer-panels.html#popover">A box under a button</a>.</td>
-      <td><code>label</code>, <code>icon</code>, <code>id</code></td>
+      <td><code>label</code>, <code>icon</code></td>
+    </tr>
+    <tr>
+      <td><code>Tabs</code></td>
+      <td><a href="#tabs">A row of tabs, or of links</a>.</td>
+      <td><code>label</code>, <code>tabs</code>, <code>value</code></td>
     </tr>
     <tr>
       <td><code>Icon</code></td>
@@ -265,6 +270,85 @@ export async function mount(_props, { state, api }) {
     In a <code>.client</code> file, <code>image</code> and <code>favicon</code>
     need an address your server signed. See
     <a href="developer-images.html#browser">when you sign it yourself</a>.
+  </li>
+</ul>
+
+<h2 id="tabs">Tabs</h2>
+<p>
+  Give every tab its <code>content</code> and degoog does the switching. This
+  is the whole extension.
+</p>
+<pre><code>import { Card, Tabs, extension } from "degoog";
+
+const FILMS = [
+  { title: "Alien", year: 1979 },
+  { title: "Heat", year: 1995 },
+];
+
+export default extension({
+  name: "Films",
+  command: {
+    trigger: "films",
+    execute: () =&gt; (
+      &lt;Tabs
+        label="Matches"
+        tabs={FILMS.map((film) =&gt; ({
+          label: film.title,
+          content: &lt;Card title={film.title}&gt;{film.year}&lt;/Card&gt;,
+        }))}
+      /&gt;
+    ),
+  },
+});</code></pre>
+<p>With <code>href</code> instead, the tabs are links.</p>
+<pre><code>import { Tabs, extension } from "degoog";
+
+const PERIODS = ["day", "week", "month"];
+
+export default extension({
+  name: "Period",
+  command: {
+    trigger: "period",
+    execute: (args) =&gt; {
+      const active = PERIODS.includes(args) ? args : "day";
+      return (
+        &lt;&gt;
+          &lt;Tabs
+            label="Period"
+            value={active}
+            tabs={PERIODS.map((each) =&gt; ({
+              value: each,
+              label: each,
+              href: `?q=!period+${each}`,
+            }))}
+          /&gt;
+          &lt;p&gt;Showing the last {active}.&lt;/p&gt;
+        &lt;/&gt;
+      );
+    },
+  },
+});</code></pre>
+<ul>
+  <li>
+    <code>value</code> says which tab is open. Without it, tabs with
+    <code>content</code> open on the first.
+  </li>
+  <li>
+    A tab can also have an <code>icon</code> and a <code>count</code>.
+    <code>label</code> on <code>Tabs</code> names the row for screen readers.
+  </li>
+  <li>
+    Arrow keys move between tabs with <code>content</code>. A row too long for
+    the space scrolls sideways.
+  </li>
+  <li>Tabs with <code>content</code> don't switch on the Settings page.</li>
+  <li>
+    In a <code>.client</code> component the open tab stays open when it draws
+    again. If the tabs or <code>value</code> change, it starts over.
+  </li>
+  <li>
+    On <code>/nojs</code> the contents show one below the other, each under its
+    label.
   </li>
 </ul>
 
