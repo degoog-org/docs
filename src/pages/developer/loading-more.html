@@ -104,6 +104,43 @@ export default function Numbers(_props, { state, api }) {
   browser</code>.
 </p>
 
+<h2 id="bigger">Bigger components</h2>
+<p>
+  One <code>.client.jsx</code> file is one box, with its own <code>state</code>
+  and its own <code>mount</code>. Use its <code>export default</code> twice and
+  each one counts for itself. Other components written in the same file share
+  the box they are in. A box inside another brings two wrapper elements with it,
+  so keep an <code>&lt;li&gt;</code> or a table row in the file of its list.
+</p>
+<p>
+  A library that draws a chart or a map needs two things. Load it in
+  <code>mount</code> with <code>await import()</code>, because the server draws
+  your component too and has no <code>window</code>. Give it a
+  <code>&lt;div static /&gt;</code> to draw in, or the next change of
+  <code>state</code> wipes what it drew. Here <code>chart.client.js</code>
+  stands in for the library.
+</p>
+<pre><code>const width = window.innerWidth;
+
+export const draw = (box) =&gt; box.append(`${width} pixels wide`);</code></pre>
+<p>And the component that uses it.</p>
+<pre><code>import { Button } from "degoog";
+
+export default function Chart(_props, { state }) {
+  const presses = state.presses ?? 0;
+  return (
+    &lt;&gt;
+      &lt;div static /&gt;
+      &lt;Button onClick={() =&gt; (state.presses = presses + 1)}&gt;Pressed {presses}&lt;/Button&gt;
+    &lt;/&gt;
+  );
+}
+
+export async function mount(_props, { el }) {
+  const { draw } = await import("./chart.client.js");
+  draw(el.querySelector("div"));
+}</code></pre>
+
 <h2 id="nojs">Without JavaScript</h2>
 <p>
   A button that fetches can't work there. Put a <code>&lt;noscript&gt;</code>
