@@ -62,7 +62,7 @@ function pageBanner(page, base) {
   if (page.newSystem) {
     return banner(
       "This is the new extension system",
-      `Plugins written the old way keep working. Their docs are under <a href="${base}deprecated/developer.html">Deprecated</a>.`
+      `Plugins written the old way still work, but not for long! We plan on removing the old system in March 2027. If you made one please <a href="${base}developer-moving.html">move it</a> before then or it will likely stop working. In the meantime, the old docs are under <a href="${base}deprecated/developer.html">Deprecated</a>.`
     );
   }
 
@@ -70,7 +70,7 @@ function pageBanner(page, base) {
 
   return banner(
     "This is the old extension system",
-    `It keeps working and there is no plan to remove it. New plugins use <a href="${base}developer.html">the new system</a>.`
+    `Everything here still works, but not for long! We plan on removing it in March 2027. If you made a plugin this way, please <a href="${base}developer-moving.html">move it to the new system</a> before then or it will likely stop working. Starting a new one? Go straight to <a href="${base}developer.html">the new docs</a>, it's a lot easier.`
   );
 }
 

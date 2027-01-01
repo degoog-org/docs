@@ -1,8 +1,9 @@
 <div class="doc-page-header">
   <h1><a href="developer.html">Degoog</a> Moving an old plugin</h1>
   <p class="doc-page-desc">
-    Your plugin keeps working as it is. Moving it gives you one folder with both
-    versions, so nobody loses anything.
+    Your plugin still works as it is, but not for long! We plan on removing the
+    old system in March 2027. Moving it now gives you one folder with both
+    versions, so nobody loses anything in the meantime.
   </p>
 </div>
 
@@ -187,24 +188,22 @@ export default extension({
 </table>
 <p>So a folder with both needs no <code>minDegoogVersion</code>.</p>
 
-<h2 id="later">In a few releases</h2>
+<h2 id="later">In March 2027</h2>
 <p>
-  When you stop caring about old degoog versions, move <code>index.js</code>,
-  <code>style.css</code> and <code>script.js</code> into
-  <code>deprecated/</code>.
+  Time to tidy up! Delete the <code>deprecated/</code> folder, along with the
+  <code>index.js</code>, <code>style.css</code> and <code>script.js</code> at
+  the top. You can do it all in one go, there's no need to move anything first.
 </p>
 <ul>
-  <li>degoog older than 1.4.0 stops running your plugin.</li>
   <li>
-    Older themes on 1.4.0 still get the old version, out of
-    <code>deprecated/</code>.
+    Your plugin then needs degoog 1.4.0, so add
+    <code>"minDegoogVersion": "1.4.0"</code>. <code>degoog-cli doctor</code>
+    will remind you.
   </li>
+  <li>Anyone on an older degoog has to update it to keep using your plugin.</li>
+  <li>People on an older theme get your new version.</li>
   <li>
-    <code>doctor</code> then asks for
-    <code>"minDegoogVersion": "1.4.0"</code>.
+    Don't import from <code>deprecated/</code> in your new code, so that
+    deleting it can't break anything.
   </li>
 </ul>
-<p>
-  Don't import from <code>deprecated/</code> in your new code. Then the new
-  version still works if you delete that folder one day.
-</p>
