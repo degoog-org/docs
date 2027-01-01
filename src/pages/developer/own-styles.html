@@ -22,8 +22,13 @@
     <code>.total</code> on the page alone, so you don't need a prefix.
   </li>
   <li>
-    It loads before the theme. When you and the theme style the same thing the
-    same way, the theme wins.
+    A class you made up, such as <code>.total</code>, is yours. No theme has a
+    rule for it, so what you write is what shows.
+  </li>
+  <li>
+    The theme loads after your file. If you restyle something it styles too,
+    such as every <code>a</code>, and you both use the same selector, you see
+    the theme's version.
   </li>
   <li>It applies on <code>/nojs</code> too.</li>
 </ul>
@@ -55,7 +60,7 @@
     </tr>
     <tr>
       <td><code>--success</code>, <code>--warning</code>, <code>--danger</code></td>
-      <td>States.</td>
+      <td>Good news, a warning and an error.</td>
     </tr>
   </tbody>
 </table>

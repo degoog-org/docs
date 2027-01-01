@@ -31,9 +31,8 @@ export default extension({
   command: {
     trigger: "dice",
     execute: (args, { settings }) =&gt; {
-      const count = Math.min(12, Math.max(1, settings.count ?? 4));
       const sides = Number(settings.sides);
-      const rolls = Array.from({ length: count }, () =&gt; _roll(sides));
+      const rolls = Array.from({ length: settings.count }, () =&gt; _roll(sides));
       const total = rolls.reduce((sum, roll) =&gt; sum + roll, 0);
       return (
         &lt;Card title="Your roll"&gt;
@@ -59,15 +58,25 @@ export default extension({
   Open Settings, then Plugins, and configure Dice. A saved change counts from
   the next search, without a restart.
 </p>
+<p>
+  Settings are locked with a password. Set
+  <code>DEGOOG_SETTINGS_PASSWORDS</code> to choose your own. Without it degoog
+  prints one in its log, and it's a new one every time it starts.
+</p>
 
 <h2 id="fields">A field</h2>
 <p>
   Every field needs a <code>key</code>, a <code>label</code> and a
   <code>type</code>. You can add <code>default</code>,
   <code>description</code> and <code>placeholder</code>. A
-  <code>select</code> takes <code>options</code>. <code>min</code>,
-  <code>max</code> and <code>step</code> shape a number input, and your code
-  should still check the number, as the example does.
+  <code>select</code> takes <code>options</code>, and a number takes
+  <code>min</code>, <code>max</code> and <code>step</code>.
+</p>
+<p>
+  Your code gets a number that keeps to <code>default</code>, <code>min</code>
+  and <code>max</code>. An empty field gives the default, and a number past
+  either end gives that end. A fraction such as 2.5 arrives as it is, so round
+  it if you need a whole one.
 </p>
 
 <h2 id="types">What you read back</h2>

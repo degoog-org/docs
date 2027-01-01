@@ -117,11 +117,22 @@ export default extension({
   </li>
 </ul>
 
+<p>
+  A <code>class</code> on a <code>Stat</code> goes on the box around all of it.
+  A colour set there reaches the value, while the label and the icon stay
+  quiet.
+</p>
+<p>
+  To see your extension in light and in dark, open Settings, then General, and
+  change Theme preference.
+</p>
+
 <h2 id="your-own">Your own pieces</h2>
 <p>
   <code>Die</code> above is a component of your own, a function that returns
-  JSX. It gets what you pass it, and the
-  <code>ctx</code> of the current request as a second argument.
+  JSX. It gets what you pass it. It also gets a second argument,
+  <code>ctx</code>, which is what degoog knows about the current search. The
+  next page reads your saved settings from it.
 </p>
 
 <h2 id="html">Plain HTML is fine</h2>
