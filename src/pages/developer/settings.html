@@ -183,4 +183,30 @@ export default extension({
   </li>
 </ul>
 
+<h2 id="share-with-engine">Share settings with an engine</h2>
+<p>
+  Got an engine that needs the same address or key as your plugin? Give your
+  extension an <code>id</code>, then export a <code>plugin</code> from the
+  engine with that <code>id</code> and the fields they share.
+</p>
+<pre><code>// plugins/my-service/index.jsx
+import { extension } from "degoog";
+
+export default extension({
+  id: "my-service",
+  name: "My service",
+  settingsSchema: [{ key: "url", label: "Service URL", type: "url" }],
+});
+
+// engines/my-service/index.js
+export const plugin = {
+  id: "my-service",
+  name: "My service",
+  settingsSchema: [{ key: "url", label: "Service URL", type: "url" }],
+};</code></pre>
+<p>
+  People fill it in once, on the plugin's card, and your engine gets it in
+  <code>configure</code>.
+</p>
+
 <p>Next, <a href="developer-own-styles.html">give the total some colour</a>.</p>
