@@ -396,8 +396,8 @@ summary) {
   font-family: inherit;
 }
 :where([data-ext]) .degoog-input:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  outline: 0.0625rem solid color-mix(in srgb, var(--text-primary) 35%, transparent);
+  outline-offset: -0.0625rem;
 }
 :where([data-ext]) .degoog-input:disabled {
   opacity: 0.6;
@@ -1107,18 +1107,6 @@ dialog.ext-modal::backdrop {
     top: 1rem;
     right: 1rem;
   }
-}
-
-.refused-login {
-  margin: 0;
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--text-primary);
-}
-:not(#not-found-page) > .refused-login {
-  position: sticky;
-  bottom: 0;
 }
 
 #results-layout:has(.command-result[data-wide]) #sidebar-col {

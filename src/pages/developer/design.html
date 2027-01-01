@@ -310,8 +310,9 @@
   background, then a <code>Table</code>.
 </p>
 <p>
-  Two things look like a border and are fine, the ring around what the
-  keyboard is on and the line under the open tab. The components draw both.
+  Three things look like a border and are fine: the ring around what the
+  keyboard is on, the thin line around the field you're typing in and the line
+  under the open tab. The components draw all of them.
 </p>
 <div class="doc-pair">
   <div class="doc-pair-do">
@@ -439,7 +440,8 @@
   <li>One <code>primary</code> button at most, for what most people came to do. The others stay the normal <code>Button</code>. <code>danger</code> is for what can't be undone.</li>
   <li>A button is <code>2rem</code> high, a field <code>2.25rem</code>, degoog's search field <code>2.75rem</code>.</li>
   <li>Pointed at, the background changes in 0.2 seconds. Nothing moves or grows.</li>
-  <li>Reached with the keyboard, there is a ring in <code>--primary</code>. If you make your own control, never take the outline away.</li>
+  <li>Reached with the keyboard, a button or a link has a ring in <code>--primary</code>. Clicking one never shows it. If you make your own control, use <code>:focus-visible</code> for the ring and don't take it away.</li>
+  <li>A field or a dropdown you're in has a thin line in the text colour at 35%, whether you clicked it or came with the keyboard.</li>
   <li>Disabled is the same look at 60%.</li>
 </ul>
 <iframe class="doc-example" src="examples/design-controls.html" title="A primary, a normal, a danger and a disabled button, and a field"></iframe>
