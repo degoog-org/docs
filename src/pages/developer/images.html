@@ -29,8 +29,41 @@ export default extension({
 </p>
 <p>
   <code>isClientExposed: false</code> tells the owner your extension never makes
-  a browser contact anybody else. The next part is how to keep that true.
+  a browser contact anybody else.
 </p>
+
+<h3 id="exposed">What the owner sees</h3>
+<p>
+  The card of an extension in Settings has a small network icon, which comes
+  from <code>isClientExposed</code>.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>You wrote</th>
+      <th>What it says</th>
+      <th>Icon</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>true</code></td>
+      <td>The visitor's browser contacts other sites itself.</td>
+      <td>Warning triangle</td>
+    </tr>
+    <tr>
+      <td><code>false</code></td>
+      <td>Everything goes through the server.</td>
+      <td>Tick</td>
+    </tr>
+    <tr>
+      <td>Nothing</td>
+      <td>You haven't said.</td>
+      <td>Info</td>
+    </tr>
+  </tbody>
+</table>
+<p>The next part is how to keep <code>false</code> true.</p>
 
 <h2 id="browser">When you sign it yourself</h2>
 <p>

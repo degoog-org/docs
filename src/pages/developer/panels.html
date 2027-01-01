@@ -139,6 +139,12 @@ export default extension({
   slow work in a component's <a href="developer-loading-more.html#mount"><code>mount</code></a>.
 </p>
 
+<p>
+  When a <code>home</code> slot has something to show, degoog keeps room for it
+  from the first paint, so the search box doesn't jump. A theme can see that in
+  <code>data-home-cards</code> on <code>&lt;html&gt;</code>.
+</p>
+
 <h2 id="mistakes">When it doesn't show</h2>
 <table>
   <thead>

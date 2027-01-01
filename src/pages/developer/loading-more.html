@@ -159,6 +159,72 @@ export async function mount(_props, { el }) {
   line instead of the component.
 </p>
 
+<h2 id="routes">What a route does</h2>
+<p>
+  A route is an address your extension answers. Give it a <code>method</code>,
+  which is <code>get</code>, <code>post</code>, <code>put</code>,
+  <code>delete</code> or <code>patch</code>, a <code>path</code> and a
+  <code>handler(request, ctx)</code>. <code>request</code> is a standard
+  <code>Request</code>, and <code>ctx.query</code> holds what came after the
+  <code>?</code>. Return a component for a piece of HTML, or a
+  <code>Response</code>, such as <code>Response.json(...)</code>.
+</p>
+<ul>
+  <li>
+    Get its address from <code>ctx.routeUrl(path)</code>, or call it with
+    <code>api(path)</code>. The path is matched as written, so pass values after
+    the <code>?</code>.
+  </li>
+  <li>
+    Anybody who can reach the instance can call it, so check what you're sent.
+  </li>
+  <li>
+    When the owner has rate limiting on, calls count against it, and your
+    extension has a count of its own. Set <code>rateLimit: false</code> on a
+    route that a page calls many times, such as one for pictures.
+  </li>
+  <li>While your extension is disabled, it answers 403.</li>
+</ul>
+
+<h2 id="signed-in">Only for people signed in</h2>
+<p>
+  degoog has no user accounts. It has the Settings login, and
+  <code>ctx.authenticated</code> is <code>true</code> for somebody who would be
+  let into Settings. <code>auth: true</code> on a route turns everybody else
+  away with a 401 before your handler runs.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Notes",
+  command: {
+    trigger: "notes",
+    execute: (_args, ctx) =&gt; &lt;p&gt;{ctx.authenticated ? "Your notes." : "Sign in to Settings to see them."}&lt;/p&gt;,
+  },
+  routes: [
+    { method: "post", path: "/save", auth: true, handler: () =&gt; Response.json({ saved: true }) },
+  ],
+});</code></pre>
+<ul>
+  <li>
+    Hiding a button is not enough. The route behind it needs
+    <code>auth: true</code>, or its own look at
+    <code>ctx.authenticated</code>.
+  </li>
+  <li>A login added by an extension counts.</li>
+  <li>
+    An owner can run without a password, with
+    <code>DEGOOG_DANGEROUSLY_NO_PASSWORD</code>. With no login extension either,
+    everybody counts as signed in, except on a public instance, where nobody
+    does.
+  </li>
+  <li>A request sent from another website never counts.</li>
+  <li>
+    If you cache something only signed in people may see, put that in the
+    cache's key.
+  </li>
+</ul>
+
 <h2 id="mistakes">When something is wrong</h2>
 <p>
   The page never shows an error. What fails in the browser is in the browser's
