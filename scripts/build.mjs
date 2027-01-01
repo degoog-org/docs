@@ -1,7 +1,16 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allPages, componentPages, deprecatedPages, developerPages, movedPages, userPages } from "../src/data/pages.mjs";
+import {
+  allPages,
+  componentGroupIcons,
+  componentPages,
+  deprecatedPages,
+  developerOutline,
+  developerPages,
+  movedPages,
+  userPages
+} from "../src/data/pages.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = root;
@@ -134,11 +143,44 @@ const componentsLink = { file: "components/index.html", navTitle: "Components", 
 
 const backLink = { file: "developer.html", navTitle: "Back to docs", icon: "fa-arrow-left" };
 
-const developerNav = developerPages.flatMap((page) =>
-  page.file === "developer-showing-things.html" ? [page, componentsLink] : [page]
-);
+const developerByFile = new Map([...developerPages, componentsLink].map((page) => [page.file, page]));
 
-const componentGroups = [...new Set(componentPages.map((page) => page.group))];
+const listed = new Set(developerOutline.flatMap((entry) => (typeof entry === "string" ? [entry] : entry.files)));
+
+const developerNav = [
+  ...developerOutline.map((entry) =>
+    typeof entry === "string"
+      ? developerByFile.get(entry)
+      : { ...entry, pages: entry.files.map((file) => developerByFile.get(file)) }
+  ),
+  ...developerPages.filter((page) => !listed.has(page.file))
+];
+
+const componentNav = [...new Set(componentPages.map((page) => page.group))].map((title) => {
+  const pages = componentPages.filter((page) => page.group === title);
+  return pages.length === 1 ? pages[0] : { title, icon: componentGroupIcons[title], pages };
+});
+
+function navGroup({ title, icon, pages }, current, base) {
+  const open = pages.includes(current);
+  const children = open
+    ? `<div class="doc-nav-children">${pages.map((page) => navItem(page, base)).join("\n")}</div>`
+    : "";
+  return `<div class="doc-nav-group${open ? " doc-nav-group-open" : ""}">
+            <a href="${base}${pages[0].file}" class="degoog-docs-nav-item doc-nav-parent" data-group="${escapeHtml(title)}">
+              <i class="fa-solid ${icon} fa-lg"></i>
+              <span class="degoog-docs-nav-item-name">${escapeHtml(title)}</span>
+              <i class="fa-solid ${open ? "fa-chevron-down" : "fa-chevron-right"} doc-nav-chevron"></i>
+            </a>
+            ${children}
+          </div>`;
+}
+
+function navEntries(entries, current, base) {
+  return entries
+    .map((entry) => (entry.pages ? navGroup(entry, current, base) : navItem(entry, base)))
+    .join("\n");
+}
 
 function navSection(title, pages, base) {
   return `<div class="doc-nav-section">
@@ -163,14 +205,17 @@ function modeSwitch(mode, base) {
           </div>`;
 }
 
-function sidebarNav(mode, base) {
+function sidebarNav(mode, base, current) {
   if (mode === "user") return navSection("User docs", userPages, base);
-  if (mode === "developer") return navSection("Developer docs", developerNav, base);
+  if (mode === "developer") {
+    return `<div class="doc-nav-section">
+            <div class="doc-nav-section-title">Developer docs</div>
+            ${navEntries(developerNav, current, base)}
+          </div>`;
+  }
   if (mode === "components") {
-    const sections = componentGroups.map((group) =>
-      navSection(group, componentPages.filter((page) => page.group === group), base)
-    );
-    return [navItem(backLink, base), ...sections].join("\n");
+    return `${navItem(backLink, base)}
+          <div class="doc-nav-section">${navEntries(componentNav, current, base)}</div>`;
   }
 
   return `${navItem(newDocsLink, base)}
@@ -225,7 +270,7 @@ async function renderPage(page, content) {
             </div>
           </div>
           <nav class="degoog-docs-nav" aria-label="Documentation">
-            ${sidebarNav(mode, base)}
+            ${sidebarNav(mode, base, page)}
           </nav>
           <div class="degoog-docs-sidebar-actions">
             <button id="doc-theme-toggle" type="button" class="degoog-docs-btn" aria-label="Toggle theme">

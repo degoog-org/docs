@@ -611,6 +611,19 @@ html[data-theme="light"] mark {
   text-transform: uppercase;
 }
 
+.degoog-docs-nav-item i.doc-nav-chevron {
+  margin-left: auto;
+  font-size: var(--degoog-docs-font-11);
+}
+
+.doc-nav-group-open > .doc-nav-parent .degoog-docs-nav-item-name {
+  font-weight: 600;
+}
+
+.doc-nav-children .degoog-docs-nav-item {
+  padding-left: calc(var(--degoog-docs-space-14) + var(--degoog-docs-space-28));
+}
+
 .doc-screenshot-image-wrapper {
   margin: var(--degoog-docs-space-20) 0;
 }
