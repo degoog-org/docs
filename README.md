@@ -21,6 +21,6 @@ When adding a page, add one entry to `src/data/pages.mjs`. The generated cross-d
 
 Never edit generated root pages by hand. Update `src/pages/`, `src/data/pages.mjs`, or `assets/`, then run `npm run build`.
 
-`src/pages/deprecated/` holds the docs for the old extension system. The build adds the warning at the top of those pages, so don't write one into a fragment.
+`src/pages/deprecated/` holds the docs for the old extension system. The build adds the warning at the top of those pages, so don't write one into a fragment. They have their own sidebar and search, and the way in from the new docs is the box at the top of `developer.html`.
 
 When a page moves, add its old file name to `movedPages` in `src/data/pages.mjs`. The build writes a redirect there, so bookmarks keep working.

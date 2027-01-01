@@ -134,8 +134,10 @@
     var page = layoutData();
     var results = [];
 
+    var inDeprecated = page.docMode === "deprecated";
+
     SEARCH_INDEX.forEach(function (entry) {
-      if (entry.file === page.docPage) return;
+      if (entry.file === page.docPage || entry.deprecated !== inDeprecated) return;
       var haystack = entry.title + " " + (entry.description || "") + " " + entry.text;
       var hits = countHits(haystack.toLowerCase(), qLower);
       if (!hits) return;

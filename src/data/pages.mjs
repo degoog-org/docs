@@ -156,6 +156,15 @@ export const developerPages = [
     description: "Create full UI themes, templates, assets, and theme settings."
   },
   {
+    file: "developer-nojs-themes.html",
+    title: "No-JS Themes - Degoog Docs",
+    navTitle: "No-JS themes",
+    icon: "fa-plug-circle-check",
+    source: "src/pages/developer/nojs-themes.html",
+    description: "Override templates on the script-free /nojs page from your theme.",
+    splitFrom: "developer-nojs.html"
+  },
+  {
     file: "developer-plugins-themes-store.html",
     title: "Store Repositories - Degoog Docs",
     navTitle: "Store",
@@ -225,18 +234,18 @@ export const deprecatedPages = [
   },
   {
     file: "deprecated/developer-nojs.html",
-    title: "No-JS Support (deprecated) - Degoog Docs",
-    navTitle: "No-JS support",
+    title: "No-JS for Old Plugins (deprecated) - Degoog Docs",
+    navTitle: "No-JS for old plugins",
     icon: "fa-plug-circle-check",
     source: "src/pages/deprecated/nojs.html",
-    description: "Opt slots, commands and theme templates into the script-free /nojs page, the old way.",
-    was: "developer-nojs.html",
-    note: "The theme overrides on this page still apply to every theme."
+    description: "Opt an old plugin's slot or command into the script-free /nojs page.",
+    was: "developer-nojs.html"
   }
 ];
 
 export const movedPages = {
   ...Object.fromEntries(deprecatedPages.map((page) => [page.was, page.file])),
+  "deprecated/index.html": "deprecated/developer.html",
   "aliases.html": "developer-aliases.html",
   "autocomplete.html": "developer-autocomplete.html",
   "developer-api.html": "api.html",
