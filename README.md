@@ -11,7 +11,7 @@ npm run build
 npm run serve
 ```
 
-The server defaults to `http://127.0.0.1:4173`. Set `PORT=4174 npm run serve` to use another port.
+The server defaults to `http://127.0.0.1:4173`. Set `PORT=4174 npm run serve` to use another port, and `HOST=0.0.0.0 npm run serve` to open it from another computer on your network.
 
 ## Editing pages
 

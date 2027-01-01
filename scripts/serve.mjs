@@ -8,7 +8,7 @@ import { siteUrl } from "../src/data/pages.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const port = Number(process.env.PORT || 4173);
-const localUrl = `http://127.0.0.1:${port}/`;
+const host = process.env.HOST || "127.0.0.1";
 const linked = [".html", ".md", ".txt"];
 const types = {
   ".css": "text/css; charset=utf-8",
@@ -24,6 +24,8 @@ const types = {
 };
 
 createServer(async (req, res) => {
+  const asked = /^[\w.-]+(:\d+)?$/.test(req.headers.host) ? req.headers.host : `127.0.0.1:${port}`;
+  const localUrl = `http://${asked}/`;
   const url = new URL(req.url || "/", localUrl);
   const requested = url.pathname.endsWith("/") ? `${url.pathname}index.html` : url.pathname;
   const file = normalize(join(root, requested));
@@ -45,6 +47,6 @@ createServer(async (req, res) => {
     return;
   }
   createReadStream(file).pipe(res);
-}).listen(port, "127.0.0.1", () => {
-  console.log(`Serving ${root} at http://127.0.0.1:${port}`);
+}).listen(port, host, () => {
+  console.log(`Serving ${root} at http://${host}:${port}`);
 });
