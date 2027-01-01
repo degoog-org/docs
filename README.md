@@ -13,6 +13,12 @@ npm run serve
 
 The server defaults to `http://127.0.0.1:4173`. Set `PORT=4174 npm run serve` to use another port, and `HOST=0.0.0.0 npm run serve` to open it from another computer on your network.
 
+## The next version's docs
+
+A push to `main` or `develop` publishes both branches in one Pages site, `main` at https://degoog-org.github.io/docs/ and `develop` at https://degoog-org.github.io/docs/develop/. The `develop` build runs with `DOCS_CHANNEL=develop`, which points its links at `/develop/`, marks every page as the next version and keeps search engines away.
+
+The `github-pages` environment has to allow `develop` to deploy, in the repo's Settings under Environments.
+
 ## Editing pages
 
 Add or edit HTML fragments under `src/pages/user/`, `src/pages/developer/` or `src/pages/deprecated/`. Keep page chrome, search, sidebar, scripts, and theme controls out of those fragments; the build script adds the shared shell.

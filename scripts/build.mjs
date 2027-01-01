@@ -13,6 +13,7 @@ import {
   userPages
 } from "../src/data/pages.mjs";
 import { fragmentToMarkdown, linker, pageToMarkdown, quoted } from "./markdown.mjs";
+import { markNextVersion } from "./next-version.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = root;
@@ -397,5 +398,7 @@ await writeFile(
   )}\n`,
   "utf8"
 );
+
+if (process.env.DOCS_CHANNEL === "develop") await markNextVersion(outDir, generatedOutputs);
 
 console.log(`Built ${allPages.length} pages into ${outDir}`);
