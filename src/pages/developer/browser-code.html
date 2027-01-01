@@ -16,10 +16,6 @@
 export default extension({
   name: "Bang bang",
   description: "A search that starts with !! gets a page of its own.",
-  command: {
-    trigger: "bangbang",
-    execute: () =&gt; &lt;p&gt;Start a search with &lt;code&gt;!!&lt;/code&gt;.&lt;/p&gt;,
-  },
   routes: [
     {
       method: "get",
@@ -43,12 +39,6 @@ export default extension({
   in your browser and search <code>!!cats</code>. Instead of results you get a
   page that says "You asked for !!cats". The browser doesn't refresh itself, so
   reload after each save.
-</p>
-<p>
-  Leave the <code>command</code> in. degoog sends <code>page.client.jsx</code>
-  for an extension that has a <code>command</code>, <code>slot</code>,
-  <code>tab</code> or <code>interceptor</code>. With only <code>routes</code>
-  the file is never sent, and the log doesn't say why.
 </p>
 
 <h2 id="what-you-get">What the function gets</h2>
@@ -74,6 +64,18 @@ export default extension({
         address, which changes with your folder's name and where degoog is
         hosted.
       </td>
+    </tr>
+    <tr>
+      <td><code>api(path, query)</code></td>
+      <td>Reads JSON from one of your routes.</td>
+    </tr>
+    <tr>
+      <td><code>post(path, body)</code></td>
+      <td>Sends JSON to one of your routes and gives you the answer.</td>
+    </tr>
+    <tr>
+      <td><code>file(name)</code></td>
+      <td>The address of a file of yours, such as a picture.</td>
     </tr>
     <tr>
       <td><code>t(key)</code></td>
@@ -134,8 +136,9 @@ export default ({ onSearch, t }) =&gt; {
 
 <h2 id="mistakes">When something is wrong</h2>
 <p>
-  The page never shows an error. A file degoog can't build goes in the log, the
-  next time somebody loads a page.
+  The page never shows an error. A file degoog can't build goes in the log: at
+  the save while degoog is watching, otherwise the next time somebody loads a
+  page.
 </p>
 <table>
   <thead>

@@ -195,6 +195,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-loading-more.html",
+    title: "Loading More - Degoog Docs",
+    navTitle: "Loading more",
+    icon: "fa-rotate",
+    source: "src/pages/developer/loading-more.html",
+    description: "A button that fetches from your own route, with a component that runs in the browser.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",

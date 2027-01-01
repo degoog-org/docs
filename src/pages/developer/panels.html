@@ -75,6 +75,10 @@ export default extension({
       <td><code>below-sidebar</code></td>
       <td>Bottom of the sidebar.</td>
     </tr>
+    <tr>
+      <td><code>home</code></td>
+      <td>The home page, under the search box.</td>
+    </tr>
   </tbody>
 </table>
 <p>
@@ -114,6 +118,26 @@ export default extension({
   },
 });</code></pre>
 
+<h2 id="home">On the home page</h2>
+<p>
+  Nothing has been searched there, so a <code>home</code> slot needs no
+  <code>trigger</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Hi",
+  slot: {
+    position: "home",
+    execute: () =&gt; &lt;p&gt;Nice to see you.&lt;/p&gt;,
+  },
+});</code></pre>
+<p>
+  The home page waits up to a second for <code>execute</code> and then goes
+  without it, with <code>hi-slot is not on the home page</code> in the log. Put
+  slow work in a component's <a href="developer-loading-more.html#mount"><code>mount</code></a>.
+</p>
+
 <h2 id="mistakes">When it doesn't show</h2>
 <table>
   <thead>
@@ -124,10 +148,17 @@ export default extension({
   </thead>
   <tbody>
     <tr>
-      <td><code>trigger</code> or <code>execute</code> throws</td>
+      <td><code>execute</code> throws</td>
       <td>
-        Nothing, until you run degoog with <code>LOG_LEVEL=debug</code>. Then
-        <code>coin-slot skipped</code>, with the error under it.
+        <code>coin: the slot failed with a ReferenceError at index.jsx:8, so there
+        is no panel.</code> Run degoog with <code>LOG_LEVEL=debug</code> for the
+        error itself.
+      </td>
+    </tr>
+    <tr>
+      <td><code>trigger</code> throws</td>
+      <td>
+        The same line, starting <code>coin: the slot's trigger failed</code>.
       </td>
     </tr>
     <tr>
