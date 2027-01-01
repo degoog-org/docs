@@ -1,0 +1,234 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> ctx</h1>
+  <p class="doc-page-desc">
+    Everything your code is given. What's in it depends on where that code runs.
+  </p>
+</div>
+
+<h2 id="everywhere">Everywhere on the server</h2>
+<p>
+  <code>command</code>, <code>slot</code>, <code>tab</code>,
+  <code>interceptor</code>, <code>routes</code> and <code>init</code> all get
+  these. A component written in <code>index.jsx</code> gets the
+  <code>ctx</code> of whatever draws it, as its second argument.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>What it gives you</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>settings</code></td>
+      <td>
+        What the owner filled in. A toggle is <code>true</code> or
+        <code>false</code>, a number is a number.
+      </td>
+    </tr>
+    <tr>
+      <td><code>t(key, vars)</code></td>
+      <td>A line from <code>locales/</code>, in the visitor's language.</td>
+    </tr>
+    <tr>
+      <td><code>ago(date)</code></td>
+      <td>
+        "5m ago" in the visitor's language, and the date itself after a week. It
+        takes a date, a number or a text, and gives an empty string for one it
+        can't read.
+      </td>
+    </tr>
+    <tr>
+      <td><code>fetch(url, options)</code></td>
+      <td>
+        A request from the server, through the owner's proxy.
+        <code>{ proxy: false }</code> goes straight there, for a server on their
+        own network.
+      </td>
+    </tr>
+    <tr>
+      <td><code>file(name)</code></td>
+      <td>The address of a file in your folder.</td>
+    </tr>
+    <tr>
+      <td><code>readFile(name)</code></td>
+      <td>The text of a file in your folder. You await it.</td>
+    </tr>
+    <tr>
+      <td><code>routeUrl(path)</code></td>
+      <td>The address of one of your routes.</td>
+    </tr>
+    <tr>
+      <td><code>apiBase</code></td>
+      <td>What every one of those addresses starts with.</td>
+    </tr>
+    <tr>
+      <td><code>signProxyUrl(url)</code></td>
+      <td>
+        A picture's address through degoog. See
+        <a href="developer-images.html">when you need it</a>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>signFaviconUrl(url)</code></td>
+      <td>The icon of the site a page is on, or an empty string.</td>
+    </tr>
+    <tr>
+      <td><code>useCache(name, ms)</code></td>
+      <td>
+        A cache that forgets after <code>ms</code> milliseconds, with
+        <code>get</code>, <code>set</code>, <code>delete</code> and
+        <code>clear</code>. You await all four.
+      </td>
+    </tr>
+    <tr>
+      <td><code>searchTypes()</code></td>
+      <td>
+        The kinds of search this instance has, such as <code>web</code> and
+        <code>images</code>. You await it.
+      </td>
+    </tr>
+    <tr>
+      <td><code>proxies</code></td>
+      <td>How the owner's outgoing proxies are doing.</td>
+    </tr>
+    <tr>
+      <td><code>id</code>, <code>pluginId</code></td>
+      <td>Your folder's name.</td>
+    </tr>
+    <tr>
+      <td><code>dir</code></td>
+      <td>Where your folder is on the server.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="visitor">About the visitor and the search</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>What it gives you</th>
+      <th>Who gets it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>locale</code></td>
+      <td>The visitor's language, such as <code>fr-FR</code>.</td>
+      <td>command, slot, tab, route</td>
+    </tr>
+    <tr>
+      <td><code>authenticated</code></td>
+      <td><code>true</code> for somebody who may open Settings.</td>
+      <td>command, slot, tab, route</td>
+    </tr>
+    <tr>
+      <td><code>clientIp</code></td>
+      <td>The visitor's IP. Don't log it or send it anywhere.</td>
+      <td>command, slot, tab, route</td>
+    </tr>
+    <tr>
+      <td><code>nojs</code></td>
+      <td><code>true</code> on <code>/nojs</code>.</td>
+      <td>command, slot</td>
+    </tr>
+    <tr>
+      <td><code>page</code></td>
+      <td>The page being asked for, from 1.</td>
+      <td>command, tab</td>
+    </tr>
+    <tr>
+      <td><code>searchType</code></td>
+      <td>The tab the search is on.</td>
+      <td>command</td>
+    </tr>
+    <tr>
+      <td><code>engines</code>, <code>bangs</code></td>
+      <td>
+        Engine ids, each <code>true</code> or <code>false</code>: what the
+        search uses, and what engine shortcuts may use.
+      </td>
+      <td>command</td>
+    </tr>
+    <tr>
+      <td><code>results</code></td>
+      <td>
+        The results, for a slot with
+        <a href="developer-panels.html#when"><code>waitForResults</code></a>.
+      </td>
+      <td>slot</td>
+    </tr>
+    <tr>
+      <td><code>query</code></td>
+      <td>What came after the <code>?</code> in the route's address.</td>
+      <td>route</td>
+    </tr>
+    <tr>
+      <td><code>lang</code></td>
+      <td>The language picked for the search.</td>
+      <td>interceptor</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="browser">In the browser</h2>
+<p>
+  <code>page.client.jsx</code> and your components get a smaller one. It has no
+  settings and nothing about the visitor.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>What it gives you</th>
+      <th>Who gets it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>api(path, query)</code>, <code>post(path, body)</code></td>
+      <td>Your own routes. You await the answer.</td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>t</code>, <code>ago</code>, <code>file</code>, <code>routeUrl</code></td>
+      <td>
+        As on the server. Here <code>t</code> wants the key written the way your
+        language file has it.
+      </td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>onSearch(listener)</code></td>
+      <td>
+        Runs when a search starts. See
+        <a href="developer-browser-code.html">code in the browser</a>.
+      </td>
+      <td>both</td>
+    </tr>
+    <tr>
+      <td><code>state</code></td>
+      <td>
+        What a component remembers. Give it a new value and the component is
+        drawn again.
+      </td>
+      <td>components</td>
+    </tr>
+    <tr>
+      <td><code>el</code>, <code>signal</code></td>
+      <td>
+        The element around the component, and a signal that aborts when it is
+        gone.
+      </td>
+      <td>components</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  The server draws a component once before the browser does. There it has
+  <code>t</code>, <code>ago</code>, <code>file</code>, <code>routeUrl</code> and
+  an empty <code>state</code>. <code>api</code>, <code>post</code> and
+  <code>onSearch</code> throw, so call them in <code>mount</code> or in a click.
+</p>

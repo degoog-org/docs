@@ -61,7 +61,15 @@ export default extension({
     <tr>
       <td><code>Card</code></td>
       <td>A panel around your content.</td>
-      <td><code>title</code></td>
+      <td><code>title</code>, <code>image</code>, <code>href</code></td>
+    </tr>
+    <tr>
+      <td><code>Result</code></td>
+      <td>One search result, looking like degoog's own.</td>
+      <td>
+        <code>title</code> and <code>url</code>, then <code>snippet</code>,
+        <code>image</code>, <code>favicon</code>, <code>address</code>
+      </td>
     </tr>
     <tr>
       <td><code>Grid</code></td>
@@ -110,7 +118,7 @@ export default extension({
     </tr>
   </tbody>
 </table>
-<p>All of them except <code>Icon</code> also take a <code>class</code>.</p>
+<p>All of them except <code>Icon</code> and <code>Result</code> also take a <code>class</code>.</p>
 <ul>
   <li>
     An icon name like <code>droplet</code> means the solid icon. For another
@@ -138,11 +146,37 @@ export default extension({
   change Theme preference.
 </p>
 
+<h2 id="links">Pictures and links</h2>
+<p>Import <code>Card</code> and <code>Result</code>, then return them.</p>
+<pre><code>execute: (_args, ctx) =&gt; (
+  &lt;&gt;
+    &lt;Card title="The cat" href="https://example.com/cat" image="https://example.com/cat.jpg"&gt;
+      &lt;small&gt;{ctx.ago("2020-03-05")}&lt;/small&gt;
+    &lt;/Card&gt;
+    &lt;Result title="The same cat" url="https://example.com/cat" snippet="It sits." /&gt;
+  &lt;/&gt;
+),</code></pre>
+<ul>
+  <li>
+    <code>href</code> makes the whole <code>Card</code> the link. It needs a
+    <code>title</code>.
+  </li>
+  <li>
+    With <code>image</code>, the picture's box stays when the picture is missing
+    or broken, so cards in a row line up. Leave <code>image</code> out for no
+    box.
+  </li>
+  <li>
+    In server code, write the picture's own address and
+    <a href="developer-images.html">degoog fetches it</a>.
+  </li>
+</ul>
+
 <h2 id="your-own">Your own pieces</h2>
 <p>
   <code>Die</code> above is a component of your own, a function that returns
   JSX. It gets what you pass it. It also gets a second argument,
-  <code>ctx</code>, which is what degoog knows about the current search. The
+  <a href="developer-ctx.html"><code>ctx</code></a>, which is what degoog knows about the current search. The
   next page reads your saved settings from it.
 </p>
 

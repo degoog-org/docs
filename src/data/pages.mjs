@@ -249,6 +249,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-ctx.html",
+    title: "ctx - Degoog Docs",
+    navTitle: "ctx",
+    icon: "fa-list-check",
+    source: "src/pages/developer/ctx.html",
+    description: "Everything your code is given, in one place.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",
