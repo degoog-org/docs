@@ -375,6 +375,44 @@ export default extension({
   and never for what a visitor typed or another server sent.
 </p>
 
+<h2 id="addresses">Addresses degoog leaves out</h2>
+<p>
+  Write <code>&lt;a href={item.url}&gt;</code> with an address from a feed or an
+  API. If it would run code or open a file, the <code>href</code> is left out
+  and the rest stays.
+</p>
+<ul>
+  <li>
+    Left out: <code>javascript:</code>, <code>vbscript:</code>,
+    <code>file:</code>, <code>about:</code>, <code>view-source:</code>,
+    <code>filesystem:</code>, <code>data:</code> and <code>blob:</code>. A link
+    with <code>download</code> keeps the last two.
+  </li>
+  <li>Links to apps, such as <code>obsidian://</code>, stay.</li>
+  <li>
+    A form's <code>action</code> and <code>formaction</code> are checked the
+    same way. So is the address of an <code>iframe</code>, <code>embed</code>
+    or <code>object</code>, where <code>data:</code> and <code>blob:</code> are
+    fine.
+  </li>
+  <li>
+    The <code>href</code> of <code>Card</code>, <code>Result</code> and
+    <code>Tabs</code> is stricter. It takes <code>http:</code>,
+    <code>https:</code>, <code>ftp:</code>, <code>magnet:</code>,
+    <code>mailto:</code>, <code>tel:</code> and addresses on your degoog.
+    Anything else leaves the link empty.
+  </li>
+  <li>
+    The log, or the browser's console for a <code>.client</code> component, says
+    <code>the href of a &lt;a&gt; is left out, because it runs code or opens a
+    file</code>.
+  </li>
+  <li>
+    <code>raw()</code> is not checked, and neither is an address your
+    <code>page.client.jsx</code> sets on an element itself.
+  </li>
+</ul>
+
 <h2 id="heading">Change the heading</h2>
 <p>
   The line above your card is the extension's name. Return an object to put

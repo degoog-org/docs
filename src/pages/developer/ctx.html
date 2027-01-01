@@ -45,7 +45,9 @@
       <td>
         A request from the server, through the owner's proxy.
         <code>{ proxy: false }</code> goes straight there, for a server on their
-        own network.
+        own network. <code>{ transport: "name" }</code> sends it through that
+        <a href="developer-transports.html">transport</a>, and throws if it isn't
+        installed. See <a href="#failed">when a request fails</a>.
       </td>
     </tr>
     <tr>
@@ -80,7 +82,9 @@
       <td>
         A cache that forgets after <code>ms</code> milliseconds, with
         <code>get</code>, <code>set</code>, <code>delete</code> and
-        <code>clear</code>. You await all four.
+        <code>clear</code>. You await all four. The name is yours alone, unless
+        you pass <code>{ shared: true }</code> as a third argument, to read what
+        a transport or another extension leaves there.
       </td>
     </tr>
     <tr>
@@ -104,6 +108,42 @@
     </tr>
   </tbody>
 </table>
+
+<h2 id="failed">When a request fails</h2>
+<p>
+  <code>err.message</code> is always safe to show and to log, such as
+  <code>The request failed (ECONNREFUSED)</code>. <code>err.reason</code> says
+  what went wrong in the words of whatever sent the request.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Ping",
+  settingsSchema: [{ key: "server", label: "Server", type: "url" }],
+  command: {
+    trigger: "ping",
+    execute: async (_args, ctx) =&gt; {
+      try {
+        await ctx.fetch(ctx.settings.server, { proxy: false });
+        return &lt;p&gt;It answers.&lt;/p&gt;;
+      } catch (err) {
+        console.warn(`[ping] ${err.message}`);
+        return &lt;p&gt;{(ctx.authenticated &amp;&amp; err.reason) || err.message}&lt;/p&gt;;
+      }
+    },
+  },
+});</code></pre>
+<ul>
+  <li>
+    <code>err.reason</code> can hold a key, or what somebody typed. Show it only
+    to somebody signed in, and never log it.
+  </li>
+  <li>Addresses in it read <code>&lt;address&gt;</code>.</li>
+  <li>
+    A server that answers 404 or 500 is not a failure here. Check
+    <code>response.ok</code>.
+  </li>
+</ul>
 
 <h2 id="visitor">About the visitor and the search</h2>
 <table>
