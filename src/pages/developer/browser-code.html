@@ -1,0 +1,181 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Code in the browser</h1>
+  <p class="doc-page-desc">
+    Everything in <code>index.jsx</code> runs on the server. What has to happen
+    in the visitor's browser goes in <code>page.client.jsx</code>.
+  </p>
+</div>
+
+<h2 id="example">Five lines</h2>
+<p>
+  Make a folder called <code>bangbang</code> in your plugins folder. Its
+  <code>index.jsx</code> has a route that shows what it was asked for.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Bang bang",
+  description: "A search that starts with !! gets a page of its own.",
+  command: {
+    trigger: "bangbang",
+    execute: () =&gt; &lt;p&gt;Start a search with &lt;code&gt;!!&lt;/code&gt;.&lt;/p&gt;,
+  },
+  routes: [
+    {
+      method: "get",
+      path: "/go",
+      handler: (_request, { query }) =&gt; &lt;h1&gt;You asked for {query.q}&lt;/h1&gt;,
+    },
+  ],
+});</code></pre>
+<p>
+  Next to it, <code>page.client.jsx</code> sends every search that starts with
+  <code>!!</code> to that route.
+</p>
+<pre><code>export default ({ onSearch, routeUrl }) =&gt; {
+  onSearch(({ query, redirect }) =&gt; {
+    if (query.startsWith("!!")) redirect(routeUrl(`go?q=${encodeURIComponent(query)}`));
+  });
+};</code></pre>
+<p>
+  Run degoog with <code>DEGOOG_WATCH=true</code>, as for
+  <a href="developer-first-extension.html">your first extension</a>. Reload it
+  in your browser and search <code>!!cats</code>. Instead of results you get a
+  page that says "You asked for !!cats". The browser doesn't refresh itself, so
+  reload after each save.
+</p>
+<p>
+  Leave the <code>command</code> in. degoog sends <code>page.client.jsx</code>
+  for an extension that has a <code>command</code>, <code>slot</code>,
+  <code>tab</code> or <code>interceptor</code>. With only <code>routes</code>
+  the file is never sent, and the log doesn't say why.
+</p>
+
+<h2 id="what-you-get">What the function gets</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>onSearch(listener)</code></td>
+      <td>
+        Calls <code>listener</code> just before degoog runs a search, with
+        <code>query</code>, <code>type</code> and <code>redirect</code>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>routeUrl(path)</code></td>
+      <td>
+        The address of one of your routes. Use it instead of typing the
+        address, which changes with your folder's name and where degoog is
+        hosted.
+      </td>
+    </tr>
+    <tr>
+      <td><code>t(key)</code></td>
+      <td>A line from your <code>locales/</code> folder, in the visitor's language.</td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li>
+    <code>query</code> is what the visitor typed. Keep it out of
+    <code>console.log</code>, here and on the server.
+  </li>
+  <li><code>type</code> is the kind of search, such as <code>web</code>.</li>
+  <li>
+    <code>redirect(url)</code> sends the visitor there and degoog drops the
+    search. It takes <code>http</code> and <code>https</code> addresses, your
+    own routes included.
+  </li>
+  <li>
+    A results page opened from a link or a bookmark counts as a search too.
+    There the redirect takes the page's place in history, so Back doesn't
+    bounce the visitor into it again.
+  </li>
+  <li>
+    If another extension has already redirected the search, yours isn't called.
+  </li>
+</ul>
+
+<h2 id="more-files">Words and a second file</h2>
+<p>
+  This one tilts the page when somebody searches <code>tilt</code>. Swap it in
+  for the <code>page.client.jsx</code> above.
+</p>
+<pre><code>import { asksForTilt } from "./words.client.js";
+
+export default ({ onSearch, t }) =&gt; {
+  const note = document.createElement("p");
+  onSearch(({ query }) =&gt; {
+    const tilted = asksForTilt(query);
+    document.body.style.rotate = tilted ? "3deg" : "";
+    note.textContent = t("tilted");
+    if (tilted) document.body.prepend(note);
+    else note.remove();
+  });
+};</code></pre>
+<p><code>words.client.js</code> sits next to it.</p>
+<pre><code>export const asksForTilt = (query) =&gt; query === "tilt";</code></pre>
+<p>And <code>locales/en.json</code> holds the line.</p>
+<pre><code>{
+  "tilted": "Hold on to something."
+}</code></pre>
+<p>
+  Your browser code can only import <code>.client</code> files, ending in
+  <code>.js</code>, <code>.jsx</code>, <code>.ts</code> or <code>.tsx</code>.
+  Everything else in your folder stays on the server. Never put a key in a
+  <code>.client</code> file, because every visitor can read it.
+</p>
+
+<h2 id="mistakes">When something is wrong</h2>
+<p>
+  The page never shows an error. A file degoog can't build goes in the log, the
+  next time somebody loads a page.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>What happened</th>
+      <th>What you see</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A typo in a file that worked before</td>
+      <td>
+        The page keeps running the old version. The log says
+        <code>has a mistake in it, so the last working version stays</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>A typo that is there when degoog starts</td>
+      <td>
+        Your code doesn't run. The log says <code>is left out</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>An import of a file without <code>.client</code></td>
+      <td>
+        Like a typo, and the log names the file:
+        <code>./words.js stays on the server</code>.
+      </td>
+    </tr>
+    <tr>
+      <td>A misspelt method, or anything else that fails while running</td>
+      <td>
+        Your code stops at that line and the rest of the page carries on. The
+        server log has nothing. Look in the browser's console.
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>A typo looks like this in the log, with the mark where degoog got lost.</p>
+<pre><code>WARN [extensions] .../plugins/bangbang/page.client.jsx has a mistake in it, so the last working version stays
+10 |     else note.remove(;
+                          ^
+error: Unexpected ;</code></pre>

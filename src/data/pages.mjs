@@ -168,6 +168,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-browser-code.html",
+    title: "Code in the Browser - Degoog Docs",
+    navTitle: "Code in the browser",
+    icon: "fa-window-maximize",
+    source: "src/pages/developer/browser-code.html",
+    description: "Run code in the visitor's browser with page.client.jsx.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",
