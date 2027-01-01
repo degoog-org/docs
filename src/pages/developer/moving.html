@@ -1,0 +1,162 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Moving an old plugin</h1>
+  <p class="doc-page-desc">
+    Your plugin keeps working as it is. Moving it gives you one folder with both
+    versions, so nobody loses anything.
+  </p>
+</div>
+
+<h2 id="before">Before you start</h2>
+<p>
+  Write down what the plugin answers today. Each command, the second page, its
+  options and routes, in two languages, and what it says when its server is down
+  or a key is wrong. You compare against this twice.
+</p>
+
+<h2 id="migrate">Move the old code</h2>
+<p>
+  In your store's root, with <code>degoog-cli</code> 0.12.0 or newer. Here the
+  plugin is called <code>shout</code>.
+</p>
+<pre><code>degoog-cli migrate plugins/shout</code></pre>
+<ul>
+  <li>
+    <code>index.js</code> becomes <code>deprecated/index.ts</code>, and files
+    only it imports go with it.
+  </li>
+  <li>
+    A new <code>index.js</code> of one line points at it, so older degoog
+    versions still find your plugin.
+  </li>
+  <li>
+    <code>index.js</code>, <code>style.css</code> and <code>script.js</code> get
+    a comment that says they are deprecated.
+  </li>
+  <li>
+    It doesn't write <code>index.jsx</code>, and it leaves
+    <code>locales/</code> and <code>package.json</code> alone.
+  </li>
+  <li>
+    When it can't move a plugin without changing what it does, it says why and
+    leaves it as it was.
+  </li>
+</ul>
+<p>
+  <code>degoog-cli migrate .</code> does every plugin in the store. Ask your
+  plugin again now, it should answer exactly what you wrote down.
+</p>
+
+<h2 id="write">Write the new one</h2>
+<p>Say this is what was in <code>index.js</code>.</p>
+<pre><code>const _escape = (text) =&gt;
+  text.replace(/[&amp;&lt;&gt;"]/g, (c) =&gt; ({ "&amp;": "&amp;amp;", "&lt;": "&amp;lt;", "&gt;": "&amp;gt;", '"': "&amp;quot;" })[c]);
+
+export default {
+  name: "Shout",
+  description: "Shouts it back.",
+  trigger: "shout",
+  async execute(args) {
+    return {
+      title: "Shout",
+      html: `&lt;div class="command-result"&gt;&lt;p class="loud"&gt;{{ t:shout-command.said }} ${_escape(args.toUpperCase())}&lt;/p&gt;&lt;/div&gt;`,
+    };
+  },
+};</code></pre>
+<p>
+  Its <code>locales/en.json</code> has
+  <code>{ "shout-command": { "said": "You said:" } }</code>. The new
+  <code>index.jsx</code> goes next to the old files.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Shout",
+  description: "Shouts it back.",
+  command: {
+    trigger: "shout",
+    execute: (args, ctx) =&gt; (
+      &lt;p class="loud"&gt;
+        {ctx.t("said")} {args.toUpperCase()}
+      &lt;/p&gt;
+    ),
+  },
+});</code></pre>
+<ul>
+  <li>
+    JSX escapes for you, so your escaping helper goes. So does the
+    <code>command-result</code> wrapper, degoog adds it.
+  </li>
+  <li>
+    <code>{{ t:shout-command.said }}</code> becomes <code>ctx.t("said")</code>.
+    Leave the language files as they are, the old version reads them too.
+  </li>
+  <li>A title that is only your plugin's name can go.</li>
+  <li>
+    Whatever <code>init</code> kept for later, such as <code>fetch</code> or
+    <code>signProxyUrl</code>, take from <code>ctx</code> where you use it.
+  </li>
+  <li>
+    Routes go into <code>routes</code> in <code>extension</code>, with
+    <code>(request, ctx)</code> handlers. Build their addresses with
+    <code>ctx.routeUrl</code>, the old address still runs the old code.
+  </li>
+  <li>
+    Styles go into <code>index.css</code>. Components space and weigh text their
+    own way, so compare the two side by side.
+  </li>
+  <li>
+    <code>script.js</code> becomes <code>page.client.jsx</code> or a component.
+  </li>
+  <li>
+    Keep your trigger and your setting keys, and owners keep their settings.
+  </li>
+</ul>
+<p>
+  Then raise <code>version</code> in <code>package.json</code>, run
+  <a href="developer-publishing.html#doctor"><code>degoog-cli doctor</code></a>
+  and compare with what you wrote down.
+</p>
+
+<h2 id="who">Who gets which version</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Who is looking</th>
+      <th>Which one runs for them</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>degoog older than 1.4.0</td>
+      <td>The old one.</td>
+    </tr>
+    <tr>
+      <td>1.4.0, on a theme without <code>toolkit</code> in its
+        <code>theme.json</code></td>
+      <td>The old one.</td>
+    </tr>
+    <tr>
+      <td>1.4.0, on the built in look, or a theme with <code>toolkit</code></td>
+      <td>The new one.</td>
+    </tr>
+  </tbody>
+</table>
+<p>So a folder with both needs no <code>minDegoogVersion</code>.</p>
+
+<h2 id="later">In a few releases</h2>
+<p>
+  When you stop caring about old degoog versions, move <code>index.js</code>,
+  <code>style.css</code> and <code>script.js</code> into
+  <code>deprecated/</code>.
+</p>
+<ul>
+  <li>degoog older than 1.4.0 stops running your plugin.</li>
+  <li>
+    Older themes on 1.4.0 still get the old version, out of
+    <code>deprecated/</code>.
+  </li>
+  <li>
+    <code>doctor</code> then asks for
+    <code>"minDegoogVersion": "1.4.0"</code>.
+  </li>
+</ul>

@@ -231,6 +231,24 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-publishing.html",
+    title: "Check and Publish - Degoog Docs",
+    navTitle: "Check and publish",
+    icon: "fa-box-open",
+    source: "src/pages/developer/publishing.html",
+    description: "Check a plugin with degoog-cli and put it in a store.",
+    newSystem: true
+  },
+  {
+    file: "developer-moving.html",
+    title: "Moving an Old Plugin - Degoog Docs",
+    navTitle: "Moving an old plugin",
+    icon: "fa-truck-moving",
+    source: "src/pages/developer/moving.html",
+    description: "Give an old plugin a new version without losing anybody.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",

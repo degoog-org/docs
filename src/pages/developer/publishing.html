@@ -1,0 +1,90 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Check and publish</h1>
+  <p class="doc-page-desc">
+    Let <code>degoog-cli</code> check your plugin, then put it in a Git
+    repository that people can add to their Store.
+  </p>
+</div>
+
+<h2 id="store">Make a store</h2>
+<p>
+  A store is a Git repository with a <code>package.json</code> at its root. In
+  an empty folder, <code>degoog-cli</code> 0.12.0 or newer makes one with a
+  plugin in it.
+</p>
+<pre><code>degoog-cli create hello</code></pre>
+<p>That gives you these files, with the plugin already listed in the store.</p>
+<pre><code>package.json
+plugins/
+  hello/
+    index.jsx
+    locales/
+      en.json</code></pre>
+
+<h2 id="doctor">Check it</h2>
+<p>Run this in the same folder, and again before every push.</p>
+<pre><code>degoog-cli doctor .</code></pre>
+<p>
+  It asks whether it may fix things, and <code>--fix</code> says yes up front.
+  Among other things it tells you about
+</p>
+<ul>
+  <li>a plugin that doesn't say the oldest degoog it runs on,</li>
+  <li>
+    a <code>.js</code> file that your <code>index.jsx</code> imports while an
+    old version sits next to it, because anybody can download it then. Call it
+    <code>.ts</code>,
+  </li>
+  <li>an empty <code>author</code>,</li>
+  <li>
+    an image over 250 KB, since everybody who adds your store downloads it.
+  </li>
+</ul>
+<p>
+  To check one plugin alone, run <code>degoog-cli doctor plugins/hello</code>.
+  Outside a store, keep it inside a folder called <code>plugins</code>, or
+  doctor can't tell what it is. It asks for an <code>author.json</code> there
+  too.
+</p>
+
+<h2 id="entry">The store entry</h2>
+<p>Every plugin has one in <code>package.json</code>.</p>
+<pre><code>{
+  "path": "plugins/hello",
+  "name": "hello",
+  "description": "Say hello with !hello.",
+  "version": "1.0.0",
+  "type": "command",
+  "minDegoogVersion": "1.4.0"
+}</code></pre>
+<ul>
+  <li>
+    <code>name</code> and <code>description</code> are what the Store card shows.
+  </li>
+  <li>
+    Raise <code>version</code> whenever you change something. That is how degoog
+    knows there is an update.
+  </li>
+  <li>
+    <code>type</code> is <code>command</code>, <code>slot</code>,
+    <code>interceptor</code> or <code>search-result-tab</code>. If your plugin
+    is more than one, pick the main one.
+  </li>
+</ul>
+
+<h2 id="version">The oldest degoog</h2>
+<p>
+  A plugin with an <code>index.jsx</code> and no old <code>index.js</code> needs
+  degoog 1.4.0, so say <code>"minDegoogVersion": "1.4.0"</code>. An older degoog
+  shows a warning on the Store card and still lets people install it, but the
+  plugin doesn't load there.
+</p>
+
+<h2 id="publish">Publish it</h2>
+<p>
+  Push the repository to GitHub or any other Git host. People go to
+  <strong>Settings</strong>, then <strong>Store</strong>, then
+  <strong>Add</strong>, and paste its clone URL. Screenshots,
+  <code>author.json</code> and the other kinds of extension are under
+  <a href="developer-plugins-themes-store.html">Store repositories</a>.
+</p>
