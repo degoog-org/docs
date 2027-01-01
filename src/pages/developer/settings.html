@@ -183,6 +183,38 @@ export default extension({
   </li>
 </ul>
 
+<h2 id="configured">Say when it isn't set up</h2>
+<p>
+  <code>isConfigured</code> goes inside <code>command</code>. While it answers
+  <code>false</code>, degoog leaves the command out of its command list.
+</p>
+<pre><code>import { extension } from "degoog";
+
+let ready = false;
+
+export default extension({
+  name: "Library",
+  settingsSchema: [{ key: "server", label: "Server", type: "url" }],
+  configure: (settings) =&gt; {
+    ready = Boolean(settings.server);
+  },
+  command: {
+    trigger: "library",
+    isConfigured: async () =&gt; ready,
+    execute: (_args, { settings }) =&gt; &lt;p&gt;{settings.server || "Add your server in Settings."}&lt;/p&gt;,
+  },
+});</code></pre>
+<ul>
+  <li>
+    It's given nothing, no <code>ctx</code>. Remember what it needs in
+    <code>configure</code>, which gets the saved settings as text.
+  </li>
+  <li>
+    The command still runs when somebody types it, so <code>execute</code> has
+    to cope without the setting.
+  </li>
+</ul>
+
 <h2 id="share-with-engine">Share settings with an engine</h2>
 <p>
   Got an engine that needs the same address or key as your plugin? Give your

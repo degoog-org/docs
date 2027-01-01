@@ -447,4 +447,25 @@ export default extension({
 </p>
 <pre><code>return { html: &lt;Card&gt;Page {ctx.page}&lt;/Card&gt;, totalPages: 3 };</code></pre>
 
+<h2 id="results">Answer with search results</h2>
+<p>
+  A command can return <code>results</code> in place of <code>html</code>, and
+  degoog draws them like search results.
+</p>
+<pre><code>return {
+  title: "Monsters",
+  results: [{ title: "Owlbear", url: "https://example.com/owlbear", snippet: "Large monstrosity." }],
+};</code></pre>
+<ul>
+  <li>
+    Each one needs a <code>title</code> and an <code>http</code> or
+    <code>https</code> <code>url</code>. degoog drops the ones without.
+  </li>
+  <li>
+    <code>snippet</code>, <code>source</code> and <code>thumbnail</code> are
+    optional.
+  </li>
+  <li><code>totalPages</code> works with them too.</li>
+</ul>
+
 <p>Next, <a href="developer-settings.html">let people choose how many dice</a>.</p>

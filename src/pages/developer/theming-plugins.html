@@ -68,8 +68,11 @@
 }</code></pre>
 <p>
   <code>[data-ext]</code> is the box degoog puts around whatever a plugin or a
-  command shows. Drop it and the rule reaches degoog's own pages too, which use
-  many of the same classes.
+  command shows. Without it the rule also styles degoog's own pages, which use
+  many of the same classes. Inside a plugin it can also lose to a rule of
+  degoog's. The border of a tag under a plugin's result, for one, only changes
+  with <code>[data-ext] .degoog-badge--engine-tag</code>. Write both selectors
+  to style both places.
 </p>
 
 <h2 id="plugin">One file for a plugin</h2>

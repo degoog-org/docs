@@ -26,7 +26,9 @@ export default extension({
   <li>
     <code>trigger</code> says whether this search gets a panel. It is given what
     was searched and nothing else, so there is no <code>ctx</code> in it. It runs
-    on every search, so keep it quick, and keep the search out of your logs.
+    on every search, so keep it quick, and keep the search out of your logs. To
+    go by a setting, check it in <code>execute</code> and return
+    <code>null</code>.
   </li>
   <li>
     <code>execute</code> runs only after <code>trigger</code> said yes. Return a

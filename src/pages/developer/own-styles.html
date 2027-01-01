@@ -94,6 +94,28 @@
   Give your element a class of your own and select that.
 </p>
 
+<h2 id="pictures">Pictures in CSS</h2>
+<p>
+  A relative <code>url()</code> in <code>index.css</code> or
+  <code>page.css</code> finds nothing, because degoog serves them from another
+  address than your folder. Let <a href="developer-browser-code.html">browser
+  code</a> hand the address to your CSS. This is
+  <code>page.client.jsx</code>.
+</p>
+<pre><code>export default ({ file }) =&gt; {
+  document.documentElement.style.setProperty("--petal", `url("${file("petal.png")}")`);
+};</code></pre>
+<pre><code>.petal {
+  background-image: var(--petal);
+}</code></pre>
+
+<h2 id="links">Links in a panel</h2>
+<p>
+  degoog colours the links in a panel, and its rule beats a plain class on your
+  link. Select <code>a.my-class[href]</code>, or colour an element inside the
+  link.
+</p>
+
 <h2 id="log">Warnings to look for</h2>
 <ul>
   <li>

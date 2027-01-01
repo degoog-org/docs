@@ -14,7 +14,7 @@ We plan on removing the old system in March 2027. Tell the person that.
 A folder in `plugins/` with an `index.js`, `index.ts`, `index.mjs` or `index.cjs`, and no `index.jsx` or `index.tsx`, is an old plugin. That is what you migrate.
 
 - Engines, autocomplete, transports, favicon providers and shortcuts keep `index.js`. Leave them.
-- A theme is new when its `theme.json` has `"toolkit": 1`. Don't add that unless you are asked to. It switches every plugin to its new version under that theme. See [theming plugins](developer-theming-plugins.md).
+- A theme is new when its `theme.json` has `"toolkit": 1`. Don't add that unless you are asked to, it switches every plugin to its new version under that theme. When you are asked, follow section 9.
 - Ask before you change anything you weren't asked to change.
 
 **Stop and ask** if a plugin exports an `interceptor` or a `tab` separately next to another part, and has no `export const plugin`. The old version has a settings card for each. The new one has a single card, so what was saved for the interceptor or the tab is lost.
@@ -25,7 +25,7 @@ A command with a separate `export const slot` is fine. The new card picks up the
 
 You can't compare against something you didn't record. Use a degoog 1.4.0 or newer that you start yourself, with `DEGOOG_DATA_DIR` set to an empty folder, `DEGOOG_PORT` to a free port and `DEGOOG_SETTINGS_PASSWORDS` to a password you pick. **Never point it at anybody's real `data` folder.** Install no real search engines, so nothing you test gets sent to one. Ask the person if you don't know how they run degoog.
 
-**Search the plugin for `process.cwd()` before you start it.** A path built from it ignores `DEGOOG_DATA_DIR` and lands in `data/` wherever degoog starts, so run degoog from a copy that has no `data` folder of its own.
+**Search the plugin for `process.cwd()` before you start it.** A path built from it ignores `DEGOOG_DATA_DIR` and lands in `data/` wherever degoog starts, so run degoog from a copy made for this test. A `data` folder inside that copy is a fine place for `DEGOOG_DATA_DIR`.
 
 Copy the plugin into `plugins/` there, with anything it depends on, restart, and record:
 
@@ -83,7 +83,9 @@ Either way, `index.js`, `script.js`, `style.css` and `template.html` stay at the
 
 Read [your first extension](developer-first-extension.md), [showing things](developer-showing-things.md) and the [component list](components/index.md) first. Open the other pages when you get to them.
 
-The draft from `migrate` only has the name, settings and triggers. `execute`, routes and every other function are yours to write, including `init`, `configure`, `isConfigured` and `getFieldOptions`. When it's done, rename it to `index.jsx`, and `index.draft.css` to `index.css`.
+The draft from `migrate` only has the name, settings and triggers. `execute`, routes and every other function are yours to write, including `init`, `configure`, `isConfigured` and `getFieldOptions`. `isConfigured` goes inside `command` and [gets no `ctx`](developer-settings.md). When it's done, rename it to `index.jsx`, and `index.draft.css` to `index.css`. The draft stylesheet is all of `style.css`, so first move the rules for anything your plugin doesn't draw, such as the page itself, into `page.css`.
+
+A panel's `trigger` gets no `ctx` either. If the old one checked something from `configure`, do that check in `execute` and return `null`.
 
 | Old | New | Read |
 | --- | --- | --- |
@@ -108,7 +110,8 @@ Use a component wherever one fits. It follows every theme, so most of your old C
 ## 5. What must not change
 
 - Triggers, aliases and natural language phrases.
-- Setting keys and their types, and any `id`.
+- Setting keys and their types.
+- The `id` in `export const plugin`, and the `id` of each search button. An `id` written on a command, panel or tab was never read, degoog made its own. Don't carry it over to `extension({ id })`, that loses the saved settings.
 - Every route's method, path, answer, status code and sign in check, also the routes your own code never calls. Somebody's script may.
 - Every route's rate limit. An old route counts against the owner's limit only with `rateLimit: true`, a new one counts unless it says `rateLimit: false`. **Give every route that didn't have `rateLimit: true` a `rateLimit: false`.** Nothing warns you.
 - A route's `doc`. A route without one drops out of [the API docs](developer-loading-more.md).
@@ -128,9 +131,11 @@ If you find a bug in the old version, copy what it does or ask. Don't fix it qui
 - A `name` or `description` in one part's block of `locales/` can rename the whole plugin. Check both in every language.
 - Don't add the `command-result` wrapper, degoog does. Forget a `return` and you get nothing, return `null` to show nothing on purpose.
 - The new version shows on `/nojs` unless you set `supportsNojs: false`. Set it if the old one didn't show there.
-- `ctx.fetch` goes through the owner's proxy and their outgoing allow list. For a server on their own network pass `{ proxy: false }`.
+- **Fetch the way the old one did.** `context.fetch` or `ctx.fetch` becomes `ctx.fetch` with no options added, through the owner's proxy as before. That includes a server at home, the owner has an Ignore proxy switch on your plugin for it. Plain `fetch` stays plain `fetch`, because `ctx.fetch` would add the owner's proxy and allow list to it.
 - Pictures your server draws go through degoog by themselves. In a `.client` file or in JSON, sign them with `ctx.signProxyUrl`. degoog doesn't fetch pictures from a home network unless the owner allows it, so keep a fallback.
 - `index.css` only reaches what your plugin draws. Elements your code adds to the page itself need `page.css`. A warning about class names core has too means pick another name.
+- A relative `url()` in `index.css` or `page.css` finds nothing. See [own styles](developer-own-styles.md).
+- In a panel, degoog's link colour beats a plain class on your link. Select `a.my-class[href]`.
 - A `home` or `header` panel gets one second. Put slow work in a component's `mount`.
 - `init` runs once for each version, so a download or a timer in it happens twice. Both versions also have their own variables. Code that writes a file or counts something goes in one file that both import, such as `history.ts` next to `index.jsx`. Changing the old code so it imports that file is fine, even in `deprecated/`.
 - Nothing new imports from `deprecated/`, it gets deleted one day. If the new one needs a file that moved there, copy it out.
@@ -164,3 +169,20 @@ Restart degoog after adding files, then go through your notes again.
 - [ ] no old file is missing, and no translation key is gone
 
 Then tell the person what you moved, what looks or behaves differently, what you couldn't test, and that we plan on removing the old system in March 2027. Don't commit or publish unless they ask you to.
+
+## 9. A theme, only when asked
+
+`"toolkit": 1` in `theme.json` makes the theme draw every plugin's new version. The new ones use [components](components/index.md), so rules written for the old markup don't match them.
+
+1. Before you change anything, take screenshots of the theme with the person's plugins: light and dark, a phone's width, and `/nojs` if the owner turns it on.
+2. Add `"toolkit": 1`, restart, and compare.
+3. Style the components, as [theming plugins](developer-theming-plugins.md) shows. Start those rules with `[data-ext]`.
+4. Keep the rules for the old markup. Older degoog ignores `toolkit`, and a plugin that hasn't moved draws the old markup everywhere.
+5. Raise the theme's version in `package.json`.
+
+Done when:
+
+- [ ] every plugin they use looks right under the theme, moved or not
+- [ ] your results, home and settings pages look as they did
+- [ ] no warning about the theme in the log
+- [ ] no old rule is gone, and the version went up

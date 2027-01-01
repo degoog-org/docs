@@ -44,8 +44,9 @@
       <td><code>fetch(url, options)</code></td>
       <td>
         A request from the server, through the owner's proxy.
-        <code>{ proxy: false }</code> goes straight there, for a server on their
-        own network. <code>{ transport: "name" }</code> sends it through that
+        <code>{ proxy: false }</code> skips the proxy. You don't need it for a
+        server on the owner's network, they can turn on <em>Ignore proxy</em>
+        for your plugin. <code>{ transport: "name" }</code> sends it through that
         <a href="developer-transports.html">transport</a>, and throws if it isn't
         installed. See <a href="#failed">when a request fails</a>.
       </td>
@@ -124,7 +125,7 @@ export default extension({
     trigger: "ping",
     execute: async (_args, ctx) =&gt; {
       try {
-        await ctx.fetch(ctx.settings.server, { proxy: false });
+        await ctx.fetch(ctx.settings.server);
         return &lt;p&gt;It answers.&lt;/p&gt;;
       } catch (err) {
         console.warn(`[ping] ${err.message}`);
