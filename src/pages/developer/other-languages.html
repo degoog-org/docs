@@ -1,0 +1,116 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Other languages</h1>
+  <p class="doc-page-desc">
+    Put your words in <code>locales/</code> and ask for them with
+    <code>ctx.t</code>. Each visitor gets their own language.
+  </p>
+</div>
+
+<h2 id="example">Two languages</h2>
+<p>
+  Take <a href="developer-first-extension.html">your first extension</a> and ask
+  <code>ctx.t</code> for its words.
+</p>
+<pre><code>import { Card, extension } from "degoog";
+
+export default extension({
+  name: "Hello",
+  description: "Says hello back.",
+  isClientExposed: false,
+  command: {
+    trigger: "hello",
+    execute: (args, ctx) =&gt; (
+      &lt;Card&gt;
+        &lt;p&gt;{ctx.t("greeting", { name: args || ctx.t("friend") })}&lt;/p&gt;
+      &lt;/Card&gt;
+    ),
+  },
+});</code></pre>
+<p>
+  Make a <code>locales</code> folder next to it, with one file for each
+  language. This is <code>locales/en.json</code>.
+</p>
+<pre><code>{
+  "greeting": "Hello, {name}.",
+  "friend": "friend"
+}</code></pre>
+<p>And <code>locales/fr.json</code>.</p>
+<pre><code>{
+  "greeting": "Bonjour, {name}.",
+  "friend": "l'ami"
+}</code></pre>
+<p>
+  Search <code>!hello</code>. Then choose Français as your language in degoog's
+  settings and search it again. The card says "Bonjour, l'ami."
+</p>
+<ul>
+  <li>
+    <code>{name}</code> is filled in from the second argument of
+    <code>ctx.t</code>.
+  </li>
+  <li>
+    Keys can be nested. <code>ctx.t("card.title")</code> reads
+    <code>{ "card": { "title": "..." } }</code>.
+  </li>
+  <li>
+    In <code>page.client.jsx</code> the same lines come from
+    <a href="developer-browser-code.html#more-files"><code>t</code></a>.
+  </li>
+</ul>
+
+<h2 id="which">Which file a visitor gets</h2>
+<p>
+  The visitor's language is the one they chose in degoog's settings. If they
+  chose none, it is the one set for the whole instance, and after that the one
+  their browser asks for.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Visitor asks for</th>
+      <th>You have</th>
+      <th>They get</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>fr-CA</code></td>
+      <td><code>en.json</code>, <code>fr.json</code></td>
+      <td><code>fr.json</code></td>
+    </tr>
+    <tr>
+      <td><code>pt-PT</code></td>
+      <td><code>en.json</code>, <code>pt-BR.json</code></td>
+      <td><code>pt-BR.json</code></td>
+    </tr>
+    <tr>
+      <td><code>de-DE</code></td>
+      <td><code>en.json</code>, <code>fr.json</code></td>
+      <td><code>en.json</code></td>
+    </tr>
+    <tr>
+      <td><code>de-DE</code></td>
+      <td><code>fr.json</code></td>
+      <td><code>fr.json</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>So ship <code>en.json</code>. Without it, strangers get whatever comes first.</p>
+
+<h2 id="missing">When a line is missing</h2>
+<ul>
+  <li>Missing from their file, it comes from <code>en.json</code>.</li>
+  <li>
+    Missing from both, the key itself shows on the page, such as
+    <code>greeting</code>.
+  </li>
+  <li>
+    To find them, run degoog with <code>LOG_TRANSLATION=true</code>. The log
+    says <code>Missing translation for "greeting" (locale "fr-FR")</code>.
+  </li>
+  <li>
+    A file that isn't valid JSON stops the whole extension from loading, and
+    the log names the file. With <code>DEGOOG_WATCH=true</code>, a bad save
+    leaves the last working version running.
+  </li>
+</ul>

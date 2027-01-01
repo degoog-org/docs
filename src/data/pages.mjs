@@ -177,6 +177,24 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-other-languages.html",
+    title: "Other Languages - Degoog Docs",
+    navTitle: "Other languages",
+    icon: "fa-globe",
+    source: "src/pages/developer/other-languages.html",
+    description: "Translate your extension with locales/ and ctx.t.",
+    newSystem: true
+  },
+  {
+    file: "developer-panels.html",
+    title: "Panels Around the Results - Degoog Docs",
+    navTitle: "Panels",
+    icon: "fa-table-columns",
+    source: "src/pages/developer/panels.html",
+    description: "Put a panel on the results page with a slot.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",

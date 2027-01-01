@@ -1,0 +1,154 @@
+<div class="doc-page-header">
+  <h1><a href="developer.html">Degoog</a> Panels around the results</h1>
+  <p class="doc-page-desc">
+    A <code>slot</code> puts a panel on the results page when a search calls for
+    it. Nobody has to type a <code>!</code> command.
+  </p>
+</div>
+
+<h2 id="example">A coin</h2>
+<p>
+  Make a folder called <code>coin</code> in your plugins folder, with this
+  <code>index.jsx</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Coin",
+  slot: {
+    position: "above-results",
+    trigger: (query) =&gt; query === "coin",
+    execute: () =&gt; &lt;p&gt;{Math.random() &lt; 0.5 ? "Heads" : "Tails"}&lt;/p&gt;,
+  },
+});</code></pre>
+<p>Search <code>coin</code> and it lands above the results.</p>
+<ul>
+  <li>
+    <code>trigger</code> says whether this search gets a panel. It is given what
+    was searched and nothing else, so there is no <code>ctx</code> in it. It runs
+    on every search, so keep it quick, and keep the search out of your logs.
+  </li>
+  <li>
+    <code>execute</code> runs only after <code>trigger</code> said yes. Return a
+    component, or <code>{ title, html }</code> to give the panel a heading, or
+    <code>null</code> to show nothing after all.
+  </li>
+</ul>
+
+<h2 id="position">Where it can sit</h2>
+<table>
+  <thead>
+    <tr>
+      <th><code>position</code></th>
+      <th>Where that is</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>full-width-above-results</code></td>
+      <td>Across the whole page, above everything. It has no heading.</td>
+    </tr>
+    <tr>
+      <td><code>at-a-glance</code></td>
+      <td>First in the results column.</td>
+    </tr>
+    <tr>
+      <td><code>above-results</code></td>
+      <td>Above the first result.</td>
+    </tr>
+    <tr>
+      <td><code>below-results</code></td>
+      <td>Under the last result.</td>
+    </tr>
+    <tr>
+      <td><code>above-sidebar</code></td>
+      <td>Top of the sidebar.</td>
+    </tr>
+    <tr>
+      <td><code>knowledge-panel</code></td>
+      <td>
+        In the sidebar, with a heading that folds it. It starts folded on a
+        phone. Without a title the heading says "Info".
+      </td>
+    </tr>
+    <tr>
+      <td><code>below-sidebar</code></td>
+      <td>Bottom of the sidebar.</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  A phone has no room for a sidebar, so the sidebar ones move above the results.
+  To let the owner of an instance move your panel, list the places it can go in
+  <code>slotPositions</code>. They get a <em>Position</em> field in your
+  extension's settings.
+</p>
+<pre><code>slot: {
+  position: "above-results",
+  slotPositions: ["above-results", "above-sidebar"],</code></pre>
+
+<h2 id="when">When it shows</h2>
+<p>
+  A panel shows on the Web tab. Name other tabs in <code>searchTypes</code>, such
+  as <code>["web", "news"]</code>. The owner can change this under <em>Search
+  types</em> in the settings.
+</p>
+<p>
+  To use the results, set <code>waitForResults</code>. degoog then runs the slot
+  after they arrive, with the list in <code>ctx.results</code>. Without it,
+  <code>ctx.results</code> is <code>undefined</code>.
+</p>
+<pre><code>import { extension } from "degoog";
+
+export default extension({
+  name: "Count",
+  slot: {
+    position: "above-sidebar",
+    waitForResults: true,
+    trigger: () =&gt; true,
+    execute: (_query, ctx) =&gt; {
+      const secure = ctx.results.filter(({ url }) =&gt; url.startsWith("https://")).length;
+      if (!secure) return null;
+      return { title: "Count", html: &lt;p&gt;{secure} of these use https.&lt;/p&gt; };
+    },
+  },
+});</code></pre>
+
+<h2 id="mistakes">When it doesn't show</h2>
+<table>
+  <thead>
+    <tr>
+      <th>What happened</th>
+      <th>What you see in the log</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>trigger</code> or <code>execute</code> throws</td>
+      <td>
+        Nothing, until you run degoog with <code>LOG_LEVEL=debug</code>. Then
+        <code>coin-slot skipped</code>, with the error under it.
+      </td>
+    </tr>
+    <tr>
+      <td>A misspelt <code>position</code>, or no <code>trigger</code></td>
+      <td>
+        <code>Failed to load .../index.jsx</code>, and the line under it says
+        which, with the positions you can use.
+      </td>
+    </tr>
+    <tr>
+      <td><code>execute</code> returns nothing</td>
+      <td>
+        <code>coin: the slot gave back nothing. Is there a return missing?</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Nothing at all in the log, and no throw</td>
+      <td>
+        Check <code>trigger</code> matches what you searched, and that the tab
+        you're on is in <code>searchTypes</code>.
+      </td>
+    </tr>
+  </tbody>
+</table>
