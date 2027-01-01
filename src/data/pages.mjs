@@ -369,6 +369,32 @@ export const deprecatedPages = [
   }
 ];
 
+const component = (group, navTitle, icon, description, file = navTitle.toLowerCase()) => ({
+  file: `components/${file}.html`,
+  title: `${navTitle} - Degoog Components`,
+  navTitle,
+  group,
+  icon,
+  source: `src/pages/components/${file === "index" ? "start" : file}.html`,
+  description
+});
+
+export const componentPages = [
+  component("Components", "Start here", "fa-cubes", "The pieces degoog gives your plugin.", "index"),
+  component("Layout", "Card", "fa-square", "A box for one thing."),
+  component("Layout", "Grid", "fa-table-cells-large", "Things side by side."),
+  component("Layout", "List", "fa-list", "One row under the other."),
+  component("Layout", "Accordion", "fa-chevron-down", "A row that opens when pressed."),
+  component("Tabs and windows", "Tabs", "fa-folder", "A row of tabs, or of links."),
+  component("Tabs and windows", "Dialog", "fa-window-maximize", "A window over the page."),
+  component("Tabs and windows", "Popover", "fa-message", "A box under a button."),
+  component("Small pieces", "Button", "fa-hand-pointer", "A button, or a link that looks like one."),
+  component("Small pieces", "Badge", "fa-tag", "A small marker."),
+  component("Small pieces", "Icon", "fa-icons", "A Font Awesome icon."),
+  component("Small pieces", "Stat", "fa-gauge", "A value with its name."),
+  component("Search", "Result", "fa-magnifying-glass", "One search result, looking like degoog's own.")
+];
+
 export const movedPages = {
   ...Object.fromEntries(deprecatedPages.map((page) => [page.was, page.file])),
   "deprecated/index.html": "deprecated/developer.html",
@@ -388,4 +414,4 @@ export const movedPages = {
   "transports.html": "developer-transports.html"
 };
 
-export const allPages = [...userPages, ...developerPages, ...deprecatedPages];
+export const allPages = [...userPages, ...developerPages, ...componentPages, ...deprecatedPages];

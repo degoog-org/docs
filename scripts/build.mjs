@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { allPages, deprecatedPages, developerPages, movedPages, userPages } from "../src/data/pages.mjs";
+import { allPages, componentPages, deprecatedPages, developerPages, movedPages, userPages } from "../src/data/pages.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = root;
@@ -9,6 +9,7 @@ const obsoleteDist = join(root, "dist");
 const generatedOutputs = [
   ...allPages.map((page) => page.file),
   ...Object.keys(movedPages),
+  "components",
   "deprecated",
   "style.css",
   "docs.js",
@@ -17,7 +18,8 @@ const generatedOutputs = [
   "search-index.js",
   "images",
   "fontawesome",
-  "placeholders"
+  "placeholders",
+  "examples"
 ];
 
 function escapeHtml(value) {
@@ -128,6 +130,16 @@ function navItem(page, base) {
 
 const newDocsLink = { file: "developer.html", navTitle: "New docs", icon: "fa-arrow-left" };
 
+const componentsLink = { file: "components/index.html", navTitle: "Components", icon: "fa-cubes" };
+
+const backLink = { file: "developer.html", navTitle: "Back to docs", icon: "fa-arrow-left" };
+
+const developerNav = developerPages.flatMap((page) =>
+  page.file === "developer-showing-things.html" ? [page, componentsLink] : [page]
+);
+
+const componentGroups = [...new Set(componentPages.map((page) => page.group))];
+
 function navSection(title, pages, base) {
   return `<div class="doc-nav-section">
             <div class="doc-nav-section-title">${escapeHtml(title)}</div>
@@ -137,11 +149,12 @@ function navSection(title, pages, base) {
 
 const modeOf = (page) => {
   if (deprecatedPages.includes(page)) return "deprecated";
+  if (componentPages.includes(page)) return "components";
   return userPages.includes(page) ? "user" : "developer";
 };
 
 function modeSwitch(mode, base) {
-  if (mode === "deprecated") return "";
+  if (mode === "deprecated" || mode === "components") return "";
 
   const active = (name) => (mode === name ? "doc-mode-active" : "");
   return `<div class="doc-mode-switch" aria-label="Documentation mode">
@@ -152,7 +165,13 @@ function modeSwitch(mode, base) {
 
 function sidebarNav(mode, base) {
   if (mode === "user") return navSection("User docs", userPages, base);
-  if (mode === "developer") return navSection("Developer docs", developerPages, base);
+  if (mode === "developer") return navSection("Developer docs", developerNav, base);
+  if (mode === "components") {
+    const sections = componentGroups.map((group) =>
+      navSection(group, componentPages.filter((page) => page.group === group), base)
+    );
+    return [navItem(backLink, base), ...sections].join("\n");
+  }
 
   return `${navItem(newDocsLink, base)}
           ${navSection("Deprecated", deprecatedPages, base)}`;
@@ -241,6 +260,7 @@ await cp(join(root, "assets", "docs-ui.js"), join(outDir, "docs-ui.js"));
 await cp(join(root, "assets", "images"), join(outDir, "images"), { recursive: true });
 await cp(join(root, "assets", "placeholders"), join(outDir, "placeholders"), { recursive: true });
 await cp(join(root, "assets", "fontawesome"), join(outDir, "fontawesome"), { recursive: true });
+await cp(join(root, "assets", "examples"), join(outDir, "examples"), { recursive: true });
 
 const searchEntries = [];
 

@@ -784,3 +784,12 @@ html:not([data-theme="dark"]) .degoog-docs-main .doc-shot-dark {
   font-size: 0.85em;
   color: var(--degoog-docs-text-muted);
 }
+
+.doc-example {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 16rem;
+  border: var(--degoog-docs-border-w) solid var(--degoog-docs-border);
+  border-bottom: 0;
+}

@@ -45,4 +45,32 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (e) {}
     });
   }
+
+  var examples = document.querySelectorAll("iframe.doc-example");
+  function fitExample(frame, list) {
+    var height = Math.ceil(list.getBoundingClientRect().height);
+    frame.style.height = height + frame.offsetHeight - frame.clientHeight + "px";
+  }
+  function dressExample(frame) {
+    var doc = frame.contentDocument;
+    var list = doc && doc.getElementById("results-list");
+    if (!list) return;
+    doc.documentElement.setAttribute("data-theme", document.documentElement.getAttribute("data-theme"));
+    doc.body.style.minHeight = "0";
+    if (!list.hasAttribute("data-watched")) {
+      list.setAttribute("data-watched", "");
+      new frame.contentWindow.ResizeObserver(function () {
+        fitExample(frame, list);
+      }).observe(list);
+    }
+    fitExample(frame, list);
+  }
+  function dressExamples() {
+    examples.forEach(dressExample);
+  }
+  examples.forEach(function (frame) {
+    frame.addEventListener("load", dressExamples);
+  });
+  new MutationObserver(dressExamples).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  dressExamples();
 });

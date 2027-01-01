@@ -1,0 +1,82 @@
+<div class="doc-page-header">
+  <h1>Button</h1>
+  <p class="doc-page-desc">
+    A button, or a link that looks like one.
+  </p>
+</div>
+
+<pre><code>import { Button } from "degoog";</code></pre>
+
+<h2 id="variants">Variants</h2>
+<p>
+  Give an icon button an <code>aria-label</code>, so a screen reader can name it.
+</p>
+<iframe class="doc-example" src="../examples/button-variants.html" title="Five kinds of button"></iframe>
+<pre data-example="button-variants"><code>&lt;p&gt;
+  &lt;Button variant="primary"&gt;Primary&lt;/Button&gt;{" "}
+  &lt;Button&gt;Secondary&lt;/Button&gt;{" "}
+  &lt;Button variant="danger"&gt;Danger&lt;/Button&gt;{" "}
+  &lt;Button variant="link"&gt;Link&lt;/Button&gt;{" "}
+  &lt;Button variant="icon" title="Refresh" aria-label="Refresh"&gt;
+    &lt;Icon name="rotate" /&gt;
+  &lt;/Button&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="states">A link, and one that's off</h2>
+<iframe class="doc-example" src="../examples/button-states.html" title="A link button and a disabled button"></iframe>
+<pre data-example="button-states"><code>&lt;p&gt;
+  &lt;Button href="https://example.com" variant="primary"&gt;Open the site&lt;/Button&gt;{" "}
+  &lt;Button disabled&gt;Not yet&lt;/Button&gt;
+&lt;/p&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>variant</code></td>
+      <td><code>primary</code>, <code>secondary</code> (the usual one), <code>danger</code>, <code>link</code> or <code>icon</code>.</td>
+    </tr>
+    <tr>
+      <td><code>onClick</code></td>
+      <td>Runs on press, in a <code>.client</code> file.</td>
+    </tr>
+    <tr>
+      <td><code>href</code></td>
+      <td>Makes it a link.</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td><code>button</code> unless you say <code>submit</code> or <code>reset</code>.</td>
+    </tr>
+    <tr>
+      <td><code>disabled</code></td>
+      <td>Turns it off.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>What it says.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr>
+      <td><code>title</code></td>
+      <td>A line shown when the pointer rests on it.</td>
+    </tr>
+    <tr>
+      <td><code>id</code></td>
+      <td>The button's id.</td>
+    </tr>
+    <tr data-attributes>
+      <td>any other attribute</td>
+      <td>Such as <code>data-*</code> or <code>aria-*</code>.</td>
+    </tr>
+  </tbody>
+</table>

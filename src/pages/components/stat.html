@@ -1,0 +1,48 @@
+<div class="doc-page-header">
+  <h1>Stat</h1>
+  <p class="doc-page-desc">
+    A value with its name.
+  </p>
+</div>
+
+<pre><code>import { Stat } from "degoog";</code></pre>
+
+<h2 id="values">Values</h2>
+<iframe class="doc-example" src="../examples/stat-values.html" title="Three values, one of them empty"></iframe>
+<pre data-example="stat-values"><code>&lt;Grid columns={3}&gt;
+  &lt;Stat label="Wind" value="12 km/h" icon="wind" /&gt;
+  &lt;Stat label="10% tip" value="£46.75"&gt;£15.58 each&lt;/Stat&gt;
+  &lt;Stat label="Rain" /&gt;
+&lt;/Grid&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>label</code></td>
+      <td>The name of the value.</td>
+    </tr>
+    <tr>
+      <td><code>value</code></td>
+      <td>The value. Shows <code>-</code> when there is none.</td>
+    </tr>
+    <tr>
+      <td><code>icon</code></td>
+      <td>An icon name.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>Smaller text under the value.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, on the box around all of it.</td>
+    </tr>
+  </tbody>
+</table>

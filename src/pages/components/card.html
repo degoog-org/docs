@@ -1,0 +1,83 @@
+<div class="doc-page-header">
+  <h1>Card</h1>
+  <p class="doc-page-desc">
+    A box for one thing, such as a film or a server.
+  </p>
+</div>
+
+<pre><code>import { Card } from "degoog";</code></pre>
+
+<h2 id="basic">A title and some text</h2>
+<iframe class="doc-example" src="../examples/card-basic.html" title="Two cards, one with only a title"></iframe>
+<pre data-example="card-basic"><code>&lt;Grid columns={2}&gt;
+  &lt;Card title="Only a title" /&gt;
+  &lt;Card title="With text" above="Above the title"&gt;
+    &lt;p&gt;What you put between the tags goes here.&lt;/p&gt;
+  &lt;/Card&gt;
+&lt;/Grid&gt;</code></pre>
+
+<h2 id="link">A link</h2>
+<iframe class="doc-example" src="../examples/card-link.html" title="A card that is a link"></iframe>
+<pre data-example="card-link"><code>&lt;Card title="The whole card is the link" href="https://example.com"&gt;
+  &lt;p&gt;Press anywhere on it.&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+
+<h2 id="pictures">Pictures</h2>
+<p>
+  With an empty <code>image</code> the box stays, so cards in a row line up.
+</p>
+<iframe class="doc-example" src="../examples/card-pictures.html" title="Cards with a picture, a favicon, an icon and an empty box"></iframe>
+<pre data-example="card-pictures"><code>&lt;Grid columns={2}&gt;
+  &lt;Card title="A picture" image="https://example.com/cat.jpg" /&gt;
+  &lt;Card title="A favicon" favicon="https://example.com/favicon.ico" /&gt;
+  &lt;Card title="Your own JSX" image={&lt;Icon name="fa-solid fa-cat fa-3x" /&gt;} /&gt;
+  &lt;Card title="No picture yet" image="" /&gt;
+&lt;/Grid&gt;</code></pre>
+
+<h2 id="options">Every option</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>title</code></td>
+      <td>The card's heading.</td>
+    </tr>
+    <tr>
+      <td><code>href</code></td>
+      <td>Makes the whole card a link that opens in a new tab. Needs a <code>title</code>.</td>
+    </tr>
+    <tr>
+      <td><code>onClick</code></td>
+      <td>Makes the whole card pressable, in a <code>.client</code> file. Needs a <code>title</code>.</td>
+    </tr>
+    <tr>
+      <td><code>image</code></td>
+      <td>The address of a picture, or your own JSX. The address goes <a href="../developer-images.html">through degoog</a>. With an empty string the picture's box stays.</td>
+    </tr>
+    <tr>
+      <td><code>favicon</code></td>
+      <td>The address of a small icon, shown in the picture's box when there's no <code>image</code>. It goes through degoog too.</td>
+    </tr>
+    <tr>
+      <td><code>above</code></td>
+      <td>A small line over the title.</td>
+    </tr>
+    <tr>
+      <td>between the tags</td>
+      <td>Anything else, under the title. A card with nothing there is a shorter one.</td>
+    </tr>
+    <tr>
+      <td><code>class</code></td>
+      <td>Your own class, next to degoog's.</td>
+    </tr>
+    <tr data-attributes>
+      <td><code>data-*</code>, <code>id</code></td>
+      <td>Other attributes go on the card's box.</td>
+    </tr>
+  </tbody>
+</table>
