@@ -213,6 +213,15 @@ export const developerPages = [
     newSystem: true
   },
   {
+    file: "developer-without-javascript.html",
+    title: "Without JavaScript - Degoog Docs",
+    navTitle: "Without JavaScript",
+    icon: "fa-code",
+    source: "src/pages/developer/without-javascript.html",
+    description: "What your extension shows on the no-JS page.",
+    newSystem: true
+  },
+  {
     file: "developer-engines.html",
     title: "Engines - Degoog Docs",
     navTitle: "Engines",
