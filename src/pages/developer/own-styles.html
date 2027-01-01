@@ -15,12 +15,6 @@
 <pre><code>.total {
   font-size: 1.25rem;
   color: var(--primary);
-}
-
-@container (min-width: 30rem) {
-  .total {
-    font-size: 1.75rem;
-  }
 }</code></pre>
 <ul>
   <li>
@@ -30,10 +24,6 @@
   <li>
     It loads before the theme. When you and the theme style the same thing the
     same way, the theme wins.
-  </li>
-  <li>
-    <code>@container</code> asks how wide your extension is, not how wide the
-    window is. It stays right when your card sits in a narrow column.
   </li>
   <li>It applies on <code>/nojs</code> too.</li>
 </ul>
@@ -67,15 +57,23 @@
       <td><code>--success</code>, <code>--warning</code>, <code>--danger</code></td>
       <td>States.</td>
     </tr>
-    <tr>
-      <td><code>--degoog-gap</code>, <code>--degoog-radius</code></td>
-      <td>The space and the rounded corners the components use.</td>
-    </tr>
   </tbody>
 </table>
 <p>
   For right to left languages, write <code>margin-inline-start</code> where you
   would write <code>margin-left</code>, and the same for padding and borders.
+</p>
+
+<h3 id="room">Bigger when there is room</h3>
+<p>Add this to <code>index.css</code>.</p>
+<pre><code>@container (min-width: 30rem) {
+  .total {
+    font-size: 1.75rem;
+  }
+}</code></pre>
+<p>
+  <code>@container</code> asks how wide your extension is, not how wide the
+  window is. It stays right when your card sits in a narrow column.
 </p>
 
 <h2 id="page-css">page.css</h2>
